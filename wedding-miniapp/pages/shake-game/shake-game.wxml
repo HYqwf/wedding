@@ -1,0 +1,126 @@
+<view class="shake-page">
+  <!-- 等待阶段 -->
+  <view wx:if="{{gamePhase === 'waiting'}}" class="phase-waiting">
+    <view class="waiting-visual">
+      <view class="waiting-circle" style="transform: scale({{breathScale}});">
+        <text class="waiting-icon">📱</text>
+      </view>
+      <text class="waiting-text">摇一摇</text>
+      <text class="waiting-desc">等待主持人开始游戏</text>
+    </view>
+
+    <!-- 游戏说明 -->
+    <view class="game-rules card mt-24">
+      <text class="card-title">游戏规则</text>
+      <view class="rule-list">
+        <view class="rule-item">
+          <text class="rule-num">1</text>
+          <text class="rule-text">主持人宣布开始后，疯狂摇动手机</text>
+        </view>
+        <view class="rule-item">
+          <text class="rule-num">2</text>
+          <text class="rule-text">限时 {{gameDuration}}秒，摇动次数越多越好</text>
+        </view>
+        <view class="rule-item">
+          <text class="rule-num">3</text>
+          <text class="rule-text">实时排名，摇动最多的前 {{topN}} 名获胜</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 历史最佳 -->
+    <view wx:if="{{myBestScore > 0}}" class="my-best card mt-16">
+      <text class="best-label">我的最佳成绩</text>
+      <text class="best-score">{{myBestScore}} 次</text>
+    </view>
+
+    <!-- 模拟开始按钮（开发调试用） -->
+    <button class="btn-primary mt-24" bindtap="startGame">模拟开始游戏</button>
+  </view>
+
+  <!-- 倒计时阶段 -->
+  <view wx:elif="{{gamePhase === 'countdown'}}" class="phase-countdown">
+    <view class="countdown-circle">
+      <text class="countdown-num">{{countdownNum}}</text>
+    </view>
+    <text class="countdown-text">准备好你的手机</text>
+  </view>
+
+  <!-- 游戏进行中 -->
+  <view wx:elif="{{gamePhase === 'playing'}}" class="phase-playing">
+    <!-- 倒计时 -->
+    <view class="game-timer">
+      <view class="timer-ring">
+        <text class="timer-num">{{remainTime}}</text>
+      </view>
+    </view>
+
+    <!-- 摇动计数 -->
+    <view class="shake-counter">
+      <text class="counter-num" style="transform: scale({{shakeAnimScale}});">{{shakeCount}}</text>
+      <text class="counter-unit">次</text>
+    </view>
+
+    <!-- 当前排名 -->
+    <view class="current-rank card">
+      <view
+        wx:for="{{topRanking}}"
+        wx:key="rank"
+        class="rank-row {{item.isMe ? 'rank-me' : ''}}"
+      >
+        <view class="rank-position" style="color: {{item.medalColor}};">
+          <text wx:if="{{item.rank <= 3}}" class="medal">{{item.medalIcon}}</text>
+          <text wx:else>{{item.rank}}</text>
+        </view>
+        <text class="rank-name">{{item.nickName}}</text>
+        <text class="rank-score">{{item.score}}次</text>
+      </view>
+      <view wx:if="{{myRank > topN}}" class="rank-row rank-me">
+        <text class="rank-position">...</text>
+        <text class="rank-name">我的排名</text>
+        <text class="rank-score">第{{myRank}}名 · {{shakeCount}}次</text>
+      </view>
+    </view>
+
+    <!-- 进度条 -->
+    <view class="time-progress">
+      <view class="time-progress-bar">
+        <view class="time-progress-fill" style="width: {{timePercent}}%;"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 游戏结束 -->
+  <view wx:elif="{{gamePhase === 'finished'}}" class="phase-finished">
+    <text class="result-title">游戏结束</text>
+
+    <!-- 我的成绩 -->
+    <view class="my-result card mt-16">
+      <text class="my-result-label">我的成绩</text>
+      <view class="my-result-score">
+        <text class="result-num">{{shakeCount}}</text>
+        <text class="result-unit">次</text>
+      </view>
+      <text class="my-result-rank text-secondary">排名第 {{myRank}} 名</text>
+    </view>
+
+    <!-- 最终排行榜 -->
+    <view class="final-ranking card mt-16">
+      <text class="card-title">最终排行榜</text>
+      <view
+        wx:for="{{finalRanking}}"
+        wx:key="rank"
+        class="rank-row {{item.isMe ? 'rank-me' : ''}}"
+      >
+        <view class="rank-position" style="color: {{item.medalColor}};">
+          <text wx:if="{{item.rank <= 3}}" class="medal">{{item.medalIcon}}</text>
+          <text wx:else>{{item.rank}}</text>
+        </view>
+        <text class="rank-name">{{item.nickName}}</text>
+        <text class="rank-score">{{item.score}}次</text>
+      </view>
+    </view>
+
+    <button class="btn-primary mt-24" bindtap="backToWaiting">再来一局</button>
+  </view>
+</view>

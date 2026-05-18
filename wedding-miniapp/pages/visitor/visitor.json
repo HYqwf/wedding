@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "访客浏览",
+  "navigationBarBackgroundColor": "#D4537E",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#FFF5F7",
+  "enablePullDownRefresh": true,
+  "usingComponents": {}
+}

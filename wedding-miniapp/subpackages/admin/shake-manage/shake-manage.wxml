@@ -1,0 +1,141 @@
+<view class="shake-manage-page">
+  <!-- 加载态 -->
+  <view wx:if="{{loading}}" class="loading-mask">
+    <text class="text-secondary">加载中...</text>
+  </view>
+
+  <block wx:else>
+    <!-- 游戏状态面板 -->
+    <view class="game-control card">
+      <view class="control-header flex-between">
+        <text class="card-title">摇一摇控制台</text>
+        <view class="game-status status-{{gameStatus}}">
+          <text>{{statusText}}</text>
+        </view>
+      </view>
+
+      <!-- 实时数据 -->
+      <view class="live-data">
+        <view class="data-item">
+          <text class="data-num">{{playerCount}}</text>
+          <text class="data-label">参与人数</text>
+        </view>
+        <view wx:if="{{gameStatus === 'playing'}}" class="data-item">
+          <text class="data-num timer">{{gameTimer}}s</text>
+          <text class="data-label">剩余时间</text>
+        </view>
+        <view wx:if="{{currentGame}}" class="data-item">
+          <text class="data-num">{{config.duration}}s</text>
+          <text class="data-label">游戏时长</text>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="control-actions">
+        <!-- idle -->
+        <block wx:if="{{gameStatus === 'idle'}}">
+          <button class="btn-primary control-btn" bindtap="onCreateGame">
+            创建新游戏
+          </button>
+        </block>
+
+        <!-- waiting -->
+        <block wx:if="{{gameStatus === 'waiting'}}">
+          <button class="btn-gold control-btn" bindtap="onStartCountdown">
+            开始倒计时
+          </button>
+          <text class="control-tip">等待来宾加入中...</text>
+        </block>
+
+        <!-- countdown / playing -->
+        <block wx:if="{{gameStatus === 'countdown' || gameStatus === 'playing'}}">
+          <view class="control-btn disabled-placeholder">
+            <text class="control-btn-text">游戏进行中</text>
+          </view>
+          <button class="btn-outline control-btn mt-16" style="border-color: #E24B4A; color: #E24B4A;" bindtap="onGameEnd">
+            提前结束
+          </button>
+        </block>
+
+        <!-- finished -->
+        <block wx:if="{{gameStatus === 'finished'}}">
+          <button class="btn-primary control-btn" bindtap="onCreateGame">
+            再来一轮
+          </button>
+        </block>
+      </view>
+    </view>
+
+    <!-- 倒计时遮罩 -->
+    <view wx:if="{{showCountdownOverlay}}" class="countdown-overlay">
+      <view class="countdown-num">{{countdownNum}}</view>
+    </view>
+
+    <!-- 游戏配置 -->
+    <view class="config-section card">
+      <text class="card-title">游戏配置</text>
+      <view class="config-row">
+        <text class="config-label">游戏时长</text>
+        <view class="config-stepper">
+          <view class="stepper-btn" bindtap="onDurationChange" data-value="{{config.duration - 5 > 5 ? config.duration - 5 : 5}}">-</view>
+          <text class="stepper-value">{{config.duration}}秒</text>
+          <view class="stepper-btn" bindtap="onDurationChange" data-value="{{config.duration + 5 <= 30 ? config.duration + 5 : 30}}">+</view>
+        </view>
+      </view>
+      <view class="config-row">
+        <text class="config-label">最大人数</text>
+        <view class="config-stepper">
+          <view class="stepper-btn" bindtap="onMaxPlayersChange" data-value="{{config.maxPlayers - 10 > 10 ? config.maxPlayers - 10 : 10}}">-</view>
+          <text class="stepper-value">{{config.maxPlayers}}人</text>
+          <view class="stepper-btn" bindtap="onMaxPlayersChange" data-value="{{config.maxPlayers + 10 <= 200 ? config.maxPlayers + 10 : 200}}">+</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 排行榜 -->
+    <view wx:if="{{ranking.length > 0}}" class="ranking-section card">
+      <text class="card-title">🏆 排行榜</text>
+      <view class="ranking-list">
+        <view
+          wx:for="{{ranking}}"
+          wx:key="rank"
+          class="ranking-item"
+        >
+          <view class="rank-num" style="color: {{item.rankColor || 'var(--color-text-secondary)'}}">
+            {{item.medal}}
+          </view>
+          <view class="ranking-avatar">
+            <text>{{item.nickName[0]}}</text>
+          </view>
+          <text class="ranking-name">{{item.nickName}}</text>
+          <text class="ranking-score">{{item.score}}次</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 历史记录 -->
+    <view class="history-section card">
+      <text class="card-title">历史记录</text>
+      <view wx:if="{{history.length > 0}}" class="history-list">
+        <view wx:for="{{history}}" wx:key="id" class="history-item">
+          <view class="history-round">
+            <text class="text-bold">第{{item.round}}轮</text>
+          </view>
+          <view class="history-info">
+            <text class="text-sm text-secondary">{{item.playerCount}}人参与</text>
+            <text class="text-sm text-secondary">{{item.duration}}秒</text>
+          </view>
+          <view class="history-winner">
+            <text class="text-sm">🏆 {{item.winner}}</text>
+            <text class="text-sm text-hint">{{item.score}}次</text>
+          </view>
+        </view>
+      </view>
+      <view wx:else class="empty-state" style="padding: 60rpx 0;">
+        <text class="text-hint text-sm">暂无游戏记录</text>
+      </view>
+    </view>
+  </block>
+
+  <view style="height: 60rpx;"></view>
+</view>

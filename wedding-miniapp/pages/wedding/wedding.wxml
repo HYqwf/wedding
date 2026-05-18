@@ -1,0 +1,128 @@
+<view class="wedding-page">
+  <!-- Hero 区域 -->
+  <view class="hero-section">
+    <view class="hero-bg">
+      <view class="hero-gradient"></view>
+    </view>
+
+    <!-- 状态栏占位 -->
+    <view style="height: {{statusBarHeight}}px;"></view>
+
+    <!-- 导航栏 -->
+    <view class="nav-bar">
+      <view class="nav-back" bindtap="onBack">
+        <text class="back-icon">&#x2190;</text>
+      </view>
+      <text class="nav-title">婚礼详情</text>
+      <view class="nav-right"></view>
+    </view>
+
+    <!-- 婚礼信息 -->
+    <view class="hero-content">
+      <!-- 首字母封面 -->
+      <view class="hero-cover">
+        <image wx:if="{{weddingInfo.coverUrl}}" src="{{weddingInfo.coverUrl}}" mode="aspectFill" class="cover-img" />
+        <view wx:else class="cover-letters">
+          <text class="hero-letter">{{weddingInfo.brideName[0]}}</text>
+          <text class="hero-amp">&</text>
+          <text class="hero-letter">{{weddingInfo.groomName[0]}}</text>
+        </view>
+      </view>
+
+      <text class="hero-names">{{weddingInfo.groomName}} & {{weddingInfo.brideName}}</text>
+      <view class="hero-meta">
+        <view class="meta-item">
+          <text class="meta-icon">&#x1F4C5;</text>
+          <text class="meta-text">{{weddingInfo.date}} {{weddingInfo.time}}</text>
+        </view>
+        <view class="meta-item">
+          <text class="meta-icon">&#x1F4CD;</text>
+          <text class="meta-text">{{weddingInfo.venue}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 身份标签 -->
+  <view class="role-banner">
+    <text class="role-label">当前身份：</text>
+    <view class="role-tag">
+      <text wx:if="{{activeRole === 'guest'}}">&#x1F3AB; 宾客</text>
+      <text wx:elif="{{activeRole === 'admin'}}">&#x1F6E1;&#xFE0F; 管理员</text>
+      <text wx:elif="{{activeRole === 'host'}}">&#x1F3A4; 主持人</text>
+      <text wx:else>&#x1F441;&#xFE0F; 访客</text>
+    </view>
+  </view>
+
+  <!-- 实时统计 -->
+  <view class="live-stats">
+    <view class="live-stat-item">
+      <text class="live-stat-num">{{stats.checkedInCount}}</text>
+      <text class="live-stat-label">已签到</text>
+    </view>
+    <view class="live-stat-divider"></view>
+    <view class="live-stat-item">
+      <text class="live-stat-num">{{stats.wishCount}}</text>
+      <text class="live-stat-label">条祝福</text>
+    </view>
+    <view class="live-stat-divider"></view>
+    <view class="live-stat-item">
+      <text class="live-stat-num">{{stats.photoCount}}</text>
+      <text class="live-stat-label">张照片</text>
+    </view>
+  </view>
+
+  <!-- 功能模块 -->
+  <view class="modules-section" wx:if="{{modules.length > 0}}">
+    <view
+      wx:for="{{modules}}"
+      wx:key="id"
+      class="module-card"
+      style="background: {{item.bgColor}};"
+      data-id="{{item.id}}"
+      bindtap="onModuleTap"
+    >
+      <view class="module-icon-wrap" style="background: {{item.color}}15;">
+        <text class="module-icon">{{item.icon}}</text>
+      </view>
+      <view class="module-info">
+        <text class="module-title" style="color: {{item.color}};">{{item.title}}</text>
+        <text class="module-desc">{{item.desc}}</text>
+      </view>
+      <text class="module-arrow">&#x203A;</text>
+    </view>
+  </view>
+
+  <!-- 主持人入口 -->
+  <view class="special-entry" wx:if="{{activeRole === 'host'}}" bindtap="onEnterHostPanel">
+    <view class="special-icon-wrap" style="background: rgba(24,95,165,0.1);">
+      <text class="special-icon">&#x1F3A4;</text>
+    </view>
+    <view class="special-info">
+      <text class="special-title" style="color: #185FA5;">主持人控制台</text>
+      <text class="special-desc">控制婚礼流程、大屏互动、摇一摇</text>
+    </view>
+    <text class="module-arrow">&#x203A;</text>
+  </view>
+
+  <!-- 管理员入口 -->
+  <view class="special-entry" wx:if="{{activeRole === 'admin'}}" bindtap="onEnterAdmin">
+    <view class="special-icon-wrap" style="background: rgba(201,169,110,0.1);">
+      <text class="special-icon">&#x2699;&#xFE0F;</text>
+    </view>
+    <view class="special-info">
+      <text class="special-title" style="color: #C9A96E;">管理控制台</text>
+      <text class="special-desc">签到管理、祝福审核、摇一摇控制</text>
+    </view>
+    <text class="module-arrow">&#x203A;</text>
+  </view>
+
+  <!-- 访客提示 -->
+  <view class="visitor-tip" wx:if="{{activeRole === 'visitor'}}">
+    <text class="tip-icon">&#x1F441;&#xFE0F;</text>
+    <text class="tip-text">您正在以访客身份浏览，可查看照片和祝福</text>
+  </view>
+
+  <!-- 底部安全区 -->
+  <view style="height: 80rpx;"></view>
+</view>

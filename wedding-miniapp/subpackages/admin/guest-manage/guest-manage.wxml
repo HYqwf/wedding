@@ -1,0 +1,162 @@
+<view class="guest-manage-page">
+  <!-- 加载态 -->
+  <view wx:if="{{loading && list.length === 0}}" class="loading-mask">
+    <text class="text-secondary">加载中...</text>
+  </view>
+
+  <block wx:else>
+    <!-- 搜索栏 -->
+    <view class="search-bar">
+      <view class="search-input-wrap">
+        <text class="search-icon">🔍</text>
+        <input
+          class="search-input"
+          placeholder="搜索姓名或手机号"
+          value="{{keyword}}"
+          bindinput="onSearchInput"
+          bindconfirm="onSearchInput"
+          confirm-type="search"
+        />
+        <text wx:if="{{keyword}}" class="search-clear" bindtap="onClearSearch">✕</text>
+      </view>
+    </view>
+
+    <!-- 分组筛选 -->
+    <scroll-view scroll-x class="group-filter" enhanced show-scrollbar="{{false}}">
+      <view class="group-filter__inner">
+        <view
+          class="group-tag {{currentGroup === '' ? 'active' : ''}}"
+          bindtap="onGroupFilter"
+          data-group=""
+        >
+          全部
+        </view>
+        <view
+          wx:for="{{groups}}"
+          wx:key="id"
+          class="group-tag {{currentGroup === item.id ? 'active' : ''}}"
+          bindtap="onGroupFilter"
+          data-group="{{item.id}}"
+        >
+          {{item.name}}（{{item.count}}）
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 来宾列表 -->
+    <view class="guest-list">
+      <view
+        wx:for="{{list}}"
+        wx:key="id"
+        class="guest-card card"
+      >
+        <view class="guest-main">
+          <view class="guest-avatar">
+            <text>{{item.name[0]}}</text>
+          </view>
+          <view class="guest-info">
+            <view class="guest-name-row">
+              <text class="guest-name">{{item.name}}</text>
+              <view wx:if="{{item.checkedIn}}" class="badge badge-success">已签到</view>
+              <view wx:else class="badge badge-default">未签到</view>
+            </view>
+            <text class="guest-detail">{{item.tableName}} · {{item.group}}</text>
+            <text class="guest-phone" bindtap="callGuest" data-phone="{{item.phone}}">{{item.phone}}</text>
+          </view>
+        </view>
+        <view class="guest-actions">
+          <text class="action-btn" bindtap="showEditGuest" data-index="{{index}}">编辑</text>
+          <text class="action-btn action-btn-danger" bindtap="onDeleteGuest" data-index="{{index}}">删除</text>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view wx:if="{{!loading && list.length === 0}}" class="empty-state">
+        <text class="empty-state__icon">👥</text>
+        <text class="empty-state__text">暂无来宾数据</text>
+      </view>
+
+      <!-- 加载更多 -->
+      <view wx:if="{{loading && list.length > 0}}" class="loading-more">
+        <text class="text-secondary text-sm">加载中...</text>
+      </view>
+      <view wx:if="{{!hasMore && list.length > 0}}" class="load-end text-center text-hint text-sm">
+        — 已全部加载 —
+      </view>
+    </view>
+  </block>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <button class="btn-outline import-btn" bindtap="showImportPanel">批量导入</button>
+    <button class="btn-primary add-btn" bindtap="showAddGuest">+ 添加来宾</button>
+  </view>
+
+  <!-- 新增/编辑弹窗 -->
+  <view wx:if="{{showEditModal}}" class="modal-mask" bindtap="closeEditModal">
+    <view class="modal-panel" catchtap>
+      <text class="modal-title">{{editMode === 'add' ? '添加来宾' : '编辑来宾'}}</text>
+
+      <view class="form-group">
+        <text class="form-label">姓名 *</text>
+        <input
+          class="form-input"
+          placeholder="请输入来宾姓名"
+          value="{{form.name}}"
+          data-field="name"
+          bindinput="onFormInput"
+          maxlength="20"
+        />
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">手机号</text>
+        <input
+          class="form-input"
+          placeholder="请输入手机号"
+          type="number"
+          value="{{form.phone}}"
+          data-field="phone"
+          bindinput="onFormInput"
+          maxlength="11"
+        />
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">桌位</text>
+        <input
+          class="form-input"
+          placeholder="如：3号桌"
+          value="{{form.tableName}}"
+          data-field="tableName"
+          bindinput="onFormInput"
+          maxlength="20"
+        />
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">分组</text>
+        <input
+          class="form-input"
+          placeholder="如：新郎方、新娘方"
+          value="{{form.group}}"
+          data-field="group"
+          bindinput="onFormInput"
+          maxlength="20"
+        />
+      </view>
+
+      <view class="modal-actions">
+        <button class="btn-outline modal-btn" bindtap="closeEditModal">取消</button>
+        <button
+          class="btn-primary modal-btn"
+          bindtap="submitForm"
+          disabled="{{submitting}}"
+          loading="{{submitting}}"
+        >
+          确定
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

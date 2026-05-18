@@ -1,0 +1,94 @@
+<view class="auth-page">
+  <!-- 渐变背景 -->
+  <view class="gradient-bg">
+    <view class="layer-1"></view>
+    <view class="layer-2"></view>
+    <view class="layer-3"></view>
+  </view>
+
+  <!-- 内容区 -->
+  <view class="auth-content" style="padding-top: {{statusBarHeight + 80}}px;">
+    <!-- 情侣剪影 SVG -->
+    <view class="couple-illustration">
+      <svg viewBox="0 0 200 160" class="couple-svg">
+        <!-- 新郎 -->
+        <circle cx="75" cy="45" r="18" fill="rgba(255,255,255,0.9)" />
+        <rect x="57" y="65" width="36" height="50" rx="8" fill="rgba(255,255,255,0.85)" />
+        <!-- 新娘 -->
+        <circle cx="125" cy="45" r="18" fill="rgba(255,255,255,0.9)" />
+        <path d="M107 65 Q107 90 95 115 L155 115 Q143 90 143 65 Z" fill="rgba(255,255,255,0.85)" />
+        <!-- 爱心 -->
+        <path d="M100 80 Q90 70 82 75 Q75 80 85 90 L100 105 L115 90 Q125 80 118 75 Q110 70 100 80 Z" fill="rgba(255,255,255,0.95)" />
+      </svg>
+    </view>
+
+    <!-- 标题 -->
+    <view class="title-section">
+      <text class="main-title">WeddingJoy</text>
+      <text class="sub-title">记录每一份幸福时刻</text>
+    </view>
+
+    <!-- 已授权：显示头像昵称 -->
+    <view wx:if="{{step === 'done'}}" class="profile-preview">
+      <image wx:if="{{avatarUrl}}" src="{{avatarUrl}}" class="avatar-img" />
+      <view wx:else class="avatar-placeholder">?</view>
+      <text class="nickname-text">{{nickName || '用户'}}</text>
+    </view>
+
+    <!-- Step 1: 选择头像 -->
+    <view wx:if="{{step === 'avatar'}}" class="step-section">
+      <button class="btn-authorize" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <view class="btn-icon-circle">
+          <text class="btn-icon">&#x1F464;</text>
+        </view>
+        <text class="btn-text">微信授权登录</text>
+        <text class="btn-hint">获取头像和昵称以开始使用</text>
+      </button>
+    </view>
+
+    <!-- Step 2: 输入昵称 -->
+    <view wx:if="{{step === 'nickname'}}" class="step-section">
+      <!-- 头像预览 -->
+      <view class="avatar-preview-mini">
+        <image src="{{avatarUrl}}" class="preview-img" />
+        <text class="preview-check">&#x2713;</text>
+      </view>
+
+      <!-- 昵称输入 -->
+      <text class="nickname-label">请输入您的昵称</text>
+      <view class="nickname-input-wrap">
+        <input
+          type="nickname"
+          class="nickname-input"
+          placeholder="点击输入昵称"
+          placeholder-style="color: #B4B2A9;"
+          value="{{nickName}}"
+          bindinput="onNicknameInput"
+          bindconfirm="onNicknameConfirm"
+          bindblur="onNicknameConfirm"
+        />
+      </view>
+
+      <!-- 确认按钮 -->
+      <button class="btn-confirm" bindtap="onConfirmAuth">开始使用</button>
+    </view>
+
+    <!-- 跳过按钮 -->
+    <view wx:if="{{step === 'done'}}" class="skip-section">
+      <button class="btn-skip" bindtap="onSkip">进入应用</button>
+    </view>
+  </view>
+
+  <!-- 底部装饰 -->
+  <view class="bottom-deco">
+    <text class="deco-text">v1.0.0 MVP</text>
+  </view>
+
+  <!-- 加载遮罩 -->
+  <view wx:if="{{loading}}" class="loading-overlay">
+    <view class="loading-box">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">授权中...</text>
+    </view>
+  </view>
+</view>

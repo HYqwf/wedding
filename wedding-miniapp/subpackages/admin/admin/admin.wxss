@@ -1,0 +1,201 @@
+.admin-page {
+  min-height: 100vh;
+  padding: 24rpx 32rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+}
+
+/* ========== 实时状态条 ========== */
+.live-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+  margin-bottom: 24rpx;
+  background: linear-gradient(135deg, #D4537E, #E87A9F);
+  border-radius: 20rpx;
+  color: #FFFFFF;
+}
+
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.live-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #FFFFFF;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.live-text {
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.live-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.live-num {
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.live-label {
+  font-size: 20rpx;
+  opacity: 0.85;
+}
+
+.live-divider {
+  width: 1rpx;
+  height: 48rpx;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ========== 婚礼状态卡 ========== */
+.status-card {
+  margin-bottom: 24rpx;
+}
+
+.status-header {
+  margin-bottom: 16rpx;
+}
+
+.status-badge {
+  padding: 6rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.status-preparing {
+  background: var(--color-primary-bg);
+  color: var(--color-primary);
+}
+
+.status-ongoing {
+  background: #E6F7ED;
+  color: var(--color-success);
+}
+
+.status-ended {
+  background: #F0F0F0;
+  color: var(--color-text-secondary);
+}
+
+.status-body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========== 数据概览 ========== */
+.overview-card {
+  margin-bottom: 32rpx;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16rpx;
+}
+
+.overview-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 0;
+}
+
+.overview-icon {
+  font-size: 40rpx;
+  margin-bottom: 8rpx;
+}
+
+.overview-num {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: var(--color-primary);
+  line-height: 1.2;
+}
+
+.overview-label {
+  font-size: 22rpx;
+  color: var(--color-text-secondary);
+  margin-top: 4rpx;
+}
+
+.overview-sub {
+  font-size: 20rpx;
+  color: var(--color-text-hint);
+}
+
+/* ========== 管理模块入口 ========== */
+.section-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: var(--color-text);
+  margin-bottom: 20rpx;
+  padding-left: 16rpx;
+  border-left: 6rpx solid var(--color-primary);
+}
+
+.module-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.module-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 32rpx;
+  margin-bottom: 16rpx;
+  transition: opacity 0.2s;
+}
+
+.module-card:active {
+  opacity: 0.7;
+}
+
+.module-info {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.module-icon {
+  font-size: 44rpx;
+}
+
+.module-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.module-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: var(--color-text);
+  margin-bottom: 4rpx;
+}
+
+.module-desc {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+.module-arrow {
+  font-size: 28rpx;
+  color: var(--color-text-hint);
+}

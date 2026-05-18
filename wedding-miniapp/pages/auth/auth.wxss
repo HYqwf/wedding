@@ -1,0 +1,331 @@
+/* ========== 登录授权页 ========== */
+.auth-page {
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 渐变背景 */
+.gradient-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.layer-1 {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, #D4537E 0%, #E8729A 35%, #F4C0D1 65%, #FFF5F7 100%);
+}
+
+.layer-2 {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.25) 0%, transparent 50%);
+}
+
+.layer-3 {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at 70% 80%, rgba(201,169,110,0.1) 0%, transparent 40%);
+}
+
+/* 内容区 */
+.auth-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 60rpx;
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 情侣剪影 */
+.couple-illustration {
+  width: 320rpx;
+  height: 260rpx;
+  margin-bottom: 20rpx;
+}
+
+.couple-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* 标题 */
+.title-section {
+  text-align: center;
+  margin-bottom: 48rpx;
+}
+
+.main-title {
+  display: block;
+  font-size: 60rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-shadow: 0 4rpx 16rpx rgba(0,0,0,0.1);
+  letter-spacing: 4rpx;
+}
+
+.sub-title {
+  display: block;
+  font-size: 28rpx;
+  color: rgba(255,255,255,0.85);
+  margin-top: 12rpx;
+  letter-spacing: 2rpx;
+}
+
+/* 授权步骤区 */
+.step-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 40rpx;
+}
+
+/* 授权按钮 */
+.btn-authorize {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 520rpx;
+  height: 220rpx;
+  background: rgba(255,255,255,0.95);
+  border-radius: 32rpx;
+  box-shadow: 0 8rpx 40rpx rgba(212,83,126,0.25);
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.btn-authorize::after {
+  border: none;
+}
+
+.btn-icon-circle {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 48rpx;
+  background: linear-gradient(135deg, #FFF5F7, #F4C0D1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20rpx;
+}
+
+.btn-icon {
+  font-size: 48rpx;
+}
+
+.btn-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #D4537E;
+}
+
+.btn-hint {
+  font-size: 24rpx;
+  color: #B4B2A9;
+  margin-top: 8rpx;
+}
+
+/* 头像预览（昵称步骤） */
+.avatar-preview-mini {
+  position: relative;
+  margin-bottom: 32rpx;
+}
+
+.preview-img {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  border: 4rpx solid #FFFFFF;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.1);
+}
+
+.preview-check {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 36rpx;
+  height: 36rpx;
+  background: #0F6E56;
+  color: #FFFFFF;
+  font-size: 20rpx;
+  border-radius: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3rpx solid #FFFFFF;
+}
+
+/* 昵称输入 */
+.nickname-label {
+  font-size: 28rpx;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 16rpx;
+}
+
+.nickname-input-wrap {
+  width: 520rpx;
+  margin-bottom: 32rpx;
+}
+
+.nickname-input {
+  width: 520rpx;
+  height: 88rpx;
+  background: rgba(255,255,255,0.95);
+  border-radius: 44rpx;
+  padding: 0 40rpx;
+  font-size: 28rpx;
+  text-align: center;
+  box-sizing: border-box;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.05);
+}
+
+/* 确认按钮 */
+.btn-confirm {
+  width: 520rpx;
+  height: 88rpx;
+  background: linear-gradient(135deg, #C9A96E, #E0C48F);
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: 600;
+  border-radius: 44rpx;
+  box-shadow: 0 6rpx 24rpx rgba(201,169,110,0.35);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 88rpx;
+}
+
+.btn-confirm::after {
+  border: none;
+}
+
+/* 已授权预览 */
+.profile-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 40rpx;
+  padding: 40rpx;
+  background: rgba(255,255,255,0.15);
+  border-radius: 24rpx;
+  backdrop-filter: blur(10px);
+}
+
+.avatar-img {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 64rpx;
+  border: 4rpx solid rgba(255,255,255,0.8);
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.1);
+}
+
+.avatar-placeholder {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 64rpx;
+  background: rgba(255,255,255,0.3);
+  color: #FFFFFF;
+  font-size: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nickname-text {
+  margin-top: 16rpx;
+  font-size: 32rpx;
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+/* 跳过按钮 */
+.skip-section {
+  margin-top: 60rpx;
+}
+
+.btn-skip {
+  font-size: 28rpx;
+  color: rgba(255,255,255,0.7);
+  background: transparent;
+  border: 2rpx solid rgba(255,255,255,0.4);
+  border-radius: 40rpx;
+  width: 320rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-skip::after {
+  border: none;
+}
+
+/* 底部装饰 */
+.bottom-deco {
+  position: fixed;
+  bottom: 60rpx;
+  left: 0;
+  right: 0;
+  text-align: center;
+  z-index: 1;
+}
+
+.deco-text {
+  font-size: 22rpx;
+  color: rgba(255,255,255,0.4);
+}
+
+/* 加载遮罩 */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.loading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx;
+  background: rgba(255,255,255,0.95);
+  border-radius: 24rpx;
+}
+
+.loading-spinner {
+  width: 56rpx;
+  height: 56rpx;
+  border: 4rpx solid rgba(212,83,126,0.2);
+  border-top-color: #D4537E;
+  border-radius: 50%;
+  animation: auth-spin 0.8s linear infinite;
+}
+
+.loading-text {
+  margin-top: 20rpx;
+  font-size: 26rpx;
+  color: #888780;
+}
+
+@keyframes auth-spin {
+  to { transform: rotate(360deg); }
+}

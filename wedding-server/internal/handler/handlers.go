@@ -1,0 +1,33 @@
+package handler
+
+import "wedding-server/internal/service"
+
+// Handlers 聚合所有 Handler
+type Handlers struct {
+	Auth     *AuthHandler
+	User     *UserHandler
+	Wedding  *WeddingHandler
+	Guest    *GuestHandler
+	Wish     *WishHandler
+	Photo    *PhotoHandler
+	Checkin  *CheckinHandler
+	Shake    *ShakeHandler
+	Visitor  *VisitorHandler
+	Admin    *AdminHandler
+}
+
+// NewHandlers 创建所有 Handler 实例
+func NewHandlers(services *service.Services) *Handlers {
+	return &Handlers{
+		Auth:     NewAuthHandler(services.Auth),
+		User:     NewUserHandler(services.User),
+		Wedding:  NewWeddingHandler(services.Wedding),
+		Guest:    NewGuestHandler(services.Guest),
+		Wish:     NewWishHandler(services.Wish),
+		Photo:    NewPhotoHandler(services.Photo),
+		Checkin:  NewCheckinHandler(services.Checkin),
+		Shake:    NewShakeHandler(services.Shake),
+		Visitor:  NewVisitorHandler(services.Visitor),
+		Admin:    NewAdminHandler(services.Admin),
+	}
+}

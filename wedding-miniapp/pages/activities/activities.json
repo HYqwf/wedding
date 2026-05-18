@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "我的活动",
+  "navigationBarBackgroundColor": "#D4537E",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#FFF5F7",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 100,
+  "usingComponents": {
+    "activity-card": "/components/activity-card/activity-card"
+  }
+}

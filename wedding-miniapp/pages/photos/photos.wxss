@@ -1,0 +1,215 @@
+.photos-page {
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+/* ========== 顶部操作栏 ========== */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+  background: #FFFFFF;
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.photo-count {
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+}
+
+.upload-btn {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 12rpx 24rpx;
+  background: linear-gradient(135deg, #D4537E, #E87A9F);
+  border-radius: 32rpx;
+  transition: transform 0.2s;
+}
+
+.upload-btn:active {
+  transform: scale(0.95);
+}
+
+.upload-btn-icon {
+  color: #FFFFFF;
+  font-size: 28rpx;
+}
+
+.upload-btn-text {
+  color: #FFFFFF;
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+/* ========== 照片网格 ========== */
+.photo-scroll {
+  height: calc(100vh - 88rpx);
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4rpx;
+  padding: 4rpx;
+}
+
+.photo-grid-item {
+  position: relative;
+  padding-top: 100%;
+  overflow: hidden;
+}
+
+.photo-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.2s;
+}
+
+.photo-grid-item:active .photo-thumb {
+  opacity: 0.8;
+}
+
+.photo-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 8rpx 12rpx;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.5));
+}
+
+.photo-likes {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  justify-content: flex-end;
+  padding: 8rpx;
+}
+
+.photo-like-icon {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.photo-like-icon.liked {
+  color: #FF6B8A;
+}
+
+.photo-like-count {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ========== 上传面板 ========== */
+.upload-panel-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s;
+}
+
+.upload-panel {
+  width: 80%;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 48rpx 32rpx;
+  animation: scaleIn 0.3s ease-out;
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.panel-title {
+  display: block;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 500;
+  color: var(--color-text);
+  margin-bottom: 40rpx;
+}
+
+.upload-options {
+  display: flex;
+  gap: 32rpx;
+  margin-bottom: 32rpx;
+}
+
+.upload-option {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  padding: 32rpx 0;
+  background: var(--color-bg);
+  border-radius: 16rpx;
+  transition: transform 0.2s;
+}
+
+.upload-option:active {
+  transform: scale(0.95);
+}
+
+.option-icon {
+  font-size: 48rpx;
+}
+
+.option-text {
+  font-size: 26rpx;
+  color: var(--color-text);
+}
+
+.preview-area {
+  position: relative;
+  margin-bottom: 24rpx;
+}
+
+.preview-img {
+  width: 100%;
+  height: 320rpx;
+  border-radius: 12rpx;
+}
+
+.remove-preview {
+  position: absolute;
+  top: -12rpx;
+  right: -12rpx;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #FFFFFF;
+  font-size: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-desc-input {
+  width: 100%;
+  min-height: 80rpx;
+  background: var(--color-bg);
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  font-size: 26rpx;
+  color: var(--color-text);
+  box-sizing: border-box;
+}
+
+.load-end {
+  padding: 24rpx 0;
+}

@@ -1,0 +1,163 @@
+/* ========== 活动卡片组件 ========== */
+.activity-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 20rpx rgba(0,0,0,0.06);
+  transition: transform 0.2s;
+}
+
+.activity-card:active {
+  transform: scale(0.98);
+}
+
+/* 封面 */
+.card-cover {
+  position: relative;
+  height: 280rpx;
+  overflow: hidden;
+}
+
+.cover-img {
+  width: 100%;
+  height: 100%;
+}
+
+.cover-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #D4537E 0%, #F4C0D1 50%, #C9A96E 100%);
+}
+
+.placeholder-names {
+  font-size: 52rpx;
+  font-weight: 700;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 4rpx;
+}
+
+/* 身份标签 */
+.role-badge {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  display: flex;
+  align-items: center;
+  padding: 8rpx 18rpx;
+  border-radius: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.12);
+}
+
+.role-icon {
+  font-size: 24rpx;
+  margin-right: 6rpx;
+}
+
+.role-text {
+  font-size: 22rpx;
+  font-weight: 500;
+  color: var(--color-text, #2C2C2A);
+}
+
+/* 公开标识 */
+.public-badge {
+  position: absolute;
+  top: 20rpx;
+  left: 20rpx;
+  width: 48rpx;
+  height: 48rpx;
+  background: rgba(255,255,255,0.9);
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.1);
+}
+
+.public-icon {
+  font-size: 28rpx;
+}
+
+/* 信息区 */
+.card-body {
+  padding: 24rpx 28rpx 28rpx;
+  position: relative;
+}
+
+.card-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--color-text, #2C2C2A);
+  line-height: 1.3;
+}
+
+.card-meta {
+  margin-top: 8rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.meta-date {
+  font-size: 26rpx;
+  color: var(--color-text-secondary, #888780);
+}
+
+.meta-venue {
+  font-size: 24rpx;
+  color: var(--color-text-hint, #B4B2A9);
+  margin-top: 2rpx;
+}
+
+/* 统计 */
+.card-stats {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid var(--color-border, #F4C0D1);
+}
+
+.stat-chip {
+  display: flex;
+  align-items: center;
+  margin-right: 28rpx;
+}
+
+.stat-emoji {
+  font-size: 22rpx;
+  margin-right: 6rpx;
+}
+
+.stat-num {
+  font-size: 24rpx;
+  color: var(--color-text-secondary, #888780);
+  font-weight: 500;
+}
+
+/* 管理入口 */
+.admin-entry {
+  position: absolute;
+  bottom: 24rpx;
+  right: 24rpx;
+  display: flex;
+  align-items: center;
+  padding: 10rpx 24rpx;
+  background: var(--color-primary, #D4537E);
+  border-radius: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(212,83,126,0.3);
+}
+
+.admin-icon {
+  font-size: 22rpx;
+  margin-right: 6rpx;
+}
+
+.admin-text {
+  font-size: 24rpx;
+  color: #FFFFFF;
+  font-weight: 500;
+}

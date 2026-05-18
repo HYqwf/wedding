@@ -1,0 +1,279 @@
+/* ========== 搜索栏 ========== */
+.search-bar {
+  padding: 16rpx 32rpx;
+  background: #FFFFFF;
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 16rpx 20rpx;
+  background: var(--color-bg);
+  border-radius: 32rpx;
+}
+
+.search-icon {
+  font-size: 28rpx;
+  flex-shrink: 0;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: var(--color-text);
+}
+
+.search-clear {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+  padding: 8rpx;
+  flex-shrink: 0;
+}
+
+/* ========== 分组筛选 ========== */
+.group-filter {
+  white-space: nowrap;
+  padding: 16rpx 32rpx;
+  background: #FFFFFF;
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.group-filter__inner {
+  display: inline-flex;
+  gap: 16rpx;
+}
+
+.group-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 10rpx 24rpx;
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+  background: var(--color-bg);
+  border-radius: 24rpx;
+  transition: all 0.2s;
+}
+
+.group-tag.active {
+  color: #FFFFFF;
+  background: #D4537E;
+  font-weight: 500;
+}
+
+/* ========== 来宾列表 ========== */
+.guest-list {
+  padding: 24rpx 32rpx;
+  padding-bottom: 160rpx;
+}
+
+.guest-card {
+  margin-bottom: 20rpx;
+  padding: 24rpx;
+}
+
+.guest-main {
+  display: flex;
+  gap: 20rpx;
+}
+
+.guest-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #D4537E, #E87A9F);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.guest-avatar text {
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: 500;
+}
+
+.guest-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.guest-name-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.guest-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.guest-detail {
+  display: block;
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+  margin-bottom: 4rpx;
+}
+
+.guest-phone {
+  display: block;
+  font-size: 24rpx;
+  color: #185FA5;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2rpx 12rpx;
+  font-size: 20rpx;
+  border-radius: 8rpx;
+}
+
+.badge-success {
+  background: #E8F8F0;
+  color: #0F6E56;
+}
+
+.badge-default {
+  background: var(--color-bg);
+  color: var(--color-text-secondary);
+}
+
+.guest-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 24rpx;
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid var(--color-border);
+}
+
+.action-btn {
+  font-size: 26rpx;
+  color: #185FA5;
+  padding: 4rpx 0;
+}
+
+.action-btn-danger {
+  color: #E24B4A;
+}
+
+/* ========== 底部操作栏 ========== */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16rpx 32rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  background: #FFFFFF;
+  border-top: 1rpx solid var(--color-border);
+  z-index: 50;
+  display: flex;
+  gap: 20rpx;
+}
+
+.add-btn {
+  flex: 1;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.import-btn {
+  flex-shrink: 0;
+  width: 200rpx;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+}
+
+/* ========== 弹窗 ========== */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s;
+}
+
+.modal-panel {
+  width: 85%;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 48rpx 32rpx;
+  animation: scaleIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-title {
+  display: block;
+  text-align: center;
+  font-size: 34rpx;
+  font-weight: 500;
+  color: var(--color-text);
+  margin-bottom: 40rpx;
+}
+
+.form-group {
+  margin-bottom: 28rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  margin-bottom: 12rpx;
+}
+
+.form-input {
+  width: 100%;
+  height: 80rpx;
+  padding: 0 20rpx;
+  background: var(--color-bg);
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: var(--color-text);
+  box-sizing: border-box;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 40rpx;
+}
+
+.modal-btn {
+  flex: 1;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+}
+
+/* ========== 加载 & 空状态 ========== */
+.loading-more {
+  padding: 24rpx 0;
+  text-align: center;
+}
+
+.load-end {
+  padding: 24rpx 0;
+}

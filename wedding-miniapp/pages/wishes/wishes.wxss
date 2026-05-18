@@ -1,0 +1,262 @@
+.wishes-page {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ========== 浮动按钮 ========== */
+.fab {
+  position: fixed;
+  right: 40rpx;
+  bottom: calc(180rpx + env(safe-area-inset-bottom));
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #D4537E, #E87A9F);
+  box-shadow: 0 4rpx 20rpx rgba(212, 83, 126, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  transition: transform 0.2s;
+}
+
+.fab:active {
+  transform: scale(0.9);
+}
+
+.fab-icon {
+  color: #FFFFFF;
+  font-size: 48rpx;
+  font-weight: 300;
+}
+
+/* ========== 瀑布流 ========== */
+.wish-list {
+  height: 100vh;
+}
+
+.waterfall {
+  display: flex;
+  gap: 16rpx;
+  padding: 24rpx 24rpx;
+}
+
+.waterfall-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+/* ========== 祝福卡片 ========== */
+.wish-card {
+  padding: 24rpx;
+}
+
+.wish-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.wish-avatar {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12rpx;
+  color: #FFFFFF;
+  font-size: 24rpx;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.wish-meta {
+  flex: 1;
+}
+
+.wish-name {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.wish-time {
+  display: block;
+  font-size: 20rpx;
+  color: var(--color-text-hint);
+}
+
+.wish-content {
+  font-size: 26rpx;
+  color: var(--color-text);
+  line-height: 1.6;
+  word-break: break-all;
+  margin-bottom: 12rpx;
+}
+
+.wish-image {
+  width: 100%;
+  border-radius: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.wish-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.wish-like {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 8rpx 16rpx;
+}
+
+.wish-like:active {
+  opacity: 0.7;
+}
+
+.like-icon {
+  font-size: 28rpx;
+  color: var(--color-text-hint);
+  transition: color 0.2s;
+}
+
+.like-icon.liked {
+  color: var(--color-primary);
+}
+
+.like-count {
+  font-size: 22rpx;
+  color: var(--color-text-secondary);
+}
+
+/* ========== 发送面板 ========== */
+.send-panel-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  animation: fadeIn 0.2s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.send-panel {
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 40rpx 32rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.panel-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.panel-close {
+  font-size: 36rpx;
+  color: var(--color-text-hint);
+  padding: 8rpx;
+}
+
+.wish-input {
+  width: 100%;
+  min-height: 160rpx;
+  max-height: 300rpx;
+  background: var(--color-bg);
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  color: var(--color-text);
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+.char-count {
+  display: block;
+  text-align: right;
+  font-size: 22rpx;
+  color: var(--color-text-hint);
+  margin-top: 8rpx;
+}
+
+.image-upload-area {
+  position: relative;
+  margin-top: 20rpx;
+}
+
+.preview-img {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 12rpx;
+}
+
+.upload-placeholder {
+  width: 200rpx;
+  height: 200rpx;
+  border: 2rpx dashed var(--color-border);
+  border-radius: 12rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+.upload-icon {
+  font-size: 48rpx;
+  color: var(--color-text-hint);
+}
+
+.upload-text {
+  font-size: 22rpx;
+  color: var(--color-text-hint);
+}
+
+.remove-img {
+  position: absolute;
+  top: -12rpx;
+  right: -12rpx;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #FFFFFF;
+  font-size: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.load-end {
+  padding: 24rpx 0;
+}

@@ -1,0 +1,52 @@
+<view class="activity-card" bindtap="onTap" bindlongpress="onLongPress">
+  <!-- 封面区 -->
+  <view class="card-cover">
+    <image wx:if="{{activity.coverUrl}}" src="{{activity.coverUrl}}" mode="aspectFill" class="cover-img" />
+    <view wx:else class="cover-placeholder">
+      <text class="placeholder-names">{{activity.title}}</text>
+    </view>
+
+    <!-- 身份标签 -->
+    <view class="role-badge" style="background: {{activity.roleColor || 'rgba(255,255,255,0.95)'}};">
+      <text class="role-icon">{{activity.roleIcon}}</text>
+      <text class="role-text">{{activity.roleLabel}}</text>
+    </view>
+
+    <!-- 公开标识 -->
+    <view wx:if="{{activity.isPublic}}" class="public-badge">
+      <text class="public-icon">&#x1F310;</text>
+    </view>
+  </view>
+
+  <!-- 信息区 -->
+  <view class="card-body">
+    <text class="card-title">{{activity.title}}</text>
+
+    <view class="card-meta">
+      <text class="meta-date">{{activity.date}}</text>
+      <text class="meta-venue">{{activity.venue}}</text>
+    </view>
+
+    <!-- 统计 -->
+    <view class="card-stats">
+      <view class="stat-chip">
+        <text class="stat-emoji">&#x1F48C;</text>
+        <text class="stat-num">{{activity.stats.wishCount || 0}}</text>
+      </view>
+      <view class="stat-chip">
+        <text class="stat-emoji">&#x1F4F7;</text>
+        <text class="stat-num">{{activity.stats.photoCount || 0}}</text>
+      </view>
+      <view wx:if="{{activity.stats.checkinRate > 0}}" class="stat-chip">
+        <text class="stat-emoji">&#x2713;</text>
+        <text class="stat-num">{{activity.stats.checkinRate}}%</text>
+      </view>
+    </view>
+
+    <!-- 管理入口 -->
+    <view wx:if="{{activity.role === 'admin'}}" class="admin-entry" catchtap="onAdminTap">
+      <text class="admin-icon">&#x2699;</text>
+      <text class="admin-text">管理</text>
+    </view>
+  </view>
+</view>

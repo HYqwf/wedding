@@ -1,0 +1,133 @@
+<view class="wishes-manage-page">
+  <!-- 顶部操作栏 -->
+  <view class="top-bar">
+    <view class="search-bar input-wrapper">
+      <text class="search-icon">🔍</text>
+      <input
+        type="text"
+        placeholder="搜索祝福内容"
+        value="{{keyword}}"
+        bindinput="onSearchInput"
+      />
+    </view>
+    <view
+      class="batch-btn {{batchMode ? 'active' : ''}}"
+      bindtap="toggleBatchMode"
+    >
+      {{batchMode ? '取消' : '批量'}}
+    </view>
+  </view>
+
+  <!-- 批量操作按钮 -->
+  <view wx:if="{{batchMode}}" class="batch-actions">
+    <text class="batch-info">已选 {{selectedCount}} 条</text>
+    <view class="batch-btn-group">
+      <view class="batch-action-btn approve" data-action="approve" bindtap="onBatchAction">
+        批量通过
+      </view>
+      <view class="batch-action-btn reject" data-action="reject" bindtap="onBatchAction">
+        批量拒绝
+      </view>
+    </view>
+  </view>
+
+  <!-- 筛选 Tab -->
+  <view class="filter-tabs">
+    <view
+      wx:for="{{filterTabs}}"
+      wx:key="key"
+      class="filter-tab {{activeFilter === item.key ? 'active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onFilterChange"
+    >
+      {{item.label}}
+      <text wx:if="{{item.key === 'pending' && stats.pending > 0}}" class="badge">
+        {{stats.pending}}
+      </text>
+    </view>
+  </view>
+
+  <!-- 祝福列表 -->
+  <view class="wish-list">
+    <view
+      wx:for="{{list}}"
+      wx:key="id"
+      class="wish-card card"
+    >
+      <view class="wish-header">
+        <!-- 批量选择 -->
+        <view
+          wx:if="{{batchMode}}"
+          class="wish-checkbox {{selectedIdsMap[item.id] ? 'checked' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="onSelectItem"
+        >
+          <text wx:if="{{selectedIdsMap[item.id]}}">✓</text>
+        </view>
+
+        <view class="wish-avatar">
+          <text>{{item.nickName[0]}}</text>
+        </view>
+        <view class="wish-meta">
+          <text class="wish-name">{{item.nickName}}</text>
+          <text class="wish-time text-hint text-sm">{{item.timeAgoText}}</text>
+        </view>
+        <view class="wish-status status-{{item.status}}">
+          {{item.status === 'approved' ? '已通过' : item.status === 'rejected' ? '已拒绝' : '待审核'}}
+        </view>
+      </view>
+
+      <view class="wish-content">
+        <text>{{item.content}}</text>
+      </view>
+
+      <!-- 附图 -->
+      <view wx:if="{{item.hasImage && item.imageUrl}}" class="wish-image">
+        <image
+          src="{{item.imageUrl}}"
+          mode="aspectFill"
+          data-url="{{item.imageUrl}}"
+          bindtap="onPreviewImage"
+          class="wish-image__img"
+        />
+      </view>
+
+      <view class="wish-footer">
+        <text class="wish-likes text-hint text-sm">❤ {{item.likeCount}}</text>
+        <view wx:if="{{!batchMode}}" class="wish-actions">
+          <view
+            wx:if="{{item.status === 'pending'}}"
+            class="action-btn approve-btn"
+            data-id="{{item.id}}"
+            data-action="approve"
+            bindtap="onReview"
+          >
+            通过
+          </view>
+          <view
+            wx:if="{{item.status === 'pending'}}"
+            class="action-btn reject-btn"
+            data-id="{{item.id}}"
+            data-action="reject"
+            bindtap="onReview"
+          >
+            拒绝
+          </view>
+          <view
+            class="action-btn delete-btn"
+            data-id="{{item.id}}"
+            bindtap="onDelete"
+          >
+            删除
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{!loading && list.length === 0}}" class="empty-state">
+      <text class="empty-state__icon">💌</text>
+      <text class="empty-state__text">暂无祝福</text>
+    </view>
+  </view>
+</view>

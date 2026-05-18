@@ -1,0 +1,106 @@
+<view class="photos-page">
+  <!-- 顶部操作栏 -->
+  <view class="top-bar">
+    <text class="photo-count">共 {{photoCount}} 张照片</text>
+    <view wx:if="{{!isVisitor}}" class="upload-btn" bindtap="uploadPhoto">
+      <text class="upload-btn-icon">+</text>
+      <text class="upload-btn-text">上传照片</text>
+    </view>
+  </view>
+
+  <!-- 照片网格 -->
+  <scroll-view
+    scroll-y
+    class="photo-scroll"
+    enhanced
+    show-scrollbar="{{false}}"
+    bindscrolltolower="loadMore"
+    refresher-enabled
+    bindrefresherrefresh="onRefresh"
+    refresher-triggered="{{refreshing}}"
+  >
+    <view class="photo-grid">
+      <view
+        wx:for="{{photos}}"
+        wx:key="id"
+        class="photo-grid-item"
+        bindtap="previewPhoto"
+        data-index="{{index}}"
+      >
+        <image
+          src="{{item.thumbUrl || item.url}}"
+          class="photo-thumb"
+          mode="aspectFill"
+          lazy-load
+        />
+        <view class="photo-overlay">
+          <view class="photo-likes" catchtap="toggleLike" data-id="{{item.id}}">
+            <text class="photo-like-icon {{item.liked ? 'liked' : ''}}">{{item.liked ? '♥' : '♡'}}</text>
+            <text class="photo-like-count">{{item.likeCount}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{!loading && photos.length === 0}}" class="empty-state">
+      <text class="empty-state__icon">📷</text>
+      <text class="empty-state__text">还没有照片，快拍一张上传吧</text>
+    </view>
+
+    <!-- 加载状态 -->
+    <view wx:if="{{loading}}" class="loading-mask">
+      <text class="text-secondary text-sm">加载中...</text>
+    </view>
+    <view wx:if="{{noMore && photos.length > 0}}" class="load-end text-center text-hint text-sm">
+      — 已经到底了 —
+    </view>
+    <view style="height: 120rpx;"></view>
+  </scroll-view>
+
+  <!-- 上传照片弹窗 -->
+  <view wx:if="{{showUpload}}" class="upload-panel-mask" bindtap="closeUpload">
+    <view class="upload-panel" catchtap>
+      <text class="panel-title">上传照片</text>
+
+      <view class="upload-options">
+        <view class="upload-option" bindtap="chooseFromCamera">
+          <view class="option-icon">📷</view>
+          <text class="option-text">拍照</text>
+        </view>
+        <view class="upload-option" bindtap="chooseFromAlbum">
+          <view class="option-icon">🖼</view>
+          <text class="option-text">从相册选择</text>
+        </view>
+      </view>
+
+      <!-- 预览已选照片 -->
+      <view wx:if="{{previewUrl}}" class="preview-area">
+        <image src="{{previewUrl}}" class="preview-img" mode="aspectFill" />
+        <text class="remove-preview" bindtap="removePreview">✕</text>
+      </view>
+
+      <!-- 描述输入 -->
+      <textarea
+        wx:if="{{previewUrl}}"
+        class="photo-desc-input"
+        placeholder="添加描述（选填）"
+        maxlength="100"
+        value="{{description}}"
+        bindinput="onDescInput"
+        auto-height
+        show-confirm-bar="{{false}}"
+      />
+
+      <button
+        wx:if="{{previewUrl}}"
+        class="btn-primary mt-16"
+        bindtap="submitPhoto"
+        disabled="{{submitting}}"
+        loading="{{submitting}}"
+      >
+        上传
+      </button>
+    </view>
+  </view>
+</view>

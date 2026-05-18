@@ -1,0 +1,142 @@
+<view class="checkin-page">
+  <!-- 已签到状态 -->
+  <view wx:if="{{checkedIn}}" class="checked-view">
+    <view class="success-anim">
+      <view class="success-circle">
+        <text class="success-check">✓</text>
+      </view>
+    </view>
+    <text class="success-title">签到成功</text>
+    <view class="guest-card">
+      <view class="guest-card__header">
+        <text class="guest-name">{{guestInfo.name}}</text>
+        <view class="guest-table-tag tag-gold tag">{{guestInfo.tableName}}</view>
+      </view>
+      <view class="guest-card__info">
+        <view class="info-row">
+          <text class="info-label">桌位号</text>
+          <text class="info-value">{{guestInfo.tableName}}</text>
+        </view>
+        <view class="info-row" wx:if="{{guestInfo.seatNo}}">
+          <text class="info-label">座位号</text>
+          <text class="info-value">{{guestInfo.seatNo}}号</text>
+        </view>
+        <view class="info-row" wx:if="{{guestInfo.group}}">
+          <text class="info-label">关系</text>
+          <text class="info-value">{{guestInfo.group}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 签到看板 -->
+    <view class="board card mt-24">
+      <text class="card-title">签到看板</text>
+      <view class="board-stats">
+        <view class="board-progress">
+          <view class="progress-bar">
+            <view class="progress-fill" style="width: {{progressPercent}}%;"></view>
+          </view>
+          <text class="progress-text">{{checkedInCount}} / {{totalGuests}} 人已签到</text>
+        </view>
+      </view>
+      <view class="board-list">
+        <view
+          wx:for="{{recentCheckedList}}"
+          wx:key="id"
+          class="board-item"
+        >
+          <view class="board-avatar" style="background: {{item.color}};">
+            <text>{{item.name[0]}}</text>
+          </view>
+          <text class="board-name">{{item.name}}</text>
+          <text class="board-time">{{item.time}}</text>
+        </view>
+      </view>
+    </view>
+
+    <button class="btn-outline mt-16" bindtap="goHome">返回首页</button>
+  </view>
+
+  <!-- 未签到状态 -->
+  <view wx:else class="unchecked-view">
+    <view class="checkin-header">
+      <text class="checkin-title">来宾签到</text>
+      <text class="checkin-desc">请输入您的姓名完成签到</text>
+    </view>
+
+    <!-- 搜索框 -->
+    <view class="input-wrapper">
+      <text class="search-icon">⌕</text>
+      <input
+        class="search-input"
+        placeholder="请输入您的姓名"
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearch"
+        focus="{{autoFocus}}"
+      />
+    </view>
+
+    <!-- 搜索结果 -->
+    <view wx:if="{{searchResults.length > 0}}" class="search-results card">
+      <view
+        wx:for="{{searchResults}}"
+        wx:key="id"
+        class="result-item"
+        data-guest="{{item}}"
+        bindtap="onSelectGuest"
+      >
+        <view class="result-info">
+          <text class="result-name">{{item.name}}</text>
+          <text class="result-group">{{item.group}}</text>
+        </view>
+        <view class="result-table">
+          <text class="tag tag-gold">{{item.tableName}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 搜索提示 -->
+    <view wx:if="{{searched && searchResults.length === 0}}" class="empty-state">
+      <text class="empty-state__text">未找到匹配的来宾，请确认姓名后重试</text>
+    </view>
+
+    <!-- 手动签到表单 -->
+    <view wx:if="{{selectedGuest}}" class="confirm-card card mt-16">
+      <text class="card-title">确认签到信息</text>
+      <view class="confirm-info">
+        <view class="info-row">
+          <text class="info-label">姓名</text>
+          <text class="info-value">{{selectedGuest.name}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">桌位</text>
+          <text class="info-value">{{selectedGuest.tableName}}</text>
+        </view>
+        <view class="info-row" wx:if="{{selectedGuest.group}}">
+          <text class="info-label">关系</text>
+          <text class="info-value">{{selectedGuest.group}}</text>
+        </view>
+      </view>
+      <button
+        class="btn-primary mt-16"
+        bindtap="doCheckin"
+        disabled="{{submitting}}"
+        loading="{{submitting}}"
+      >
+        确认签到
+      </button>
+    </view>
+
+    <!-- 签到统计 -->
+    <view wx:if="{{totalGuests > 0}}" class="board card mt-16">
+      <text class="card-title">签到进度</text>
+      <view class="board-progress">
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{progressPercent}}%;"></view>
+        </view>
+        <text class="progress-text">{{checkedInCount}} / {{totalGuests}} 人已签到</text>
+      </view>
+    </view>
+  </view>
+</view>

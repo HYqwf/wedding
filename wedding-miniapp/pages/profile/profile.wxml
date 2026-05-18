@@ -1,0 +1,291 @@
+<view class="profile-page">
+
+  <!-- ==================== 用户资料卡 ==================== -->
+  <view class="profile-hero">
+    <!-- 装饰圆 -->
+    <view class="hero-circle hero-circle-1"></view>
+    <view class="hero-circle hero-circle-2"></view>
+
+    <!-- 头像（可点击同步） -->
+    <view class="avatar-wrapper" bindtap="onTapAvatar">
+      <image
+        wx:if="{{userInfo.avatarUrl}}"
+        class="avatar-img"
+        src="{{userInfo.avatarUrl}}"
+        mode="aspectFill"
+      />
+      <view wx:else class="avatar-placeholder">
+        <text>{{userInfo.nickName[0] || '我'}}</text>
+      </view>
+      <view class="avatar-edit-badge">
+        <text class="edit-icon">&#xe604;</text>
+      </view>
+    </view>
+
+    <!-- 昵称（可点击编辑） -->
+    <view class="nickname-row" bindtap="onTapNickname">
+      <text class="nickname-text">{{userInfo.nickName || '未设置昵称'}}</text>
+      <text class="edit-hint">修改</text>
+    </view>
+
+    <!-- 手机号 + 角色标签 -->
+    <view class="info-row">
+      <view wx:if="{{hasPhone}}" class="phone-badge">
+        <text class="phone-icon">&#xe656;</text>
+        <text class="phone-text">{{phone}}</text>
+      </view>
+      <button
+        wx:else
+        class="bind-phone-btn"
+        open-type="getPhoneNumber"
+        bindgetphonenumber="onGetPhoneNumber"
+      >
+        绑定手机号
+      </button>
+
+      <view wx:if="{{activeRole}}" class="role-badge" style="background: {{roleInfo.color}}20; color: {{roleInfo.color}};">
+        {{roleInfo.icon}} {{roleInfo.label}}
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 互动数据统计 ==================== -->
+  <view class="stats-card card">
+    <view class="stats-grid">
+      <view class="stat-item" bindtap="goToWishes">
+        <text class="stat-num">{{myStats.wishCount}}</text>
+        <text class="stat-label">发送祝福</text>
+      </view>
+      <view class="stat-item" bindtap="goToPhotos">
+        <text class="stat-num">{{myStats.photoCount}}</text>
+        <text class="stat-label">上传照片</text>
+      </view>
+      <view class="stat-item" bindtap="goToPhotos">
+        <text class="stat-num">{{myStats.likeCount}}</text>
+        <text class="stat-label">获赞数</text>
+      </view>
+      <view class="stat-item" bindtap="goToShakeGame">
+        <text class="stat-num">{{myStats.bestShakeScore}}</text>
+        <text class="stat-label">摇动最高</text>
+      </view>
+      <view class="stat-item" bindtap="goToAllCollections">
+        <text class="stat-num">{{myStats.collectCount}}</text>
+        <text class="stat-label">我的收藏</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 婚礼参与记录 ==================== -->
+  <view class="section-card card" wx:if="{{weddingList.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">我的婚礼</text>
+      <text class="section-more">共 {{weddingList.length}} 场</text>
+    </view>
+
+    <view class="wedding-timeline">
+      <view
+        class="timeline-item"
+        wx:for="{{weddingList}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        data-role="{{item.role}}"
+        bindtap="onWeddingTap"
+      >
+        <!-- 时间线圆点 -->
+        <view class="timeline-dot {{item.status === 'upcoming' ? 'dot-upcoming' : 'dot-ended'}}">
+          <view wx:if="{{item.status === 'upcoming'}}" class="dot-pulse"></view>
+        </view>
+        <!-- 时间线连线 -->
+        <view wx:if="{{index < weddingList.length - 1}}" class="timeline-line"></view>
+
+        <view class="timeline-card">
+          <view class="timeline-card-header">
+            <text class="wedding-names">{{item.groomName}} & {{item.brideName}}</text>
+            <view class="wedding-status-tag {{item.status === 'upcoming' ? 'tag-upcoming' : 'tag-ended'}}">
+              {{item.status === 'upcoming' ? '即将到来' : '已结束'}}
+            </view>
+          </view>
+          <view class="timeline-card-meta">
+            <text class="meta-date">{{item.date}}</text>
+            <text class="meta-role">{{item.role === 'admin' ? '管理员' : item.role === 'host' ? '主持人' : '宾客'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 我的收藏 ==================== -->
+  <view class="section-card card">
+    <view class="section-header">
+      <text class="section-title">我的收藏</text>
+      <text class="section-more" bindtap="goToAllCollections">查看全部 ></text>
+    </view>
+
+    <!-- 收藏 Tab -->
+    <view class="collect-tabs">
+      <view
+        wx:for="{{collectTabs}}"
+        wx:key="index"
+        class="collect-tab {{collectActiveTab === index ? 'tab-active' : ''}}"
+        data-index="{{index}}"
+        bindtap="onCollectTabChange"
+      >
+        <text>{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 收藏列表 -->
+    <view wx:if="{{collectList.length > 0}}" class="collect-list">
+      <view class="collect-item" wx:for="{{collectList}}" wx:key="id">
+        <!-- 照片类型 -->
+        <view wx:if="{{item.type === 'photo'}}" class="collect-photo-item">
+          <view class="collect-thumb" style="background: linear-gradient(135deg, #F4C0D1, #FFE8EE);">
+            <text class="thumb-placeholder">📷</text>
+          </view>
+          <view class="collect-info">
+            <text class="collect-title">{{item.title}}</text>
+            <text class="collect-from">{{item.fromUser}} · {{item.time}}</text>
+          </view>
+          <view
+            class="collect-remove"
+            data-id="{{item.id}}"
+            data-type="{{item.type}}"
+            bindtap="onRemoveCollect"
+          >
+            <text>取消</text>
+          </view>
+        </view>
+
+        <!-- 祝福类型 -->
+        <view wx:if="{{item.type === 'wish'}}" class="collect-wish-item">
+          <view class="wish-icon-wrap">
+            <text class="wish-icon">💌</text>
+          </view>
+          <view class="collect-info">
+            <text class="collect-title">{{item.content}}</text>
+            <text class="collect-from">{{item.fromUser}} · {{item.time}}</text>
+          </view>
+          <view
+            class="collect-remove"
+            data-id="{{item.id}}"
+            data-type="{{item.type}}"
+            bindtap="onRemoveCollect"
+          >
+            <text>取消</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空收藏 -->
+    <view wx:else class="empty-mini">
+      <text class="empty-mini-text">暂无收藏</text>
+    </view>
+  </view>
+
+  <!-- ==================== 浏览记录 ==================== -->
+  <view class="section-card card">
+    <view class="section-header">
+      <text class="section-title">浏览记录</text>
+      <text wx:if="{{browseList.length > 0}}" class="section-more section-danger" bindtap="onClearBrowse">清空</text>
+    </view>
+
+    <view wx:if="{{browseList.length > 0}}" class="browse-list">
+      <view class="browse-item" wx:for="{{browseList}}" wx:key="id">
+        <view class="browse-type-icon">
+          <text wx:if="{{item.type === 'photo'}}">📷</text>
+          <text wx:elif="{{item.type === 'wish'}}">💌</text>
+          <text wx:elif="{{item.type === 'shake'}}">摇</text>
+          <text wx:elif="{{item.type === 'checkin'}}">签</text>
+        </view>
+        <view class="browse-content">
+          <text class="browse-title">{{item.title}}</text>
+          <text class="browse-source">{{item.weddingName}} · {{item.time}}</text>
+        </view>
+        <view
+          class="browse-delete"
+          data-id="{{item.id}}"
+          bindtap="onDeleteBrowseItem"
+        >
+          <text>×</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="empty-mini">
+      <text class="empty-mini-text">暂无浏览记录</text>
+    </view>
+  </view>
+
+  <!-- ==================== 功能菜单 ==================== -->
+  <view class="section-card card">
+    <view class="menu-item" bindtap="goToWishes">
+      <text class="menu-text">我的祝福</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goToPhotos">
+      <text class="menu-text">我的照片</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goToShakeGame">
+      <text class="menu-text">摇一摇战绩</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view wx:if="{{activeRole === 'admin'}}" class="menu-item" bindtap="goToAdmin">
+      <view class="flex-row" style="gap: 12rpx;">
+        <text>⚙️</text>
+        <text class="menu-text">管理控制台</text>
+      </view>
+      <view class="flex-row" style="gap: 8rpx;">
+        <text class="tag" style="font-size: 20rpx;">后台</text>
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 关于 & 设置 ==================== -->
+  <view class="section-card card mt-16">
+    <view class="menu-item" bindtap="shareApp">
+      <text class="menu-text">分享给朋友</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="showAbout">
+      <text class="menu-text">关于 WeddingJoy</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+
+  <!-- ==================== 退出登录 ==================== -->
+  <view class="logout-section mt-24">
+    <view class="logout-btn" bindtap="onLogout">
+      <text>退出登录</text>
+    </view>
+  </view>
+
+  <!-- ==================== 修改昵称弹窗 ==================== -->
+  <view wx:if="{{showNicknamePopup}}" class="popup-mask" bindtap="onCancelNickname">
+    <view class="popup-card" catchtap="">
+      <text class="popup-title">修改昵称</text>
+      <view class="popup-input-wrap">
+        <input
+          class="popup-input"
+          type="text"
+          maxlength="20"
+          placeholder="请输入新昵称"
+          value="{{editingNickname}}"
+          bindinput="onNicknameInput"
+          focus="{{showNicknamePopup}}"
+        />
+        <text class="popup-counter">{{editingNickname.length}}/20</text>
+      </view>
+      <view class="popup-actions">
+        <view class="popup-btn popup-cancel" bindtap="onCancelNickname">取消</view>
+        <view class="popup-btn popup-confirm {{nicknameSaving ? 'disabled' : ''}}" bindtap="onConfirmNickname">
+          {{nicknameSaving ? '保存中...' : '确认'}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view style="height: 120rpx;"></view>
+</view>

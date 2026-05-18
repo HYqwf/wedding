@@ -1,0 +1,104 @@
+<view class="checkin-manage-page">
+  <!-- 统计卡片 -->
+  <view class="stats-bar card">
+    <view class="stats-bar__item">
+      <text class="stats-bar__num">{{stats.checked}}</text>
+      <text class="stats-bar__label">已签到</text>
+    </view>
+    <view class="stats-bar__divider"></view>
+    <view class="stats-bar__item">
+      <text class="stats-bar__num unchecked">{{stats.unchecked}}</text>
+      <text class="stats-bar__label">未签到</text>
+    </view>
+    <view class="stats-bar__divider"></view>
+    <view class="stats-bar__item">
+      <text class="stats-bar__num rate">{{checkinRate}}</text>
+      <text class="stats-bar__label">签到率</text>
+    </view>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <view class="search-input input-wrapper">
+      <text class="search-icon">🔍</text>
+      <input
+        type="text"
+        placeholder="搜索来宾姓名或手机号"
+        value="{{keyword}}"
+        bindinput="onSearchInput"
+        confirm-type="search"
+      />
+      <text wx:if="{{keyword}}" class="search-clear" bindtap="onClearSearch">✕</text>
+    </view>
+  </view>
+
+  <!-- 筛选 Tab -->
+  <view class="filter-tabs">
+    <view
+      wx:for="{{filterTabs}}"
+      wx:key="key"
+      class="filter-tab {{activeFilter === item.key ? 'active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onFilterChange"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <!-- 列表 -->
+  <view class="guest-list">
+    <view
+      wx:for="{{list}}"
+      wx:key="id"
+      class="guest-card card"
+    >
+      <view class="guest-main">
+        <view class="guest-avatar {{item.checkedIn ? 'checked' : ''}}">
+          <text>{{item.name[0]}}</text>
+        </view>
+        <view class="guest-info">
+          <view class="guest-name-row">
+            <text class="guest-name">{{item.name}}</text>
+            <view class="checkin-status {{item.checkedIn ? 'is-checked' : 'is-unchecked'}}">
+              {{item.checkedIn ? '已签到' : '未签到'}}
+            </view>
+          </view>
+          <view class="guest-meta">
+            <text class="guest-tag tag">{{item.tableName}} · {{item.seat}}</text>
+            <text class="guest-group text-hint text-sm">{{item.group}}</text>
+          </view>
+          <text wx:if="{{item.checkedIn && item.checkedInTimeText}}" class="guest-time text-hint text-sm">
+            签到于 {{item.checkedInTimeText}}
+          </text>
+        </view>
+        <view
+          class="guest-action"
+          data-id="{{item.id}}"
+          data-name="{{item.name}}"
+          data-checked="{{item.checkedIn}}"
+          bindtap="onGuestAction"
+        >
+          <text class="action-dot"></text>
+          <text class="action-dot"></text>
+          <text class="action-dot"></text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view wx:if="{{hasMore && !loading}}" class="load-more" bindtap="loadMore">
+      <text class="text-hint text-sm">加载更多</text>
+    </view>
+
+    <!-- 无更多 -->
+    <view wx:if="{{!hasMore && list.length > 0}}" class="no-more">
+      <text class="text-hint text-sm">— 共 {{list.length}} 位来宾 —</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{!loading && list.length === 0}}" class="empty-state">
+      <text class="empty-state__icon">📋</text>
+      <text class="empty-state__text">暂无匹配的来宾</text>
+    </view>
+  </view>
+</view>

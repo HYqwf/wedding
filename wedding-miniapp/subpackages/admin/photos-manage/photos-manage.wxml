@@ -1,0 +1,74 @@
+<view class="photos-manage-page">
+  <!-- 统计条 -->
+  <view class="stats-bar card">
+    <view class="stats-bar__item">
+      <text class="stats-bar__num">{{stats.total}}</text>
+      <text class="stats-bar__label">全部照片</text>
+    </view>
+    <view class="stats-bar__divider"></view>
+    <view class="stats-bar__item">
+      <text class="stats-bar__num pending">{{stats.pending}}</text>
+      <text class="stats-bar__label">待审核</text>
+    </view>
+    <view class="stats-bar__divider"></view>
+    <view class="stats-bar__item">
+      <text class="stats-bar__num featured">{{stats.featured}}</text>
+      <text class="stats-bar__label">精选</text>
+    </view>
+  </view>
+
+  <!-- 筛选 Tab -->
+  <view class="filter-tabs">
+    <view
+      wx:for="{{filterTabs}}"
+      wx:key="key"
+      class="filter-tab {{activeFilter === item.key ? 'active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onFilterChange"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <!-- 提示 -->
+  <view class="tip-bar">
+    <text class="text-hint text-sm">点击预览大图，长按管理照片</text>
+  </view>
+
+  <!-- 照片网格 -->
+  <view class="photo-grid">
+    <view
+      wx:for="{{list}}"
+      wx:key="id"
+      class="photo-item"
+      data-index="{{index}}"
+      bindtap="onPreviewPhoto"
+      bindlongpress="onLongPressPhoto"
+    >
+      <image
+        class="photo-img"
+        src="{{item.thumbnailUrl || item.imageUrl}}"
+        mode="aspectFill"
+        lazy-load
+      />
+      <!-- 状态标识 -->
+      <view wx:if="{{item.status === 'pending'}}" class="photo-badge badge-pending">
+        待审
+      </view>
+      <view wx:if="{{item.featured}}" class="photo-badge badge-featured">
+        ★
+      </view>
+      <!-- 信息 -->
+      <view class="photo-info">
+        <text class="photo-name">{{item.nickName}}</text>
+        <text class="photo-likes">❤ {{item.likeCount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{!loading && list.length === 0}}" class="empty-state">
+    <text class="empty-state__icon">📷</text>
+    <text class="empty-state__text">暂无照片</text>
+  </view>
+</view>
