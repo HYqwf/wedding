@@ -1,0 +1,57 @@
+<view wx:if="{{show}}" class="city-mask" bindtap="onMaskTap">
+  <view class="city-panel" catchtap="onPreventTap">
+    <!-- 顶部栏 -->
+    <view class="panel-header">
+      <text class="panel-title">选择城市</text>
+      <view class="panel-close" bindtap="close">
+        <icon name="close" size="28" color="#999" />
+      </view>
+    </view>
+
+    <!-- 搜索框 -->
+    <view class="search-bar">
+      <icon name="search" size="24" color="#999" class="search-icon" />
+      <input
+        class="search-input"
+        placeholder="输入城市名称，如：北京、深圳"
+        value="{{keyword}}"
+        bindinput="onInput"
+        focus="{{show}}"
+        confirm-type="search"
+      />
+      <view wx:if="{{keyword}}" class="search-clear" bindtap="onClear">
+        <icon name="close" size="20" color="#ccc" />
+      </view>
+    </view>
+
+    <!-- 搜索结果 -->
+    <scroll-view scroll-y class="city-list" wx:if="{{cities.length > 0}}">
+      <view
+        wx:for="{{cities}}"
+        wx:key="code"
+        class="city-item"
+        data-item="{{item}}"
+        bindtap="onSelect"
+      >
+        <view class="city-name">{{item.name}}</view>
+        <text class="city-province" wx:if="{{item.province}}">{{item.province}}</text>
+        <icon name="check" size="24" color="#D4537E" wx:if="{{item.code === selectedCode}}" />
+      </view>
+    </scroll-view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{keyword && cities.length === 0 && !loading}}" class="empty-tip">
+      <text>未找到相关城市，请换个关键词试试</text>
+    </view>
+
+    <!-- 加载中 -->
+    <view wx:if="{{loading}}" class="loading-tip">
+      <text>搜索中...</text>
+    </view>
+
+    <!-- 提示 -->
+    <view wx:if="{{!keyword}}" class="hint-tip">
+      <text class="hint-text">💡 输入城市名称开始搜索</text>
+    </view>
+  </view>
+</view>

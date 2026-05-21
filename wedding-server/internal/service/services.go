@@ -3,27 +3,32 @@ package service
 import (
 	"context"
 
+	"wedding-server/internal/pkg/wechat"
+	"wedding-server/internal/pkg/weather"
 	"wedding-server/internal/repository"
+	"wedding-server/internal/ws"
 )
 
 // Services 业务服务层聚合结构
 type Services struct {
-	Auth     *AuthService
-	User     *UserService
-	Wedding  *WeddingService
-	Guest    *GuestService
-	Wish     *WishService
-	Photo    *PhotoService
-	Checkin  *CheckinService
-	Shake    *ShakeService
-	Visitor  *VisitorService
-	Admin    *AdminService
+	Auth      *AuthService
+	User      *UserService
+	Wedding   *WeddingService
+	Guest     *GuestService
+	Wish      *WishService
+	Photo     *PhotoService
+	Checkin   *CheckinService
+	Shake     *ShakeService
+	Visitor   *VisitorService
+	Admin     *AdminService
+	WishWall  *WishWallService
+	Weather   *WeatherService
 }
 
 // NewServices 创建服务层实例
-func NewServices(repos *repository.MySQLRepos, redisClient interface{}) *Services {
-	return &Services{
-		Auth:    NewAuthService(repos),
+func NewServices(repos *repository.MySQLRepos, redisClient interface{}, wxClient *wechat.Client, hub *ws.Hub, weatherClient *weather.Client) *Services {
+	svcs := &Services{
+		Auth:    NewAuthService(repos, wxClient),
 		User:    NewUserService(repos),
 		Wedding: NewWeddingService(repos),
 		Guest:   NewGuestService(repos),
@@ -34,6 +39,19 @@ func NewServices(repos *repository.MySQLRepos, redisClient interface{}) *Service
 		Visitor: NewVisitorService(repos, redisClient),
 		Admin:   NewAdminService(repos, redisClient),
 	}
+
+	// 创建祝福墙服务
+	svcs.WishWall = NewWishWallService(hub, repos)
+
+	// 注入到 AdminService（解决循环依赖）
+	svcs.Admin.SetWishWallService(svcs.WishWall)
+
+	// 创建天气服务
+	if weatherClient != nil {
+		svcs.Weather = NewWeatherService(wxClient, weatherClient, repos, redisClient)
+	}
+
+	return svcs
 }
 
 // ContextKey 上下文键值类型

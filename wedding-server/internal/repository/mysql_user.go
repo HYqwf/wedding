@@ -63,6 +63,12 @@ func (r *mysqlUserRepo) UpdateStatus(ctx context.Context, id int64, status int8)
 	return err
 }
 
+func (r *mysqlUserRepo) UpdateUnionID(ctx context.Context, id int64, unionID string) error {
+	query := `UPDATE users SET union_id = ? WHERE id = ?`
+	_, err := r.db.ExecContext(ctx, query, nullString(unionID), id)
+	return err
+}
+
 func scanUserRow(row *sql.Row) (*UserRow, error) {
 	var u UserRow
 	err := row.Scan(&u.ID, &u.OpenID, &u.UnionID, &u.NickName, &u.AvatarURL, &u.Phone, &u.Status)

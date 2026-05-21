@@ -28,21 +28,21 @@ func (r *mysqlWeddingRepo) Create(ctx context.Context, params *WeddingCreatePara
 }
 
 func (r *mysqlWeddingRepo) GetByID(ctx context.Context, id int64) (*WeddingRow, error) {
-	query := `SELECT id, groom_name, bride_name, wedding_date, venue, cover_url, description, status, invite_code, creator_id, is_public, shake_config
+	query := `SELECT id, groom_name, bride_name, wedding_date, venue, cover_url, description, status, invite_code, creator_id, is_public, shake_config, city_code, location
 		FROM weddings WHERE id = ?`
 	row := r.db.QueryRowContext(ctx, query, id)
 	return scanWeddingRow(row)
 }
 
 func (r *mysqlWeddingRepo) GetByInviteCode(ctx context.Context, code string) (*WeddingRow, error) {
-	query := `SELECT id, groom_name, bride_name, wedding_date, venue, cover_url, description, status, invite_code, creator_id, is_public, shake_config
+	query := `SELECT id, groom_name, bride_name, wedding_date, venue, cover_url, description, status, invite_code, creator_id, is_public, shake_config, city_code, location
 		FROM weddings WHERE invite_code = ?`
 	row := r.db.QueryRowContext(ctx, query, code)
 	return scanWeddingRow(row)
 }
 
 func (r *mysqlWeddingRepo) GetByCreator(ctx context.Context, creatorID int64) ([]*WeddingRow, error) {
-	query := `SELECT id, groom_name, bride_name, wedding_date, venue, cover_url, description, status, invite_code, creator_id, is_public, shake_config
+	query := `SELECT id, groom_name, bride_name, wedding_date, venue, cover_url, description, status, invite_code, creator_id, is_public, shake_config, city_code, location
 		FROM weddings WHERE creator_id = ? ORDER BY created_at DESC`
 	rows, err := r.db.QueryContext(ctx, query, creatorID)
 	if err != nil {
@@ -101,6 +101,14 @@ func (r *mysqlWeddingRepo) Update(ctx context.Context, id int64, params *Wedding
 		sets = append(sets, "shake_config = ?")
 		args = append(args, *params.ShakeConfig)
 	}
+	if params.CityCode != nil {
+		sets = append(sets, "city_code = ?")
+		args = append(args, *params.CityCode)
+	}
+	if params.Location != nil {
+		sets = append(sets, "location = ?")
+		args = append(args, *params.Location)
+	}
 
 	if len(sets) == 0 {
 		return nil
@@ -120,7 +128,7 @@ func (r *mysqlWeddingRepo) GetPublicWeddings(ctx context.Context, page, pageSize
 	}
 
 	offset := (page - 1) * pageSize
-	query := `SELECT id, groom_name, bride_name, wedding_date, venue, cover_url, description, status, invite_code, creator_id, is_public, shake_config
+	query := `SELECT id, groom_name, bride_name, wedding_date, venue, cover_url, description, status, invite_code, creator_id, is_public, shake_config, city_code, location
 		FROM weddings WHERE is_public = 1 ORDER BY created_at DESC LIMIT ? OFFSET ?`
 	rows, err := r.db.QueryContext(ctx, query, pageSize, offset)
 	if err != nil {
@@ -166,7 +174,8 @@ func (r *mysqlWeddingRepo) GetWeddingStats(ctx context.Context, weddingID int64)
 func scanWeddingRow(row *sql.Row) (*WeddingRow, error) {
 	var w WeddingRow
 	err := row.Scan(&w.ID, &w.GroomName, &w.BrideName, &w.WeddingDate, &w.Venue,
-		&w.CoverURL, &w.Description, &w.Status, &w.InviteCode, &w.CreatorID, &w.IsPublic, &w.ShakeConfig)
+		&w.CoverURL, &w.Description, &w.Status, &w.InviteCode, &w.CreatorID, &w.IsPublic,
+		&w.ShakeConfig, &w.CityCode, &w.Location)
 	if err == sql.ErrNoRows {
 		return nil, err
 	}
@@ -179,11 +188,33 @@ func scanWeddingRow(row *sql.Row) (*WeddingRow, error) {
 func scanWeddingRowFromRows(rows *sql.Rows) (*WeddingRow, error) {
 	var w WeddingRow
 	err := rows.Scan(&w.ID, &w.GroomName, &w.BrideName, &w.WeddingDate, &w.Venue,
-		&w.CoverURL, &w.Description, &w.Status, &w.InviteCode, &w.CreatorID, &w.IsPublic, &w.ShakeConfig)
+		&w.CoverURL, &w.Description, &w.Status, &w.InviteCode, &w.CreatorID, &w.IsPublic,
+		&w.ShakeConfig, &w.CityCode, &w.Location)
 	if err != nil {
 		return nil, err
 	}
 	return &w, nil
+}
+
+// GetByDateRange 按日期范围查询婚礼
+func (r *mysqlWeddingRepo) GetByDateRange(ctx context.Context, startDate, endDate string) ([]*WeddingRow, error) {
+	query := `SELECT id, groom_name, bride_name, wedding_date, venue, cover_url, description, status, invite_code, creator_id, is_public, shake_config, city_code, location
+		FROM weddings WHERE wedding_date >= ? AND wedding_date <= ?`
+	rows, err := r.db.QueryContext(ctx, query, startDate, endDate)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var results []*WeddingRow
+	for rows.Next() {
+		item, err := scanWeddingRowFromRows(rows)
+		if err != nil {
+			return nil, err
+		}
+		results = append(results, item)
+	}
+	return results, rows.Err()
 }
 
 // mysqlWeddingMemberRepo WeddingMemberRepo MySQL实现
@@ -232,7 +263,7 @@ func (r *mysqlWeddingMemberRepo) GetMembers(ctx context.Context, weddingID int64
 func (r *mysqlWeddingMemberRepo) GetUserWeddings(ctx context.Context, userID int64) ([]*WeddingMemberWithWedding, error) {
 	query := `SELECT wm.id, wm.wedding_id, wm.user_id, wm.role, wm.guest_id,
 		w.id, w.groom_name, w.bride_name, w.wedding_date, w.venue, w.cover_url,
-		w.description, w.status, w.invite_code, w.creator_id, w.is_public, w.shake_config
+		w.description, w.status, w.invite_code, w.creator_id, w.is_public, w.shake_config, w.city_code, w.location
 		FROM wedding_members wm
 		JOIN weddings w ON wm.wedding_id = w.id
 		WHERE wm.user_id = ?
@@ -251,7 +282,7 @@ func (r *mysqlWeddingMemberRepo) GetUserWeddings(ctx context.Context, userID int
 			&m.ID, &m.WeddingID, &m.UserID, &m.Role, &m.GuestID,
 			&w.ID, &w.GroomName, &w.BrideName, &w.WeddingDate, &w.Venue,
 			&w.CoverURL, &w.Description, &w.Status, &w.InviteCode,
-			&w.CreatorID, &w.IsPublic, &w.ShakeConfig,
+			&w.CreatorID, &w.IsPublic, &w.ShakeConfig, &w.CityCode, &w.Location,
 		)
 		if err != nil {
 			return nil, err

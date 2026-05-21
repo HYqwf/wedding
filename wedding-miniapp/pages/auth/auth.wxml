@@ -39,7 +39,7 @@
     <view wx:if="{{step === 'avatar'}}" class="step-section">
       <button class="btn-authorize" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
         <view class="btn-icon-circle">
-          <text class="btn-icon">&#x1F464;</text>
+          <icon name="user" size="32" color="#D4537E" />
         </view>
         <text class="btn-text">微信授权登录</text>
         <text class="btn-hint">获取头像和昵称以开始使用</text>
@@ -51,7 +51,7 @@
       <!-- 头像预览 -->
       <view class="avatar-preview-mini">
         <image src="{{avatarUrl}}" class="preview-img" />
-        <text class="preview-check">&#x2713;</text>
+        <icon name="check" size="20" color="#0F6E56" class="preview-check" />
       </view>
 
       <!-- 昵称输入 -->

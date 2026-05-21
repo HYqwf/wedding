@@ -1,3 +1,6 @@
 {
-  "navigationBarTitleText": "来宾签到"
+  "navigationBarTitleText": "来宾签到",
+  "usingComponents": {
+    "icon": "../../components/icon/icon"
+  }
 }

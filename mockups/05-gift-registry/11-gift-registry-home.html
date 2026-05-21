@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=375">
+<title>11-礼尚往来主页</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f0f2f5;display:flex;justify-content:center;min-height:100vh}
+.phone{width:375px;min-height:812px;background:#FFF5F7;position:relative;overflow:hidden;border-radius:40px;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.header{background:#fff;padding:44px 20px 16px;border-bottom:1px solid #f5f5f5}
+.h-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.back{font-size:17px;color:#999}.htitle{font-size:18px;font-weight:700;color:#333}
+.export-btn{display:flex;align-items:center;gap:4px;padding:6px 14px;background:#fff;border:1px solid #D4537E;border-radius:18px;color:#D4537E;font-size:12px;font-weight:500;cursor:pointer}
+
+/* 总览卡片 */
+.summary{display:flex;padding:16px 20px;gap:8px}
+.sum-card{flex:1;text-align:center;padding:16px 8px;border-radius:14px;background:#fff}
+.sum-card.highlight{background:linear-gradient(135deg,#D4537E,#E8859E);box-shadow:0 4px 16px rgba(212,83,126,0.25)}
+.sum-num{font-size:26px;font-weight:700}
+.sum-num.white{color:#fff}.sum-num.pink{color:#D4537E}.sum-num.amber{color:#B8860B}.sum-num.teal{color:#0F6E56}
+.sum-lbl{font-size:11px;color:#999;margin-top:4px}
+.sum-lbl-white{color:rgba(255,255,255,0.8)}
+
+/* Tab 切换 */
+.tabs{display:flex;padding:0 20px;gap:8px;margin:8px 0 16px}
+.tab{flex:1;text-align:center;padding:10px;border-radius:10px;font-size:13px;font-weight:500;color:#666;background:#fff;cursor:pointer}
+.tab.active{background:#D4537E;color:#fff}
+
+/* 礼金列表 */
+.list-section{padding:0 16px}
+.lhead{display:flex;justify-content:space-between;align-items:center;padding:12px 4px}
+.ltitle{font-size:15px;font-weight:600;color:#333}
+.add-btn{display:flex;align-items:center;gap:4px;color:#D4537E;font-size:13px;font-weight:500;cursor:pointer}
+.gift-item{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.g-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#fff}
+.g-info{flex:1}
+.g-name{font-size:14px;font-weight:600;color:#333}
+.g-from{font-size:11px;color:#999}
+.g-amt{font-size:17px;font-weight:700;color:#D4537E}
+.g-note{font-size:11px;color:#bbb;margin-top:2px}
+.empty-state{text-align:center;padding:60px 24px}
+.e-icon{font-size:44px;margin-bottom:12px}
+.e-title{font-size:15px;color:#333;font-weight:500;margin-bottom:6px}
+.e-desc{font-size:13px;color:#999}
+.btn-add-main{display:inline-block;margin-top:16px;padding:10px 28px;background:#D4537E;color:#fff;border-radius:24px;font-size:14px;border:none;cursor:pointer}
+
+/* 实物列表 */
+.item-card{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:8px}
+.ic-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.ic-name{font-size:14px;font-weight:600;color:#333}
+.ic-tag{padding:2px 8px;border-radius:6px;font-size:10px;font-weight:500}
+.tag-appliance{background:#EBF4FD;color:#185FA5}.tag-bedding{background:#EDF7EE;color:#0F6E56}.tag-kitchen{background:#FFFAF0;color:#B8860B}.tag-other{background:#F5F5F5;color:#888}
+.ic-meta{display:flex;gap:12px;font-size:12px;color:#999}
+.ic-giver{font-size:12px;color:#666}
+
+.fab{position:absolute;top:52px;right:16px;width:46px;height:46px;background:#D4537E;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(212,83,126,0.4);z-index:10;color:#fff;font-size:22px}
+.safe{height:60px}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="header">
+    <div class="h-row">
+      <span class="back">←</span>
+      <div class="htitle">礼尚往来</div>
+      <div class="export-btn"><span>📊</span> 导出 Excel</div>
+    </div>
+  </div>
+
+  <div class="fab">＋</div>
+
+  <!-- 总览 -->
+  <div class="summary">
+    <div class="sum-card highlight"><div class="sum-num white">¥28,880</div><div class="sum-lbl sum-lbl-white">礼金总额</div></div>
+    <div class="sum-card"><div class="sum-num pink">32</div><div class="sum-lbl">礼金笔数</div></div>
+    <div class="sum-card"><div class="sum-num teal">15</div><div class="sum-lbl">实物件数</div></div>
+  </div>
+
+  <!-- Tab -->
+  <div class="tabs">
+    <div class="tab active">💰 礼金</div>
+    <div class="tab">🎀 实物</div>
+  </div>
+
+  <!-- 礼金列表 -->
+  <div class="list-section">
+    <div class="lhead">
+      <div class="ltitle">礼金记录</div>
+      <div class="add-btn">+ 登记</div>
+    </div>
+
+    <div class="gift-item">
+      <div class="g-avatar" style="background:#D4537E">王</div>
+      <div class="g-info">
+        <div class="g-name">王大伯</div>
+        <div class="g-from">父亲朋友 · 亲戚组</div>
+      </div>
+      <div>
+        <div class="g-amt">¥2,000</div>
+        <div class="g-note" style="text-align:right">现金</div>
+      </div>
+    </div>
+
+    <div class="gift-item">
+      <div class="g-avatar" style="background:#185FA5">张</div>
+      <div class="g-info">
+        <div class="g-name">张三丰</div>
+        <div class="g-from">大学室友 · 同学组</div>
+      </div>
+      <div>
+        <div class="g-amt">¥666</div>
+        <div class="g-note" style="text-align:right">微信转账</div>
+      </div>
+    </div>
+
+    <div class="gift-item">
+      <div class="g-avatar" style="background:#0F6E56">李</div>
+      <div class="g-info">
+        <div class="g-name">李阿姨</div>
+        <div class="g-from">母亲同事 · 手动录入</div>
+      </div>
+      <div>
+        <div class="g-amt">¥800</div>
+        <div class="g-note" style="text-align:right"></div>
+      </div>
+    </div>
+
+    <div class="gift-item">
+      <div class="g-avatar" style="background:#B8860B">赵</div>
+      <div class="g-info">
+        <div class="g-name">赵六</div>
+        <div class="g-from">邻居 · 邻居组</div>
+      </div>
+      <div>
+        <div class="g-amt">¥500</div>
+        <div class="g-note" style="text-align:right"></div>
+      </div>
+    </div>
+
+    <div class="gift-item">
+      <div class="g-avatar" style="background:#993556">陈</div>
+      <div class="g-info">
+        <div class="g-name">陈经理</div>
+        <div class="g-from">同事 · 同事组</div>
+      </div>
+      <div>
+        <div class="g-amt">¥300</div>
+        <div class="g-note" style="text-align:right"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="safe"></div>
+</div>
+</body>
+</html>

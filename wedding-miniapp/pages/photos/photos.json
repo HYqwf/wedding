@@ -1,3 +1,6 @@
 {
-  "navigationBarTitleText": "照片墙"
+  "navigationBarTitleText": "照片墙",
+  "usingComponents": {
+    "icon": "../../components/icon/icon"
+  }
 }

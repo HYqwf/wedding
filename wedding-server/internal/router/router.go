@@ -42,6 +42,18 @@ func Setup(r *gin.Engine, h *handler.Handlers) {
 		{
 			wedding.GET("/info", h.Wedding.GetInfo)
 			wedding.GET("/stats", h.Wedding.GetStats)
+			// 祝福墙
+			wedding.GET("/:id/wishes/recent", h.WishWall.GetRecentWishes)
+			wedding.GET("/:id/wish-wall/info", h.WishWall.GetConnectionInfo)
+			// 天气预报
+			wedding.GET("/:id/weather", h.Weather.GetWeather)
+			wedding.GET("/:id/weather/now", h.Weather.GetNowWeather)
+		}
+
+		// 天气（独立端点）
+		weather := public.Group("/weather")
+		{
+			weather.GET("/cities", h.Weather.CitySearch)
 		}
 
 		// 来宾查询

@@ -8,13 +8,13 @@
 
     <!-- 身份标签 -->
     <view class="role-badge" style="background: {{activity.roleColor || 'rgba(255,255,255,0.95)'}};">
-      <text class="role-icon">{{activity.roleIcon}}</text>
+      <icon name="{{activity.roleIcon}}" size="16" color="#333" />
       <text class="role-text">{{activity.roleLabel}}</text>
     </view>
 
     <!-- 公开标识 -->
     <view wx:if="{{activity.isPublic}}" class="public-badge">
-      <text class="public-icon">&#x1F310;</text>
+      <icon name="share" size="14" color="#FFFFFF" />
     </view>
   </view>
 
@@ -30,22 +30,22 @@
     <!-- 统计 -->
     <view class="card-stats">
       <view class="stat-chip">
-        <text class="stat-emoji">&#x1F48C;</text>
+        <icon name="wish" size="14" color="#C9A96E" />
         <text class="stat-num">{{activity.stats.wishCount || 0}}</text>
       </view>
       <view class="stat-chip">
-        <text class="stat-emoji">&#x1F4F7;</text>
+        <icon name="photo" size="14" color="#185FA5" />
         <text class="stat-num">{{activity.stats.photoCount || 0}}</text>
       </view>
       <view wx:if="{{activity.stats.checkinRate > 0}}" class="stat-chip">
-        <text class="stat-emoji">&#x2713;</text>
+        <icon name="check" size="14" color="#0F6E56" />
         <text class="stat-num">{{activity.stats.checkinRate}}%</text>
       </view>
     </view>
 
     <!-- 管理入口 -->
     <view wx:if="{{activity.role === 'admin'}}" class="admin-entry" catchtap="onAdminTap">
-      <text class="admin-icon">&#x2699;</text>
+      <icon name="settings" size="14" color="#D4537E" />
       <text class="admin-text">管理</text>
     </view>
   </view>

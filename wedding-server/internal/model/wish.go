@@ -14,6 +14,8 @@ type Wish struct {
 	ReviewedAt *time.Time `json:"reviewed_at" gorm:"default:null"`
 	ReviewedBy *int64     `json:"reviewed_by" gorm:"default:null"`
 	CreatedAt  time.Time  `json:"created_at" gorm:"autoCreateTime"`
+	UpdatedAt  time.Time  `json:"updated_at" gorm:"autoUpdateTime"`
+	DeletedAt  *time.Time `json:"deleted_at" gorm:"index"` // 软删除
 }
 
 func (Wish) TableName() string {

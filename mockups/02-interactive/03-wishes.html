@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=375">
+<title>03-祝福墙</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f0f2f5;display:flex;justify-content:center;min-height:100vh}
+.phone{width:375px;min-height:812px;background:#FFF5F7;position:relative;overflow:hidden;border-radius:40px;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.top-bar{padding:12px 20px;display:flex;justify-content:space-between;align-items:center;background:#fff}
+.page-tit{font-size:17px;font-weight:600;color:#333}
+.fab{position:absolute;top:56px;right:16px;width:48px;height:48px;background:#D4537E;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(212,83,126,0.4);z-index:10}
+.waterfall{display:flex;padding:12px 8px;gap:6px}
+.col{flex:1;display:flex;flex-direction:column;gap:8px}
+.wish-card{background:#fff;border-radius:12px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+.wh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.wa{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#fff}
+.wm{flex:1}
+.wn{font-size:13px;font-weight:500;color:#333}
+.wt{font-size:11px;color:#999}
+.wc{font-size:13px;color:#444;line-height:1.7;margin-bottom:8px}
+.wf{display:flex;align-items:center;gap:4px;font-size:12px;color:#999}
+.wi{width:100%;border-radius:8px;margin-bottom:8px;display:none}
+.load-end{text-align:center;padding:16px;font-size:12px;color:#ccc}
+.tab-bar{position:absolute;bottom:0;left:0;right:0;height:80px;background:#fff;border-top:1px solid #f0f0f0;display:flex;justify-content:space-around;align-items:center;padding-bottom:16px}
+.tbi{flex:1;text-align:center}
+.tic{font-size:22px}.til{font-size:10px;color:#999;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top-bar"><span style="color:#ccc">←</span><div class="page-tit">祝福墙</div><span></span></div>
+  
+  <div class="fab">＋</div>
+
+  <div class="waterfall">
+    <div class="col">
+      <div class="wish-card">
+        <div class="wh"><div class="wa" style="background:#D4537E">张</div><div class="wm"><div class="wn">张三</div><div class="wt">2小时前</div></div></div>
+        <div class="wc">祝你们新婚快乐，百年好合！愿你们的爱情像红酒一样越陈越香 💕</div>
+        <div class="wf">♡ 23</div>
+      </div>
+      <div class="wish-card">
+        <div class="wh"><div class="wa" style="background:#185FA5">李</div><div class="wm"><div class="wn">李四</div><div class="wt">5小时前</div></div></div>
+        <div class="wc">新婚快乐！早生贵子！</div>
+        <div class="wf" style="color:#D4537E">♥ 8</div>
+      </div>
+      <div class="wish-card">
+        <div class="wh"><div class="wa" style="background:#0F6E56">王</div><div class="wm"><div class="wn">王小美</div><div class="wt">昨天</div></div></div>
+        <div class="wc">今天婚礼太棒了！现场布置超级好看，祝福新人永远幸福 🌹🌹🌹</div>
+        <div class="wf">♡ 15</div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="wish-card">
+        <div class="wh"><div class="wa" style="background:#B8860B">赵</div><div class="wm"><div class="wn">赵六</div><div class="wt">1小时前</div></div></div>
+        <div class="wc">执子之手，与子偕老。恭喜！</div>
+        <div class="wf">♡ 31</div>
+      </div>
+      <div class="wish-card">
+        <div class="wh"><div class="wa" style="background:#993C1D">陈</div><div class="wm"><div class="wn">陈七七</div><div class="wt">3小时前</div></div></div>
+        <div class="wc">从校服到婚纱，见证了你们的爱情故事，太感人了 😭 祝福祝福！</div>
+        <div class="wf" style="color:#D4537E">♥ 42</div>
+      </div>
+      <div class="wish-card">
+        <div class="wh"><div class="wa" style="background:#534AB7">刘</div><div class="wm"><div class="wn">刘大伟</div><div class="wt">昨天</div></div></div>
+        <div class="wc">新婚快乐！</div>
+        <div class="wf">♡ 5</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="load-end">— 已经到底了 —</div>
+
+  <div class="tab-bar">
+    <div class="tbi"><div class="tic">🏠</div><div class="til">活动</div></div>
+    <div class="tbi" style="background:#FFF5F5;border-radius:20px"><div class="tic">💌</div><div class="til" style="color:#D4537E;font-weight:500">祝福墙</div></div>
+    <div class="tbi"><div class="tic">📷</div><div class="til">照片墙</div></div>
+    <div class="tbi"><div class="tic">👤</div><div class="til">我的</div></div>
+  </div>
+</div>
+</body>
+</html>

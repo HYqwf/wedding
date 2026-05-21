@@ -1,4 +1,7 @@
 {
   "navigationBarTitleText": "摇一摇",
-  "pageOrientation": "portrait"
+  "pageOrientation": "portrait",
+  "usingComponents": {
+    "icon": "/components/icon/icon"
+  }
 }

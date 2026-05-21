@@ -2,19 +2,93 @@ package service
 
 import (
 	"context"
+	"errors"
 	"fmt"
+
+	"wedding-server/internal/model"
 	"wedding-server/internal/repository"
+)
+
+var (
+	// ErrNotAdmin 无权访问管理功能
+	ErrNotAdmin = errors.New("需要管理员权限才能执行此操作")
+	// ErrNotHost 无权访问主持人功能
+	ErrNotHost = errors.New("需要主持人或管理员权限才能执行此操作")
 )
 
 // AdminService 管理后台服务
 type AdminService struct {
-	repos      *repository.MySQLRepos
-	redis      interface{} // TODO: *redis.Client
+	repos       *repository.MySQLRepos
+	redis       interface{}
+	wishWallSvc *WishWallService // 祝福墙服务
 }
 
 // NewAdminService 创建管理后台服务
 func NewAdminService(repos *repository.MySQLRepos, redisClient interface{}) *AdminService {
 	return &AdminService{repos: repos, redis: redisClient}
+}
+
+// SetWishWallService 设置祝福墙服务（循环依赖，通过此方法注入）
+func (s *AdminService) SetWishWallService(wishWallSvc *WishWallService) {
+	s.wishWallSvc = wishWallSvc
+}
+
+// CheckAdminAccess 验证用户是否是婚礼管理员(admin)或创建者
+func (s *AdminService) CheckAdminAccess(ctx context.Context, weddingID, userID int64) error {
+	if userID == 0 {
+		return ErrNotAdmin
+	}
+
+	// 检查是否是创建者
+	wedding, err := s.repos.Wedding.GetByID(ctx, weddingID)
+	if err != nil {
+		return err
+	}
+
+	if wedding.CreatorID == userID {
+		return nil
+	}
+
+	// 检查是否是 admin 角色
+	role, err := s.repos.WeddingMember.GetRole(ctx, weddingID, userID)
+	if err != nil {
+		return ErrNotAdmin
+	}
+
+	if role == model.RoleAdmin || role == model.RoleHost {
+		return nil
+	}
+
+	return ErrNotAdmin
+}
+
+// CheckHostAccess 验证用户是否是婚礼主持人(host)或管理员
+func (s *AdminService) CheckHostAccess(ctx context.Context, weddingID, userID int64) error {
+	if userID == 0 {
+		return ErrNotHost
+	}
+
+	// 检查是否是创建者
+	wedding, err := s.repos.Wedding.GetByID(ctx, weddingID)
+	if err != nil {
+		return err
+	}
+
+	if wedding.CreatorID == userID {
+		return nil
+	}
+
+	// 检查是否是 admin 或 host 角色
+	role, err := s.repos.WeddingMember.GetRole(ctx, weddingID, userID)
+	if err != nil {
+		return ErrNotHost
+	}
+
+	if role == model.RoleAdmin || role == model.RoleHost {
+		return nil
+	}
+
+	return ErrNotHost
 }
 
 // --- 概览统计 ---
@@ -93,7 +167,20 @@ func (s *AdminService) GetWishList(ctx context.Context, weddingID int64, status 
 
 // ReviewWish 审核祝福
 func (s *AdminService) ReviewWish(ctx context.Context, wishID int64, status string, adminID int64) error {
-	return s.repos.Wish.UpdateStatus(ctx, wishID, status, adminID)
+	if err := s.repos.Wish.UpdateStatus(ctx, wishID, status, adminID); err != nil {
+		return err
+	}
+
+	// 审核通过时，推送到祝福墙 WebSocket
+	if status == "approved" && s.wishWallSvc != nil {
+		go func() {
+			if err := s.wishWallSvc.PushApprovedWish(ctx, wishID); err != nil {
+				fmt.Printf("[WARN] 推送祝福到WebSocket失败: %v\n", err)
+			}
+		}()
+	}
+
+	return nil
 }
 
 // DeleteWish 删除祝福
@@ -103,7 +190,22 @@ func (s *AdminService) DeleteWish(ctx context.Context, wishID int64) error {
 
 // BatchReviewWishes 批量审核祝福
 func (s *AdminService) BatchReviewWishes(ctx context.Context, ids []int64, status string, adminID int64) error {
-	return s.repos.Wish.BatchUpdateStatus(ctx, ids, status, adminID)
+	if err := s.repos.Wish.BatchUpdateStatus(ctx, ids, status, adminID); err != nil {
+		return err
+	}
+
+	// 审核通过时，推送所有祝福到 WebSocket
+	if status == "approved" && s.wishWallSvc != nil {
+		go func() {
+			for _, wishID := range ids {
+				if err := s.wishWallSvc.PushApprovedWish(ctx, wishID); err != nil {
+					fmt.Printf("[WARN] 批量推送祝福ID:%d到WebSocket失败: %v\n", wishID, err)
+				}
+			}
+		}()
+	}
+
+	return nil
 }
 
 // --- 照片管理 ---

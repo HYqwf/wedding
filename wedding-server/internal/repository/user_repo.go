@@ -23,6 +23,8 @@ type UserRepo interface {
 	UpdatePhone(ctx context.Context, id int64, phone string) error
 	// UpdateStatus 更新状态
 	UpdateStatus(ctx context.Context, id int64, status int8) error
+	// UpdateUnionID 更新UnionID
+	UpdateUnionID(ctx context.Context, id int64, unionID string) error
 }
 
 // UserCreateParams 创建用户参数

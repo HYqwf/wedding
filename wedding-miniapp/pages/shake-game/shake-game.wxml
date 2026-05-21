@@ -3,7 +3,7 @@
   <view wx:if="{{gamePhase === 'waiting'}}" class="phase-waiting">
     <view class="waiting-visual">
       <view class="waiting-circle" style="transform: scale({{breathScale}});">
-        <text class="waiting-icon">📱</text>
+        <icon name="phone" size="64" color="#D4537E" />
       </view>
       <text class="waiting-text">摇一摇</text>
       <text class="waiting-desc">等待主持人开始游戏</text>
@@ -69,7 +69,7 @@
         class="rank-row {{item.isMe ? 'rank-me' : ''}}"
       >
         <view class="rank-position" style="color: {{item.medalColor}};">
-          <text wx:if="{{item.rank <= 3}}" class="medal">{{item.medalIcon}}</text>
+          <icon wx:if="{{item.rank <= 3}}" name="{{item.medalIcon}}" size="28" color="{{item.medalColor}}" />
           <text wx:else>{{item.rank}}</text>
         </view>
         <text class="rank-name">{{item.nickName}}</text>
@@ -113,7 +113,7 @@
         class="rank-row {{item.isMe ? 'rank-me' : ''}}"
       >
         <view class="rank-position" style="color: {{item.medalColor}};">
-          <text wx:if="{{item.rank <= 3}}" class="medal">{{item.medalIcon}}</text>
+          <icon wx:if="{{item.rank <= 3}}" name="{{item.medalIcon}}" size="28" color="{{item.medalColor}}" />
           <text wx:else>{{item.rank}}</text>
         </view>
         <text class="rank-name">{{item.nickName}}</text>

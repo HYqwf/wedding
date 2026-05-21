@@ -454,8 +454,8 @@ function getMedalColor(rank) {
  * 获取奖牌图标
  */
 function getMedalIcon(rank) {
-  if (rank === 1) return '🥇';
-  if (rank === 2) return '🥈';
-  if (rank === 3) return '🥉';
+  if (rank === 1) return 'medal-gold';
+  if (rank === 2) return 'medal-silver';
+  if (rank === 3) return 'medal-bronze';
   return '';
 }

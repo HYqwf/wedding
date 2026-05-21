@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=375">
+<title>01-活动列表 · JoyMoment</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f0f2f5;display:flex;justify-content:center;min-height:100vh}
+.phone{width:375px;min-height:812px;background:#fff;position:relative;overflow:hidden;border-radius:40px;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.status-bar{height:44px;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600}
+.nav-row{display:flex;align-items:center;justify-content:space-between;padding:12px 20px 8px}
+.nav-title{font-size:20px;font-weight:700;color:#333}
+.nav-btn{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;background:#f5f5f5}
+
+/* Type Filter Tabs - 按活动类型分类 */
+.type-tabs{display:flex;padding:4px 14px;gap:6px;overflow-x:auto}
+.ttab{padding:7px 14px;border-radius:20px;font-size:13px;font-weight:500;color:#666;background:#f5f5f5;white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:5px;flex-shrink:0;transition:all .2s;border:none}
+.ttab.active{color:#fff;transform:none}
+/* 类型专属色 */
+.ttab.t-birthday.active{background:#FF6B6B}
+.ttab.t-anniversary.active{background:#E056FD}
+.ttab.t-graduation.active{background:#185FA5}
+.ttab.t-wedding.active{background:#D4537E}
+
+/* Sub-filter */
+.sub-filter{display:flex;padding:10px 20px 6px;gap:16px;border-bottom:1px solid #f5f5f5}
+.sf-item{font-size:13px;color:#999;cursor:pointer;padding-bottom:4px}
+.sf-item.active{color:#333;font-weight:600;border-bottom:2px solid #D4537E}
+
+.card-list{padding:14px 16px}
+.activity-card{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;border:1px solid #f0f0f0;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.card-header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.card-cover{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.card-info h3{font-size:15px;font-weight:600;color:#333}
+.card-meta{font-size:12px;color:#999;margin-top:3px;display:flex;align-items:center;gap:8px}
+.type-badge{display:inline-block;padding:1px 8px;border-radius:8px;font-size:11px;font-weight:500}
+.tb-birthday{background:#FFF0E5;color:#FF6B6B}.tb-anniversary{background:#F5EFFF;color:#E056FD}
+.tb-graduation{background:#EBF4FD;color:#185FA5}.tb-wedding{background:#FFF0F5;color:#D4537E}
+.card-stats{display:flex;gap:14px;padding-top:10px;border-top:1px solid #f8f8f8}
+.stat{display:flex;align-items:center;gap:4px;font-size:12px;color:#888}
+.stat-num{font-weight:600;color:#333}
+
+/* Create FAB */
+.fab-wrap{position:absolute;bottom:96px;right:16px;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.fab-main{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;box-shadow:0 4px 16px rgba(212,83,126,0.35);cursor:pointer;border:none}
+.fab-sub{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.08);color:#666}
+
+.tab-bar{position:absolute;bottom:0;left:0;right:0;height:80px;background:#fff;border-top:1px solid #f0f0f0;display:flex;justify-content:space-around;align-items:center;padding-bottom:16px}
+.tbi{flex:1;text-align:center}
+.tic{font-size:22px}.til{font-size:10px;color:#999;margin-top:2px}
+.tbi.active .til{color:#D4537E;font-weight:500}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status-bar"><span>9:41</span><span>● ● ●</span></div>
+
+  <div class="nav-row">
+    <div></div>
+    <div class="nav-title">我的活动</div>
+    <div class="nav-btn">+</div>
+  </div>
+
+  <!-- 活动类型分类 Tab -->
+  <div class="type-tabs">
+    <div class="ttab t-all active" style="background:#333;color:#fff">🎉 全部</div>
+    <div class="ttab t-birthday active" style="background:#FF6B6B;color:#fff">🎂 生日</div>
+    <div class="ttab t-anniversary">💑 纪念日</div>
+    <div class="ttab t-graduation">🎓 升学宴</div>
+    <div class="ttab t-wedding">💒 婚礼</div>
+  </div>
+
+  <!-- 子筛选 -->
+  <div class="sub-filter">
+    <div class="sf-item active">进行中</div>
+    <div class="sf-item">即将开始</div>
+    <div class="sf-item">已结束</div>
+  </div>
+
+  <div class="card-list">
+
+    <!-- 卡片1：婚礼 -->
+    <div class="activity-card">
+      <div class="card-header">
+        <div class="card-cover" style="background:linear-gradient(135deg,#FFE5EE,#FFF0F5)">💒</div>
+        <div class="card-info">
+          <h3>小明 & 小红的婚礼</h3>
+          <div class="card-meta">
+            <span>2026-06-18 · 婚宴酒店</span>
+            <span class="type-badge tb-wedding">💒 婚礼</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-stats">
+        <div class="stat"><b class="stat-num">48</b> 签到</div>
+        <div class="stat"><b class="stat-num">126</b> 祝福</div>
+        <div class="stat"><b class="stat-num">89</b> 照片</div>
+      </div>
+    </div>
+
+    <!-- 卡片2：生日 -->
+    <div class="activity-card">
+      <div class="card-header">
+        <div class="card-cover" style="background:linear-gradient(135deg,#FFE8DD,#FFF0E5)">🎂</div>
+        <div class="card-info">
+          <h3>阿杰的 25 岁生日 Party 🥳</h3>
+          <div class="card-meta">
+            <span>2026-07-02 · KTV 包厢</span>
+            <span class="type-badge tb-birthday">🎂 生日</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-stats">
+        <div class="stat"><b class="stat-num">22</b> 签到</div>
+        <div class="stat"><b class="stat-num">58</b> 祝福</div>
+        <div class="stat"><b class="stat-num">156</b> 照片</div>
+      </div>
+    </div>
+
+    <!-- 卡片3：升学宴 -->
+    <div class="activity-card">
+      <div class="card-header">
+        <div class="card-cover" style="background:linear-gradient(135deg,#D4E4F5,#EBF4FD)">🎓</div>
+        <div class="card-info">
+          <h3>小雨的金榜题名宴</h3>
+          <div class="card-meta">
+            <span>2026-06-28 · 阳光酒楼</span>
+            <span class="type-badge tb-graduation">🎓 升学宴</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-stats">
+        <div class="stat"><b class="stat-num">--</b> 签到</div>
+        <div class="stat"><b class="stat-num">8</b> 祝福</div>
+        <div class="stat"><b class="stat-num">--</b> 照片</div>
+      </div>
+    </div>
+
+    <!-- 卡片4：纪念日 -->
+    <div class="activity-card">
+      <div class="card-header">
+        <div class="card-cover" style="background:linear-gradient(135deg,#F0DFFF,#FDF5FF)">💑</div>
+        <div class="card-info">
+          <h3>爸妈结婚 30 周年 💕</h3>
+          <div class="card-meta">
+            <span>2026-08-15 · 家中</span>
+            <span class="type-badge tb-anniversary">💑 纪念日</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-stats">
+        <div class="stat"><b class="stat-num">12</b> 签到</div>
+        <div class="stat"><b class="stat-num">34</b> 祝福</div>
+        <div class="stat"><b class="stat-num">67</b> 照片</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 创建活动 FAB -->
+  <div class="fab-wrap">
+    <div class="fab-main" style="background:linear-gradient(135deg,#D4537E,#FF6B6B)">+</div>
+  </div>
+
+  <div class="tab-bar">
+    <div class="tbi active"><div class="tic">🏠</div><div class="til">活动</div></div>
+    <div class="tbi"><div class="tic">💌</div><div class="til">祝福墙</div></div>
+    <div class="tbi"><div class="tic">📷</div><div class="til">照片墙</div></div>
+    <div class="tbi"><div class="tic">👤</div><div class="til">我的</div></div>
+  </div>
+</div>
+</body>
+</html>

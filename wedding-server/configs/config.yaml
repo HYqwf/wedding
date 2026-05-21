@@ -48,3 +48,10 @@ cors:
   # 允许的来源, 生产环境改为具体域名
   allow_origins:
     - "*"
+
+# 天气预报配置 (和风天气 https://dev.qweather.com)
+weather:
+  enabled: true  # 是否启用天气功能
+  api_key: "310808a1613c477b83eec8e8e35159a9"     # 和风天气 API Key (免费申请: https://dev.qweather.com)
+  host: "devapi.qweather.com"  # API 域名
+  cache_ttl: 60   # 缓存时间(分钟)

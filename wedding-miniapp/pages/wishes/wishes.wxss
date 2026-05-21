@@ -24,12 +24,6 @@
   transform: scale(0.9);
 }
 
-.fab-icon {
-  color: #FFFFFF;
-  font-size: 48rpx;
-  font-weight: 300;
-}
-
 /* ========== 瀑布流 ========== */
 .wish-list {
   height: 100vh;
@@ -121,16 +115,6 @@
   opacity: 0.7;
 }
 
-.like-icon {
-  font-size: 28rpx;
-  color: var(--color-text-hint);
-  transition: color 0.2s;
-}
-
-.like-icon.liked {
-  color: var(--color-primary);
-}
-
 .like-count {
   font-size: 22rpx;
   color: var(--color-text-secondary);
@@ -183,8 +167,6 @@
 }
 
 .panel-close {
-  font-size: 36rpx;
-  color: var(--color-text-hint);
   padding: 8rpx;
 }
 
@@ -232,11 +214,6 @@
   gap: 8rpx;
 }
 
-.upload-icon {
-  font-size: 48rpx;
-  color: var(--color-text-hint);
-}
-
 .upload-text {
   font-size: 22rpx;
   color: var(--color-text-hint);
@@ -250,8 +227,6 @@
   height: 40rpx;
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.6);
-  color: #FFFFFF;
-  font-size: 24rpx;
   display: flex;
   align-items: center;
   justify-content: center;

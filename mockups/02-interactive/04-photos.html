@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=375">
+<title>04-照片墙</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f0f2f5;display:flex;justify-content:center;min-height:100vh}
+.phone{width:375px;min-height:812px;background:#fff;position:relative;overflow:hidden;border-radius:40px;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.top-bar{padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f5f5f5}
+.page-title{font-size:17px;font-weight:600;color:#333}
+.page-subtitle{font-size:12px;color:#999;margin-top:2px}
+.upload-btn{display:flex;align-items:center;gap:4px;color:#D4537E;font-size:13px;font-weight:500}
+.photo-count{font-size:13px;color:#666}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px}
+.gitem{aspect-ratio:1;position:relative;overflow:hidden;cursor:pointer}
+.gimg{width:100%;height:100%;object-fit:cover;background:linear-gradient(135deg,#FFE5E5,#FFD0D0)}
+.goverlay{position:absolute;bottom:0;left:0;right:0;padding:6px 8px;background:linear-gradient(transparent,rgba(0,0,0,0.5));display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.glk{display:flex;align-items:center;gap:2px;color:#fff;font-size:11px}
+.tab-bar{position:absolute;bottom:0;left:0;right:0;height:80px;background:#fff;border-top:1px solid #f0f0f0;display:flex;justify-content:space-around;align-items:center;padding-bottom:16px}
+.tbi{flex:1;text-align:center}
+.tic{font-size:22px}.til{font-size:10px;color:#999;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top-bar">
+    <div><div class="page-title">照片墙</div><div class="page-subtitle">共 89 张</div></div>
+    <div class="upload-btn"><span>＋</span> 上传照片</div>
+  </div>
+
+  <div class="grid">
+    <div class="gitem"><div class="gimg" style="background:linear-gradient(135deg,#FFE5E5,#F4C0D1)"></div><div class="goverlay"><div class="glk">♥ 42</div></div></div>
+    <div class="gitem"><div class="gimg" style="background:linear-gradient(135deg,#E6F1FB,#B5D4F4)"></div><div class="goverlay"><div class="glk">♥ 28</div></div></div>
+    <div class="gitem"><div class="gimg" style="background:linear-gradient(135deg,#EDF7EE,#9FE1CB)"></div><div class="goverlay"><div class="glk">♥ 35</div></div></div>
+    <div class="gitem"><div class="gimg" style="background:linear-gradient(135deg,#FAEEDA,#FAC775)"></div><div class="goverlay"><div class="glk">♥ 19</div></div></div>
+    <div class="gitem"><div class="gimg" style="background:linear-gradient(135deg,#EEEDFE,#CECBF6)"></div><div class="goverlay"><div class="glk">♥ 51</div></div></div>
+    <div class="gitem"><div class="gimg" style="background:linear-gradient(135deg,#FAECE7,#F5C4B3)"></div><div class="goverlay"><div class="glk">♥ 22</div></div></div>
+    <div class="gitem"><div class="gimg" style="background:linear-gradient(135deg,#FBEAF0,#F4C0D1)"></div><div class="goverlay"><div class="glk">♥ 67</div></div></div>
+    <div class="gitem"><div class="gimg" style="background:linear-gradient(135deg,#E1F5EE,#5DCAA5)"></div><div class="goverlay"><div class="glk">♥ 14</div></div></div>
+    <div class="gitem"><div class="gimg" style="background:linear-gradient(135deg,#F1EFE8,#D3D1C7)"></div><div class="goverlay"><div class="glk">♥ 9</div></div></div>
+    <div class="gitem"><div class="gimg" style="background:linear-gradient(135deg,#FFE5E5,#FFA07A)"></div><div class="goverlay"><div class="glk">♥ 33</div></div></div>
+    <div class="gitem"><div class="gimg" style="background:linear-gradient(135deg,#E6F1FB,#85B7EB)"></div><div class="goverlay"><div class="glk">♥ 18</div></div></div>
+    <div class="gitem"><div class="gimg" style="background:linear-gradient(135deg,#FFF0F5,#FFD0D0)"></div><div class="goverlay"><div class="glk">♥ 25</div></div></div>
+  </div>
+
+  <div class="tab-bar">
+    <div class="tbi"><div class="tic">🏠</div><div class="til">活动</div></div>
+    <div class="tbi"><div class="tic">💌</div><div class="til">祝福墙</div></div>
+    <div class="tbi" style="background:#FFF5F5;border-radius:20px"><div class="tic">📷</div><div class="til" style="color:#D4537E;font-weight:500">照片墙</div></div>
+    <div class="tbi"><div class="tic">👤</div><div class="til">我的</div></div>
+  </div>
+</div>
+</body>
+</html>

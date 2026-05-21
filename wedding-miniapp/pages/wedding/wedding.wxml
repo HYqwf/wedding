@@ -11,7 +11,7 @@
     <!-- 导航栏 -->
     <view class="nav-bar">
       <view class="nav-back" bindtap="onBack">
-        <text class="back-icon">&#x2190;</text>
+        <icon name="arrow-left" size="28" color="#FFFFFF" />
       </view>
       <text class="nav-title">婚礼详情</text>
       <view class="nav-right"></view>
@@ -19,7 +19,6 @@
 
     <!-- 婚礼信息 -->
     <view class="hero-content">
-      <!-- 首字母封面 -->
       <view class="hero-cover">
         <image wx:if="{{weddingInfo.coverUrl}}" src="{{weddingInfo.coverUrl}}" mode="aspectFill" class="cover-img" />
         <view wx:else class="cover-letters">
@@ -32,11 +31,11 @@
       <text class="hero-names">{{weddingInfo.groomName}} & {{weddingInfo.brideName}}</text>
       <view class="hero-meta">
         <view class="meta-item">
-          <text class="meta-icon">&#x1F4C5;</text>
+          <icon name="calendar" size="24" color="rgba(255,255,255,0.9)" />
           <text class="meta-text">{{weddingInfo.date}} {{weddingInfo.time}}</text>
         </view>
         <view class="meta-item">
-          <text class="meta-icon">&#x1F4CD;</text>
+          <icon name="location" size="24" color="rgba(255,255,255,0.9)" />
           <text class="meta-text">{{weddingInfo.venue}}</text>
         </view>
       </view>
@@ -47,10 +46,14 @@
   <view class="role-banner">
     <text class="role-label">当前身份：</text>
     <view class="role-tag">
-      <text wx:if="{{activeRole === 'guest'}}">&#x1F3AB; 宾客</text>
-      <text wx:elif="{{activeRole === 'admin'}}">&#x1F6E1;&#xFE0F; 管理员</text>
-      <text wx:elif="{{activeRole === 'host'}}">&#x1F3A4; 主持人</text>
-      <text wx:else>&#x1F441;&#xFE0F; 访客</text>
+      <text wx:if="{{activeRole === 'guest'}}">
+        <icon name="user" size="20" color="#D4537E" /> 宾客</text>
+      <text wx:elif="{{activeRole === 'admin'}}">
+        <icon name="settings" size="20" color="#C9A96E" /> 管理员</text>
+      <text wx:elif="{{activeRole === 'host'}}">
+        <icon name="stats" size="20" color="#185FA5" /> 主持人</text>
+      <text wx:else>
+        <icon name="user" size="20" color="#999" /> 访客</text>
     </view>
   </view>
 
@@ -82,47 +85,47 @@
       data-id="{{item.id}}"
       bindtap="onModuleTap"
     >
-      <view class="module-icon-wrap" style="background: {{item.color}}15;">
-        <text class="module-icon">{{item.icon}}</text>
+      <view class="module-icon-wrap" style="background: {{item.color}};">
+        <icon name="{{item.icon}}" size="32" color="#FFFFFF" />
       </view>
       <view class="module-info">
         <text class="module-title" style="color: {{item.color}};">{{item.title}}</text>
         <text class="module-desc">{{item.desc}}</text>
       </view>
-      <text class="module-arrow">&#x203A;</text>
+      <icon name="arrow-right" size="24" color="#ccc" />
     </view>
   </view>
 
   <!-- 主持人入口 -->
   <view class="special-entry" wx:if="{{activeRole === 'host'}}" bindtap="onEnterHostPanel">
     <view class="special-icon-wrap" style="background: rgba(24,95,165,0.1);">
-      <text class="special-icon">&#x1F3A4;</text>
+      <icon name="stats" size="28" color="#185FA5" />
     </view>
     <view class="special-info">
       <text class="special-title" style="color: #185FA5;">主持人控制台</text>
       <text class="special-desc">控制婚礼流程、大屏互动、摇一摇</text>
     </view>
-    <text class="module-arrow">&#x203A;</text>
+    <icon name="arrow-right" size="24" color="#ccc" />
   </view>
 
   <!-- 管理员入口 -->
   <view class="special-entry" wx:if="{{activeRole === 'admin'}}" bindtap="onEnterAdmin">
     <view class="special-icon-wrap" style="background: rgba(201,169,110,0.1);">
-      <text class="special-icon">&#x2699;&#xFE0F;</text>
+      <icon name="settings" size="28" color="#C9A96E" />
     </view>
     <view class="special-info">
       <text class="special-title" style="color: #C9A96E;">管理控制台</text>
       <text class="special-desc">签到管理、祝福审核、摇一摇控制</text>
     </view>
-    <text class="module-arrow">&#x203A;</text>
+    <icon name="arrow-right" size="24" color="#ccc" />
   </view>
 
   <!-- 访客提示 -->
   <view class="visitor-tip" wx:if="{{activeRole === 'visitor'}}">
-    <text class="tip-icon">&#x1F441;&#xFE0F;</text>
+    <icon name="user" size="24" color="#999" />
     <text class="tip-text">您正在以访客身份浏览，可查看照片和祝福</text>
   </view>
 
   <!-- 底部安全区 -->
-  <view style="height: 80rpx;"></view>
+  <view class="safe-bottom"></view>
 </view>

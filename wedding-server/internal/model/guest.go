@@ -15,6 +15,7 @@ type Guest struct {
 	Invited     int8       `json:"invited" gorm:"type:tinyint;default:1;comment:是否已邀约"`
 	CreatedAt   time.Time  `json:"created_at" gorm:"autoCreateTime"`
 	UpdatedAt   time.Time  `json:"updated_at" gorm:"autoUpdateTime"`
+	DeletedAt   *time.Time `json:"deleted_at" gorm:"index"` // 软删除
 }
 
 func (Guest) TableName() string {

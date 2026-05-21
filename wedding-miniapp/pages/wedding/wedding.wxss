@@ -2,6 +2,7 @@
 .wedding-page {
   min-height: 100vh;
   background: var(--color-bg, #FFF5F7);
+  padding-bottom: calc(80rpx + env(safe-area-inset-bottom));
 }
 
 /* Hero 区域 */

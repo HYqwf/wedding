@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"flag"
 	"log"
 	"os"
@@ -12,6 +13,8 @@ import (
 	"wedding-server/internal/handler"
 	"wedding-server/internal/middleware"
 	"wedding-server/internal/pkg/validator"
+	"wedding-server/internal/pkg/wechat"
+	"wedding-server/internal/pkg/weather"
 	"wedding-server/internal/repository"
 	"wedding-server/internal/router"
 	"wedding-server/internal/service"
@@ -48,24 +51,39 @@ func main() {
 		redisClient = rc
 	}
 
+	// 初始化微信客户端
+	wxClient := wechat.NewClient(cfg.WeChat.AppID, cfg.WeChat.AppSecret)
+
+	// 初始化天气客户端
+	var weatherClient *weather.Client
+	if cfg.Weather.Enabled && cfg.Weather.APIKey != "" {
+		weatherClient = weather.NewClient(cfg.Weather.APIKey, cfg.Weather.Host)
+		log.Printf("[INFO] 天气服务已启用 (API: %s)", cfg.Weather.Host)
+	} else {
+		log.Printf("[INFO] 天气服务未启用，请在配置中设置 weather.api_key")
+	}
+
 	// 初始化自定义验证器
 	validator.Setup()
 
 	// 初始化 Repository 层
-	repos, err := repository.NewMySQLRepos(db)
-	if err != nil {
-		log.Fatalf("初始化 Repository 失败: %v", err)
-	}
+	repos := repository.NewMySQLRepos(db)
+
+	// 初始化 WebSocket Hub（需要先初始化，因为服务层依赖它）
+	hub := ws.NewHub()
+	go hub.Run()
 
 	// 初始化 Service 层
-	services := service.NewServices(repos, redisClient)
+	services := service.NewServices(repos, redisClient, wxClient, hub, weatherClient)
+
+	// 启动天气定时任务
+	if services.Weather != nil {
+		scheduler := service.NewWeatherScheduler(services.Weather, wxClient, repos)
+		go scheduler.Start(context.Background())
+	}
 
 	// 初始化 Handler 层
 	handlers := handler.NewHandlers(services)
-
-	// 初始化 WebSocket Hub
-	hub := ws.NewHub()
-	go hub.Run()
 
 	// 创建 Gin 引擎
 	r := gin.New()
@@ -102,6 +120,12 @@ func main() {
 	log.Printf("  Mode:  %s", cfg.Server.Mode)
 	log.Printf("  Port:  %d", cfg.Server.Port)
 	log.Printf("  MySQL: %s", cfg.MySQL.Host)
+	log.Printf("  Redis: %s", cfg.Redis.Addr())
+	if cfg.Weather.Enabled {
+		log.Printf("  Weather: enabled (%s)", cfg.Weather.Host)
+	} else {
+		log.Printf("  Weather: disabled")
+	}
 	log.Printf("========================================")
 
 	// 确保端口格式正确

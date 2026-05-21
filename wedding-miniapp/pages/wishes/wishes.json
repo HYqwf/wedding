@@ -1,3 +1,6 @@
 {
-  "navigationBarTitleText": "祝福墙"
+  "navigationBarTitleText": "祝福墙",
+  "usingComponents": {
+    "icon": "../../components/icon/icon"
+  }
 }

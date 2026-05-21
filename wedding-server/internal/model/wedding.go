@@ -18,6 +18,7 @@ type Wedding struct {
 	ShakeConfig string    `json:"shake_config" gorm:"type:json;comment:摇一摇配置"`
 	CreatedAt   time.Time `json:"created_at" gorm:"autoCreateTime"`
 	UpdatedAt   time.Time `json:"updated_at" gorm:"autoUpdateTime"`
+	DeletedAt   *time.Time `json:"deleted_at" gorm:"index"` // 软删除
 }
 
 func (Wedding) TableName() string {
@@ -26,12 +27,13 @@ func (Wedding) TableName() string {
 
 // WeddingMember 婚礼成员关系 (多对多)
 type WeddingMember struct {
-	ID       int64     `json:"id" gorm:"primaryKey;autoIncrement"`
-	WeddingID int64    `json:"wedding_id" gorm:"not null;uniqueIndex:uk_wedding_user"`
-	UserID   int64     `json:"user_id" gorm:"not null;uniqueIndex:uk_wedding_user;index"`
-	Role     string    `json:"role" gorm:"type:varchar(20);not null;comment:admin/host/guest"`
-	GuestID  *int64    `json:"guest_id" gorm:"default:null;comment:关联guest表ID"`
+	ID        int64     `json:"id" gorm:"primaryKey;autoIncrement"`
+	WeddingID int64     `json:"wedding_id" gorm:"not null;uniqueIndex:uk_wedding_user"`
+	UserID    int64     `json:"user_id" gorm:"not null;uniqueIndex:uk_wedding_user;index"`
+	Role      string    `json:"role" gorm:"type:varchar(20);not null;comment:admin/host/guest"`
+	GuestID   *int64    `json:"guest_id" gorm:"default:null;comment:关联guest表ID"`
 	CreatedAt time.Time `json:"created_at" gorm:"autoCreateTime"`
+	DeletedAt *time.Time `json:"deleted_at" gorm:"index"` // 软删除
 }
 
 func (WeddingMember) TableName() string {

@@ -18,6 +18,7 @@ type Config struct {
 	COS       COSConfig       `mapstructure:"cos"`
 	RateLimit RateLimitConfig `mapstructure:"rate_limit"`
 	CORS      CORSConfig      `mapstructure:"cors"`
+	Weather   WeatherConfig    `mapstructure:"weather"`
 }
 
 type ServerConfig struct {
@@ -102,6 +103,21 @@ type RateLimitConfig struct {
 
 type CORSConfig struct {
 	AllowOrigins []string `mapstructure:"allow_origins"`
+}
+
+type WeatherConfig struct {
+	APIKey   string `mapstructure:"api_key"`    // 和风天气 API Key
+	Host     string `mapstructure:"host"`       // API 域名
+	CacheTTL int    `mapstructure:"cache_ttl"`  // 缓存时间(分钟)
+	Enabled  bool   `mapstructure:"enabled"`    // 是否启用天气功能
+}
+
+// GetCacheTTLDuration 获取缓存时长
+func (c *WeatherConfig) GetCacheTTLDuration() time.Duration {
+	if c.CacheTTL <= 0 {
+		return 60 * time.Minute
+	}
+	return time.Duration(c.CacheTTL) * time.Minute
 }
 
 // C 全局配置实例

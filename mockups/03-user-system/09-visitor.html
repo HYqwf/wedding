@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=375">
+<title>09-访客浏览页</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f0f2f5;display:flex;justify-content:center;min-height:100vh}
+.phone{width:375px;min-height:812px;background:#fff;position:relative;overflow:hidden;border-radius:40px;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.banner{background:linear-gradient(135deg,#D4537E,#B34070);padding:44px 20px 16px;display:flex;align-items:center;gap:10px;color:#fff}
+.banner-icon{font-size:18px}
+.banner-tit{font-size:16px;font-weight:600}
+.banner-sub{font-size:11px;opacity:0.7}
+.tabs{display:flex;padding:0;border-bottom:1px solid #f0f0f0;background:#fff}
+.tab{flex:1;text-align:center;padding:14px;font-size:14px;color:#666;cursor:pointer;position:relative}
+.tab.active{color:#D4537E;font-weight:600}
+.tab.active::after{content:'';position:absolute;bottom:0;left:20%;right:20%;height:2px;background:#D4537E;border-radius:1px}
+.tab-bdg{display:inline-block;min-width:16px;padding:0 5px;height:16px;line-height:16px;border-radius:8px;background:#D4537E;color:#fff;font-size:10px;margin-left:4px}
+.masonry{display:flex;padding:12px 8px;gap:6px}
+.col{flex:1;display:flex;flex-direction:column;gap:8px}
+.photo-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+.pimg{width:100%;aspect-ratio:0.85;background:linear-gradient(135deg,#FFE5E5,#F4C0D1);border-radius:12px 12px 0 0}
+.pfooter{padding:10px 12px;display:flex;align-items:center;justify-content:space-between}
+.pauthor{display:flex;align-items:center;gap:6px}
+.pav{width:24px;height:24px;border-radius:50%;background:#D4537E;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center}
+.pan{font-size:12px;color:#333}
+.pactions{display:flex;gap:12px}
+.pa{display:flex;align-items:center;gap:3px;font-size:11px;color:#999}
+.wish-cards .wc{background:#fff;border-radius:12px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,0.04);margin:0 8px 8px}
+.wc-wh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.wc-wa{width:28px;height:28px;border-radius:50%;background:#185FA5;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
+.wc-wn{font-size:13px;font-weight:500;color:#333}
+.wc-wt{font-size:11px;color:#999}
+.wm{flex:1}
+.wc-wc{font-size:13px;color:#444;line-height:1.6}
+.stats-bar{position:sticky;bottom:0;display:flex;background:#fff;border-top:1px solid #f5f5f5;padding:12px 0}
+.si{flex:1;text-align:center}
+.sn{font-size:16px;font-weight:700;color:#333}
+.sl{font-size:10px;color:#999}
+.sd{width:1px;background:#eee}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="banner">
+    <span class="banner-icon">💒</span>
+    <div><div class="banner-tit">小明 & 小红的婚礼</div><div class="banner-sub">访客浏览模式</div></div>
+  </div>
+  
+  <div class="tabs">
+    <div class="tab active">照片<span class="tab-bdg">89</span></div>
+    <div class="tab">祝福<span class="tab-bdg">126</span></div>
+  </div>
+
+  <!-- 照片 Tab -->
+  <div class="masonry">
+    <div class="col">
+      <div class="photo-card">
+        <div class="pimg" style="aspect-ratio:0.75"></div>
+        <div class="pfooter">
+          <div class="pauthor"><div class="pav">张</div><span class="pan">张三</span></div>
+          <div class="pactions"><div class="pa">♥ 42</div><div class="pa">★ 3</div></div>
+        </div>
+      </div>
+      <div class="photo-card">
+        <div class="pimg" style="background:linear-gradient(135deg,#EDF7EE,#9FE1CB)"></div>
+        <div class="pfooter">
+          <div class="pauthor"><div class="pav" style="background:#0F6E56">王</div><span class="pan">王小美</span></div>
+          <div class="pactions"><div class="pa">♥ 15</div><div class="pa">★ 1</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="photo-card">
+        <div class="pimg" style="background:linear-gradient(135deg,#E6F1FB,#B5D4F4)"></div>
+        <div class="pfooter">
+          <div class="pauthor"><div class="pav" style="background:#185FA5">李</div><span class="pan">李四</span></div>
+          <div class="pactions"><div class="pa">♥ 28</div><div class="pa">★ 5</div></div>
+        </div>
+      </div>
+      <div class="photo-card">
+        <div class="pimg" style="background:linear-gradient(135deg,#FAEEDA,#FAC775)"></div>
+        <div class="pfooter">
+          <div class="pauthor"><div class="pav" style="background:#B8860B">赵</div><span class="pan">赵六</span></div>
+          <div class="pactions"><div class="pa">♥ 31</div><div class="pa">★ 2</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 祝福 Tab -->
+  <div class="wish-cards" style="display:none">
+    <div style="text-align:center;padding:8px;font-size:12px;color:#999;background:#FFF5F7;border-radius:8px;margin:8px 8px 4px">📋 访客模式仅可浏览，登录后可发送祝福</div>
+    <div class="wc">
+      <div class="wc-wh"><div class="wc-wa">张</div><div class="wm"><div class="wc-wn">张三</div><div class="wc-wt">2小时前</div></div></div>
+      <div class="wc-wc">祝你们新婚快乐，百年好合！愿你们的爱情像红酒一样越陈越香 💕</div>
+      <div style="display:flex;align-items:center;gap:4px;font-size:12px;color:#999">♡ 23</div>
+    </div>
+    <div class="wc">
+      <div class="wc-wh"><div class="wc-wa" style="background:#B8860B">赵</div><div class="wm"><div class="wc-wn">赵六</div><div class="wc-wt">1小时前</div></div></div>
+      <div class="wc-wc">执子之手，与子偕老。恭喜！</div>
+      <div style="display:flex;align-items:center;gap:4px;font-size:12px;color:#999">♡ 31</div>
+    </div>
+    <div class="wc">
+      <div class="wc-wh"><div class="wc-wa" style="background:#0F6E56">王</div><div class="wm"><div class="wc-wn">王小美</div><div class="wc-wt">昨天</div></div></div>
+      <div class="wc-wc">今天婚礼太棒了！现场布置超级好看，祝福新人永远幸福 🌹🌹🌹</div>
+      <div style="display:flex;align-items:center;gap:4px;font-size:12px;color:#D4537E">♥ 15</div>
+    </div>
+    <div style="text-align:center;padding:12px;font-size:12px;color:#ccc">— 已经到底了 —</div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="si"><div class="sn">1,203</div><div class="sl">浏览</div></div>
+    <div class="sd"></div>
+    <div class="si"><div class="sn">892</div><div class="sl">点赞</div></div>
+    <div class="sd"></div>
+    <div class="si"><div class="sn">156</div><div class="sl">收藏</div></div>
+    <div class="sd"></div>
+    <div class="si"><div class="sn">126</div><div class="sl">祝福</div></div>
+  </div>
+</div>
+</body>
+</html>

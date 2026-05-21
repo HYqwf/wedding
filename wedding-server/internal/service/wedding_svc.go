@@ -5,12 +5,15 @@ import (
 	"errors"
 	"fmt"
 
+	"wedding-server/internal/model"
 	"wedding-server/internal/repository"
 )
 
 var (
 	// ErrWeddingNotFound 婚礼不存在
 	ErrWeddingNotFound = errors.New("婚礼不存在")
+	// ErrAccessDenied 访问被拒绝
+	ErrAccessDenied = errors.New("无权访问该婚礼")
 )
 
 // WeddingService 婚礼服务
@@ -21,6 +24,78 @@ type WeddingService struct {
 // NewWeddingService 创建婚礼服务
 func NewWeddingService(repos *repository.MySQLRepos) *WeddingService {
 	return &WeddingService{repos: repos}
+}
+
+// AccessLevel 访问级别
+type AccessLevel int
+
+const (
+	// AccessPublic 公开访问
+	AccessPublic AccessLevel = 1
+	// AccessMember 成员访问
+	AccessMember AccessLevel = 2
+	// AccessAdmin 管理员访问
+	AccessAdmin AccessLevel = 3
+	// AccessCreator 创建者访问
+	AccessCreator AccessLevel = 4
+)
+
+// CheckAccess 检查用户对婚礼的访问权限
+// userID=0 表示未登录用户
+func (s *WeddingService) CheckAccess(ctx context.Context, weddingID, userID int64) (AccessLevel, error) {
+	wedding, err := s.repos.Wedding.GetByID(ctx, weddingID)
+	if err != nil {
+		return 0, ErrWeddingNotFound
+	}
+
+	// 创建者有完全访问权限
+	if userID > 0 && wedding.CreatorID == userID {
+		return AccessCreator, nil
+	}
+
+	// 公开婚礼，未登录用户可以访问基本信息
+	if wedding.IsPublic == 1 && userID == 0 {
+		return AccessPublic, nil
+	}
+
+	// 公开婚礼，登录用户可以访问基本信息
+	if wedding.IsPublic == 1 {
+		return AccessPublic, nil
+	}
+
+	// 非公开婚礼，需要验证成员身份
+	if userID == 0 {
+		return 0, ErrAccessDenied
+	}
+
+	// 查询成员身份
+	role, err := s.repos.WeddingMember.GetRole(ctx, weddingID, userID)
+	if err != nil {
+		return 0, ErrAccessDenied
+	}
+
+	switch role {
+	case model.RoleAdmin, model.RoleHost:
+		return AccessAdmin, nil
+	case model.RoleGuest:
+		return AccessMember, nil
+	default:
+		return 0, ErrAccessDenied
+	}
+}
+
+// RequireAccess 验证访问权限，不满足则返回错误
+func (s *WeddingService) RequireAccess(ctx context.Context, weddingID, userID int64, requiredLevel AccessLevel) error {
+	level, err := s.CheckAccess(ctx, weddingID, userID)
+	if err != nil {
+		return err
+	}
+
+	if level < requiredLevel {
+		return ErrAccessDenied
+	}
+
+	return nil
 }
 
 // GetInfo 获取婚礼详情

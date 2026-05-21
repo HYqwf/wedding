@@ -25,9 +25,8 @@ func NewAdminHandler(svc *service.AdminService) *AdminHandler {
 
 // Overview 婚礼概览 GET /admin/overview
 func (h *AdminHandler) Overview(c *gin.Context) {
-	weddingID, err := h.getWeddingID(c)
+	weddingID, err := h.requireAdmin(c)
 	if err != nil {
-		response.ErrorParam(c, err.Error())
 		return
 	}
 	data, svcErr := h.svc.Overview(c.Request.Context(), weddingID)
@@ -40,9 +39,8 @@ func (h *AdminHandler) Overview(c *gin.Context) {
 
 // OnlineCount 在线人数 GET /admin/online-count
 func (h *AdminHandler) OnlineCount(c *gin.Context) {
-	weddingID, err := h.getWeddingID(c)
+	weddingID, err := h.requireAdmin(c)
 	if err != nil {
-		response.ErrorParam(c, err.Error())
 		return
 	}
 	data, svcErr := h.svc.OnlineCount(c.Request.Context(), weddingID)
@@ -102,9 +100,8 @@ func (h *AdminHandler) UpdateWedding(c *gin.Context) {
 
 // GetCheckinList 签到管理列表 GET /admin/checkin/list
 func (h *AdminHandler) GetCheckinList(c *gin.Context) {
-	weddingID, err := h.getWeddingID(c)
+	weddingID, err := h.requireAdmin(c)
 	if err != nil {
-		response.ErrorParam(c, err.Error())
 		return
 	}
 	page, pageSize := h.getPage(c)
@@ -123,9 +120,8 @@ func (h *AdminHandler) GetCheckinList(c *gin.Context) {
 
 // GetCheckinDetail 签到详情统计 GET /admin/checkin/detail
 func (h *AdminHandler) GetCheckinDetail(c *gin.Context) {
-	weddingID, err := h.getWeddingID(c)
+	weddingID, err := h.requireAdmin(c)
 	if err != nil {
-		response.ErrorParam(c, err.Error())
 		return
 	}
 	data, svcErr := h.svc.GetCheckinDetail(c.Request.Context(), weddingID)
@@ -172,9 +168,8 @@ func (h *AdminHandler) CancelCheckin(c *gin.Context) {
 
 // GetWishList 祝福管理列表 GET /admin/wishes/list
 func (h *AdminHandler) GetWishList(c *gin.Context) {
-	weddingID, err := h.getWeddingID(c)
+	weddingID, err := h.requireAdmin(c)
 	if err != nil {
-		response.ErrorParam(c, err.Error())
 		return
 	}
 	status := c.DefaultQuery("status", "approved")
@@ -482,9 +477,8 @@ func (h *AdminHandler) UpdateGameConfig(c *gin.Context) {
 
 // GetGuestList 来宾列表 GET /admin/guests/list
 func (h *AdminHandler) GetGuestList(c *gin.Context) {
-	weddingID, err := h.getWeddingID(c)
+	weddingID, err := h.requireAdmin(c)
 	if err != nil {
-		response.ErrorParam(c, err.Error())
 		return
 	}
 	page, pageSize := h.getPage(c)
@@ -503,9 +497,8 @@ func (h *AdminHandler) GetGuestList(c *gin.Context) {
 
 // GetGuestGroups 来宾分组 GET /admin/guests/groups
 func (h *AdminHandler) GetGuestGroups(c *gin.Context) {
-	weddingID, err := h.getWeddingID(c)
+	weddingID, err := h.requireAdmin(c)
 	if err != nil {
-		response.ErrorParam(c, err.Error())
 		return
 	}
 	data, svcErr := h.svc.GetGuestGroups(c.Request.Context(), weddingID)
@@ -626,9 +619,8 @@ func (h *AdminHandler) ImportGuests(c *gin.Context) {
 
 // GetHostStatus 流程状态 GET /admin/host/status
 func (h *AdminHandler) GetHostStatus(c *gin.Context) {
-	weddingID, err := h.getWeddingID(c)
+	weddingID, err := h.requireHost(c)
 	if err != nil {
-		response.ErrorParam(c, err.Error())
 		return
 	}
 	data, svcErr := h.svc.GetHostStatus(c.Request.Context(), weddingID)
@@ -641,6 +633,12 @@ func (h *AdminHandler) GetHostStatus(c *gin.Context) {
 
 // SwitchPhase 切换阶段 POST /admin/host/switch-phase
 func (h *AdminHandler) SwitchPhase(c *gin.Context) {
+	userID := middleware.GetUserID(c)
+	if userID == 0 {
+		response.ErrorUnauthorized(c, "请先登录")
+		return
+	}
+
 	var body struct {
 		WeddingID int64  `json:"wedding_id" binding:"required"`
 		Phase     string `json:"phase" binding:"required,oneof=preparing ceremony banquet ended"`
@@ -649,6 +647,13 @@ func (h *AdminHandler) SwitchPhase(c *gin.Context) {
 		response.ErrorParam(c, "参数格式不正确")
 		return
 	}
+
+	// 验证主持人权限
+	if err := h.svc.CheckHostAccess(c.Request.Context(), body.WeddingID, userID); err != nil {
+		response.ErrorForbidden(c, "需要主持人或管理员权限")
+		return
+	}
+
 	if svcErr := h.svc.SwitchPhase(c.Request.Context(), body.WeddingID, body.Phase); svcErr != nil {
 		response.Error(c, 500, svcErr.Error())
 		return
@@ -658,6 +663,12 @@ func (h *AdminHandler) SwitchPhase(c *gin.Context) {
 
 // SetWishDisplay 祝福展示模式 POST /admin/host/wish-display
 func (h *AdminHandler) SetWishDisplay(c *gin.Context) {
+	userID := middleware.GetUserID(c)
+	if userID == 0 {
+		response.ErrorUnauthorized(c, "请先登录")
+		return
+	}
+
 	var body struct {
 		WeddingID int64  `json:"wedding_id" binding:"required"`
 		Mode      string `json:"mode" binding:"required"`
@@ -666,6 +677,13 @@ func (h *AdminHandler) SetWishDisplay(c *gin.Context) {
 		response.ErrorParam(c, "参数格式不正确")
 		return
 	}
+
+	// 验证主持人权限
+	if err := h.svc.CheckHostAccess(c.Request.Context(), body.WeddingID, userID); err != nil {
+		response.ErrorForbidden(c, "需要主持人或管理员权限")
+		return
+	}
+
 	if svcErr := h.svc.SetWishDisplay(c.Request.Context(), body.WeddingID, body.Mode); svcErr != nil {
 		response.Error(c, 500, svcErr.Error())
 		return
@@ -675,6 +693,12 @@ func (h *AdminHandler) SetWishDisplay(c *gin.Context) {
 
 // PushPhoto 推送照片 POST /admin/host/photo-push
 func (h *AdminHandler) PushPhoto(c *gin.Context) {
+	userID := middleware.GetUserID(c)
+	if userID == 0 {
+		response.ErrorUnauthorized(c, "请先登录")
+		return
+	}
+
 	var body struct {
 		WeddingID int64 `json:"wedding_id" binding:"required"`
 		PhotoID   int64 `json:"photo_id" binding:"required"`
@@ -683,6 +707,13 @@ func (h *AdminHandler) PushPhoto(c *gin.Context) {
 		response.ErrorParam(c, "参数格式不正确")
 		return
 	}
+
+	// 验证主持人权限
+	if err := h.svc.CheckHostAccess(c.Request.Context(), body.WeddingID, userID); err != nil {
+		response.ErrorForbidden(c, "需要主持人或管理员权限")
+		return
+	}
+
 	if svcErr := h.svc.PushPhoto(c.Request.Context(), body.WeddingID, body.PhotoID); svcErr != nil {
 		response.Error(c, 500, svcErr.Error())
 		return
@@ -692,9 +723,8 @@ func (h *AdminHandler) PushPhoto(c *gin.Context) {
 
 // LiveDashboard 实时看板 GET /admin/host/dashboard
 func (h *AdminHandler) LiveDashboard(c *gin.Context) {
-	weddingID, err := h.getWeddingID(c)
+	weddingID, err := h.requireHost(c)
 	if err != nil {
-		response.ErrorParam(c, err.Error())
 		return
 	}
 	data, svcErr := h.svc.LiveDashboard(c.Request.Context(), weddingID)
@@ -706,6 +736,49 @@ func (h *AdminHandler) LiveDashboard(c *gin.Context) {
 }
 
 // --- 辅助方法 ---
+
+// requireAdmin 验证用户是否是婚礼管理员
+// 返回 weddingID 和 error
+func (h *AdminHandler) requireAdmin(c *gin.Context) (int64, error) {
+	userID := middleware.GetUserID(c)
+	if userID == 0 {
+		response.ErrorUnauthorized(c, "请先登录")
+		return 0, fmt.Errorf("未登录")
+	}
+
+	weddingID, err := h.getWeddingID(c)
+	if err != nil {
+		return 0, err
+	}
+
+	if err := h.svc.CheckAdminAccess(c.Request.Context(), weddingID, userID); err != nil {
+		response.ErrorForbidden(c, "需要管理员权限")
+		return 0, fmt.Errorf("权限不足")
+	}
+
+	return weddingID, nil
+}
+
+// requireHost 验证用户是否是婚礼主持人
+func (h *AdminHandler) requireHost(c *gin.Context) (int64, error) {
+	userID := middleware.GetUserID(c)
+	if userID == 0 {
+		response.ErrorUnauthorized(c, "请先登录")
+		return 0, fmt.Errorf("未登录")
+	}
+
+	weddingID, err := h.getWeddingID(c)
+	if err != nil {
+		return 0, err
+	}
+
+	if err := h.svc.CheckHostAccess(c.Request.Context(), weddingID, userID); err != nil {
+		response.ErrorForbidden(c, "需要主持人或管理员权限")
+		return 0, fmt.Errorf("权限不足")
+	}
+
+	return weddingID, nil
+}
 
 func (h *AdminHandler) getWeddingID(c *gin.Context) (int64, error) {
 	s := c.Query("wedding_id")

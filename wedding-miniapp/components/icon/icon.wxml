@@ -1,0 +1,11 @@
+<view class="icon-wrap" style="width:{{size}}rpx;height:{{size}}rpx;">
+  <svg
+    class="icon-svg"
+    style="width:{{size}}rpx;height:{{size}}rpx;"
+    viewBox="{{viewBox}}"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="{{path}}" fill="{{color}}" />
+  </svg>
+</view>

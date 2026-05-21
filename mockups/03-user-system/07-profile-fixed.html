@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=375">
+<title>07-个人中心（优化版）</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f0f2f5;display:flex;justify-content:center;min-height:100vh}
+.phone{width:375px;min-height:812px;background:#FFF5F7;position:relative;overflow:hidden;border-radius:40px;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.status-bar{height:44px;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;background:#FFF5F7}
+
+/* Hero 用户卡片 */
+.hero{padding:28px 20px 24px;display:flex;align-items:center;gap:14px}
+.avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#FFE5E5,#FFD0D0);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.avatar-edit{width:22px;height:22px;border-radius:50%;background:#D4537E;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;position:absolute;bottom:0;right:0}
+.user-info{flex:1}
+.uname{font-size:19px;font-weight:700;color:#333;margin-bottom:4px}
+.urow{display:flex;align-items:center;gap:8px}
+.phone-badge{padding:3px 10px;background:#fff;border-radius:10px;font-size:12px;color:#666}
+.role-badge{padding:3px 10px;border-radius:10px;font-size:12px;font-weight:500;color:#D4537E;background:#FFF0F5}
+
+/* 互动统计 - 精简版 */
+.stats-row{display:flex;padding:0 20px;margin-bottom:16px;gap:1px}
+.sr-item{flex:1;text-align:center;padding:14px 6px;background:#fff;border-radius:12px}
+.sr-num{font-size:18px;font-weight:700;color:#333}
+.sr-lbl{font-size:11px;color:#999;margin-top:2px}
+
+/* 婚礼参与记录 */
+.section{margin:0 16px 12px;background:#fff;border-radius:12px;overflow:hidden}
+.sect-header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 0}
+.sect-title{font-size:15px;font-weight:600;color:#333}
+.sect-more{font-size:12px;color:#999}
+.timeline{padding:12px 16px}
+.tl-item{display:flex;gap:12px;padding-bottom:16px}
+.tl-dot{width:10px;height:10px;border-radius:50%;background:#D4537E;margin-top:5px;flex-shrink:0;position:relative}
+.tl-dot::after{content:'';position:absolute;top:12px;left:4.5px;width:1px;height:calc(100% + 4px);background:#eee}
+.tl-card{flex:1;padding:12px 14px;background:#FAFAFA;border-radius:10px}
+.tc-names{font-size:14px;font-weight:600;color:#333;margin-bottom:4px}
+.tc-meta{font-size:12px;color:#999;display:flex;gap:12px}
+.tc-tag{padding:2px 8px;border-radius:6px;font-size:11px;background:#FFF0F5;color:#D4537E}
+
+/* 功能菜单 */
+.menu-list{padding:8px 0}
+.mi{display:flex;align-items:center;padding:13px 16px}
+.mi-icon{width:30px;font-size:17px;margin-right:12px}
+.mi-text{flex:1;font-size:14px;color:#333}
+.mi-arrow{color:#ccc;font-size:15px}
+.mi-tag{padding:2px 8px;border-radius:6px;font-size:11px;background:#FFFAF0;color:#B8860B;margin-right:8px}
+
+/* 底部 */
+.logout-wrap{padding:20px 48px 32px}
+.logout-btn{text-align:center;padding:12px;background:#fff;border-radius:12px;font-size:14px;color:#E24B4A;border:none;cursor:pointer}
+
+.tab-bar{position:absolute;bottom:0;left:0;right:0;height:80px;background:#fff;border-top:1px solid #f0f0f0;display:flex;justify-content:space-around;align-items:center;padding-bottom:16px}
+.tbi{flex:1;text-align:center}
+.tic{font-size:22px}.til{font-size:10px;color:#999;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status-bar"><span>9:41</span><span>● ● ●</span></div>
+
+  <!-- 用户信息卡 -->
+  <div class="hero">
+    <div style="position:relative">
+      <div class="avatar">👰</div>
+      <div class="avatar-edit">✎</div>
+    </div>
+    <div class="user-info">
+      <div class="uname">小明 & 小红</div>
+      <div class="urow">
+        <span class="phone-badge">📱 138****8888</span>
+        <span class="role-badge">⚙️ 管理员</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 精简统计（只保留用户自己的数据） -->
+  <div class="stats-row">
+    <div class="sr-item"><div class="sr-num">23</div><div class="sr-lbl">发送祝福</div></div>
+    <div class="sr-item"><div class="sr-num">8</div><div class="sr-lbl">上传照片</div></div>
+    <div class="sr-item"><div class="sr-num">186</div><div class="sr-lbl">游戏最佳</div></div>
+    <div class="sr-item"><div class="sr-num">5</div><div class="sr-lbl">我的收藏</div></div>
+  </div>
+
+  <!-- 我的婚礼 -->
+  <div class="section">
+    <div class="sect-header">
+      <div class="sect-title">我的婚礼</div>
+      <div class="sect-more">共 2 场</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tc-names">小明 & 小红</div>
+          <div class="tc-meta"><span>2026-06-18</span><span class="tc-tag">管理员</span><span>即将到来</span></div>
+        </div>
+      </div>
+      <div class="tl-item" style="padding-bottom:0">
+        <div class="tl-dot" style="background:#ccc"></div>
+        <div class="tl-card">
+          <div class="tc-names">表哥 & 表嫂</div>
+          <div class="tc-meta"><span>2025-08-20</span><span class="tc-tag" style="background:#EBF4FD;color:#185FA5">宾客</span><span>已结束</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 功能菜单（含礼尚往来） -->
+  <div class="section">
+    <div class="menu-list">
+      <div class="mi">
+        <div class="mi-icon">💝</div>
+        <div class="mi-text">我的祝福</div>
+        <div class="mi-arrow">›</div>
+      </div>
+      <div class="mi">
+        <div class="mi-icon">📷</div>
+        <div class="mi-text">我的照片</div>
+        <div class="mi-arrow">›</div>
+      </div>
+      <div class="mi">
+        <div class="mi-icon">🏆</div>
+        <div class="mi-text">互动游戏</div>
+        <div class="mi-arrow">›</div>
+      </div>
+      <div class="mi" style="background:#FFFAFA;border-left:3px solid #D4537E">
+        <div class="mi-icon">🎁</div>
+        <div class="mi-text" style="font-weight:600;color:#D4537E">礼尚往来</div>
+        <div class="mi-tag">NEW</div>
+        <div class="mi-arrow">›</div>
+      </div>
+      <div class="mi">
+        <div class="mi-icon">⚙️</div>
+        <div class="mi-text">管理控制台</div>
+        <div class="mi-tag" style="background:#EBF4FD;color:#185FA5">后台</div>
+        <div class="mi-arrow">›</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 其他 -->
+  <div class="section">
+    <div class="menu-list">
+      <div class="mi"><div class="mi-icon">📤</div><div class="mi-text">分享给朋友</div><div class="mi-arrow">›</div></div>
+      <div class="mi"><div class="mi-icon">ℹ️</div><div class="mi-text">关于 JoyMoment</div><div class="mi-arrow">›</div></div>
+    </div>
+  </div>
+
+  <div class="logout-wrap">
+    <button class="logout-btn">退出登录</button>
+  </div>
+
+  <div class="tab-bar">
+    <div class="tbi"><div class="tic">🏠</div><div class="til">活动</div></div>
+    <div class="tbi"><div class="tic">💌</div><div class="til">祝福墙</div></div>
+    <div class="tbi"><div class="tic">📷</div><div class="til">照片墙</div></div>
+    <div class="tbi" style="background:#FFF5F5;border-radius:20px"><div class="tic">👤</div><div class="til" style="color:#D4537E;font-weight:500">我的</div></div>
+  </div>
+</div>
+</body>
+</html>

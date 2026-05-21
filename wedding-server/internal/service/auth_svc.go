@@ -6,6 +6,7 @@ import (
 	"fmt"
 
 	"wedding-server/internal/pkg/jwt"
+	"wedding-server/internal/pkg/wechat"
 	"wedding-server/internal/repository"
 )
 
@@ -16,16 +17,22 @@ var (
 	ErrUserNotFound = errors.New("用户不存在")
 	// ErrInvalidToken 无效的token
 	ErrInvalidToken = errors.New("无效的token")
+	// ErrWxAPIFailed 微信API调用失败
+	ErrWxAPIFailed = errors.New("微信API调用失败")
 )
 
 // AuthService 认证服务
 type AuthService struct {
-	repos *repository.MySQLRepos
+	repos    *repository.MySQLRepos
+	wxClient *wechat.Client
 }
 
 // NewAuthService 创建认证服务
-func NewAuthService(repos *repository.MySQLRepos) *AuthService {
-	return &AuthService{repos: repos}
+func NewAuthService(repos *repository.MySQLRepos, wxClient *wechat.Client) *AuthService {
+	return &AuthService{
+		repos:    repos,
+		wxClient: wxClient,
+	}
 }
 
 // WxLoginResult 微信登录结果
@@ -38,68 +45,87 @@ type WxLoginResult struct {
 }
 
 // WxLogin 微信登录
+// 流程: 微信小程序前端获取 code -> 后端通过 code 调用微信 API 获取 openid -> 创建/查找用户 -> 生成 JWT
 func (s *AuthService) WxLogin(ctx context.Context, code string) (*WxLoginResult, error) {
 	if code == "" {
 		return nil, ErrInvalidCode
 	}
 
-	// 调用微信接口获取openid (使用mock)
-	openID, err := s.mockWxCode2Session(code)
+	// 调用微信接口获取 openid 和 unionid
+	openID, unionID, err := s.callWxCode2Session(code)
 	if err != nil {
 		return nil, err
 	}
 
 	// 查找或创建用户
-	user, err := s.repos.User.GetByOpenID(ctx, openID)
+	user, isNew, err := s.getOrCreateUser(ctx, openID, unionID)
 	if err != nil {
-		// 用户不存在，创建新用户
-		isNew, createErr := s.createUserIfNotExists(ctx, openID)
-		if createErr != nil {
-			return nil, createErr
-		}
-		if isNew {
-			user, _ = s.repos.User.GetByOpenID(ctx, openID)
-		}
+		return nil, err
 	}
 
-	if user == nil {
-		return nil, ErrUserNotFound
-	}
-
-	// 生成JWT token
+	// 生成 JWT token
 	tokenPair, err := jwt.GenerateToken(user.ID, user.OpenID)
 	if err != nil {
 		return nil, fmt.Errorf("生成token失败: %w", err)
 	}
-
-	isNewUser := user.NickName == "" && user.AvatarURL == ""
 
 	return &WxLoginResult{
 		UserID:       user.ID,
 		AccessToken:  tokenPair.AccessToken,
 		RefreshToken: tokenPair.RefreshToken,
 		ExpiresIn:    tokenPair.ExpiresIn,
-		IsNewUser:    isNewUser,
+		IsNewUser:    isNew,
 	}, nil
 }
 
-// createUserIfNotExists 如果用户不存在则创建
-func (s *AuthService) createUserIfNotExists(ctx context.Context, openID string) (bool, error) {
-	_, err := s.repos.User.GetByOpenID(ctx, openID)
-	if err == nil {
-		return false, nil // 用户已存在
+// callWxCode2Session 调用微信 code2session 接口
+func (s *AuthService) callWxCode2Session(code string) (openID, unionID string, err error) {
+	if s.wxClient == nil {
+		return "", "", ErrWxAPIFailed
 	}
 
-	// 创建新用户
+	resp, err := s.wxClient.Code2Session(context.Background(), code)
+	if err != nil {
+		return "", "", fmt.Errorf("%w: %v", ErrWxAPIFailed, err)
+	}
+
+	return resp.OpenID, resp.UnionID, nil
+}
+
+// getOrCreateUser 获取或创建用户
+func (s *AuthService) getOrCreateUser(ctx context.Context, openID, unionID string) (*repository.UserRow, bool, error) {
+	// 尝试查找已存在的用户（按 openID）
+	user, err := s.repos.User.GetByOpenID(ctx, openID)
+	if err == nil && user != nil {
+		// 用户已存在，更新 unionid（如有必要）
+		if unionID != "" && (!user.UnionID.Valid || user.UnionID.String != unionID) {
+			_ = s.repos.User.UpdateUnionID(ctx, user.ID, unionID)
+			user.UnionID.String = unionID
+			user.UnionID.Valid = true
+		}
+		return user, false, nil
+	}
+
+	// 用户不存在，创建新用户
+	nickname := fmt.Sprintf("用户%d", len(openID)%10000)
 	params := &repository.UserCreateParams{
 		OpenID:   openID,
-		NickName: fmt.Sprintf("用户%d", len(openID)%10000),
+		UnionID:  unionID,
+		NickName: nickname,
 	}
-	_, err = s.repos.User.Create(ctx, params)
+
+	userID, err := s.repos.User.Create(ctx, params)
 	if err != nil {
-		return false, fmt.Errorf("创建用户失败: %w", err)
+		return nil, false, fmt.Errorf("创建用户失败: %w", err)
 	}
-	return true, nil
+
+	// 重新获取用户信息
+	user, err = s.repos.User.GetByID(ctx, userID)
+	if err != nil {
+		return nil, false, fmt.Errorf("获取用户信息失败: %w", err)
+	}
+
+	return user, true, nil
 }
 
 // RefreshToken 刷新token
@@ -108,7 +134,7 @@ func (s *AuthService) RefreshToken(ctx context.Context, refreshToken string) (*W
 		return nil, ErrInvalidToken
 	}
 
-	// 解析refresh token
+	// 解析 refresh token
 	claims, err := jwt.ParseToken(refreshToken)
 	if err != nil {
 		return nil, ErrInvalidToken
@@ -120,7 +146,7 @@ func (s *AuthService) RefreshToken(ctx context.Context, refreshToken string) (*W
 		return nil, ErrUserNotFound
 	}
 
-	// 生成新的token对
+	// 生成新的 token 对
 	tokenPair, err := jwt.GenerateToken(user.ID, user.OpenID)
 	if err != nil {
 		return nil, fmt.Errorf("生成token失败: %w", err)
@@ -135,18 +161,7 @@ func (s *AuthService) RefreshToken(ctx context.Context, refreshToken string) (*W
 	}, nil
 }
 
-// mockWxCode2Session 模拟微信code2session接口
-func (s *AuthService) mockWxCode2Session(code string) (string, error) {
-	// TODO: 后续接入真实微信API
-	// 模拟返回openid (实际场景中应该调用微信接口)
-	if code == "" || code == "invalid" {
-		return "", ErrInvalidCode
-	}
-	// 生成一个假的openid，实际应该调用微信接口
-	return fmt.Sprintf("mock_openid_%s", code), nil
-}
-
-// GetUserInfo 获取用户信息（通过token）
+// GetUserInfo 获取用户信息（通过 token）
 func (s *AuthService) GetUserInfo(ctx context.Context, token string) (*repository.UserRow, error) {
 	claims, err := jwt.ParseToken(token)
 	if err != nil {

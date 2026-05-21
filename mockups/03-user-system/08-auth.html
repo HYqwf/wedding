@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=375">
+<title>08-授权登录页</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f0f2f5;display:flex;justify-content:center;min-height:100vh}
+.phone{width:375px;min-height:812px;position:relative;overflow:hidden;border-radius:40px;box-shadow:0 20px 60px rgba(0,0,0,0.15);background:linear-gradient(180deg,#D4537E 0%,#E056FD 30%,#185FA5 60%,#FF6B6B 80%,#FFF5F7 95%)}
+.gradient-bg{position:absolute;top:0;left:0;right:0;bottom:0;z-index:0}
+.layer1{position:absolute;top:-10vh;right:-8vw;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,0.06)}
+.layer2{position:absolute;top:15vh;left:-5vw;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,0.04)}
+.layer3{position:absolute;top:25vh;right:-3vw;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.03)}
+.content{position:relative;z-index:1;padding-top:100px;display:flex;flex-direction:column;align-items:center}
+.couple-svg{text-align:center;font-size:72px;margin-bottom:24px}
+.title-section{text-align:center;margin-bottom:48px}
+.main-title{font-size:30px;font-weight:700;color:#fff;letter-spacing:2px}
+.sub-title{font-size:14px;color:rgba(255,255,255,0.7);margin-top:8px}
+.step-section{width:280px;text-align:center}
+.btn-authorize{width:100%;padding:18px 0;background:rgba(255,255,255,0.95);border-radius:28px;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px}
+.btn-icon-circle{width:52px;height:52px;border-radius:50%;background:#FFF0F5;display:flex;align-items:center;justify-content:center;font-size:24px}
+.btn-text{font-size:17px;font-weight:600;color:#333}
+.btn-hint{font-size:12px;color:#999}
+.skip-section{margin-top:24px}
+.btn-skip{padding:10px 36px;background:transparent;color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.3);border-radius:24px;font-size:14px;cursor:pointer}
+.bottom-deco{position:absolute;bottom:24px;left:0;right:0;text-align:center;z-index:1}
+.deco-text{font-size:11px;color:rgba(255,255,255,0.35)}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="gradient-bg">
+    <div class="layer1"></div>
+    <div class="layer2"></div>
+    <div class="layer3"></div>
+  </div>
+  <div class="content">
+    <div class="couple-svg">🎉</div>
+    <div class="title-section">
+      <div class="main-title">JoyMoment</div>
+      <div class="sub-title">记录人生每一个高光时刻</div>
+    </div>
+    <div class="step-section">
+      <button class="btn-authorize">
+        <div class="btn-icon-circle">👤</div>
+        <div class="btn-text">微信授权登录</div>
+        <div class="btn-hint">获取头像和昵称以开始使用</div>
+      </button>
+    </div>
+    <div class="skip-section">
+      <button class="btn-skip">跳过，先看看</button>
+    </div>
+  </div>
+  <div class="bottom-deco"><div class="deco-text">v1.0.0 MVP</div></div>
+</div>
+</body>
+</html>

@@ -25,8 +25,16 @@
     </view>
     <view class="wedding-hero__info">
       <text class="wedding-names">{{weddingInfo.groomName}} & {{weddingInfo.brideName}}</text>
-      <text class="wedding-date">{{weddingInfo.date}} {{weddingInfo.time}}</text>
-      <text class="wedding-venue">{{weddingInfo.venue}}</text>
+      <view class="wedding-meta">
+        <view class="meta-item">
+          <icon name="calendar" size="24" color="#D4537E" />
+          <text class="meta-text">{{weddingInfo.date}} {{weddingInfo.time}}</text>
+        </view>
+        <view class="meta-item">
+          <icon name="location" size="24" color="#D4537E" />
+          <text class="meta-text">{{weddingInfo.venue}}</text>
+        </view>
+      </view>
     </view>
   </view>
 
@@ -58,8 +66,8 @@
       data-page="{{item.page}}"
       bindtap="onModuleTap"
     >
-      <view class="module-icon" style="background: {{item.color}};">
-        <text class="module-icon__text">{{item.icon[0]}}</text>
+      <view class="module-icon-wrap" style="background: {{item.color}};">
+        <icon name="{{item.icon}}" size="36" color="#FFFFFF" />
       </view>
       <text class="module-title" style="color: {{item.color}};">{{item.title}}</text>
       <text class="module-desc">{{item.desc}}</text>
@@ -68,10 +76,10 @@
 
   <!-- 签到状态提示 -->
   <view wx:if="{{checkedIn && guestInfo}}" class="checked-in-tip">
-    <view class="tip-icon">✓</view>
+    <icon name="check" size="28" color="#D4537E" />
     <text class="tip-text">已签到 · {{guestInfo.tableName || ''}}</text>
   </view>
 
-  <!-- 底部留白 -->
-  <view style="height: 120rpx;"></view>
+  <!-- 底部安全区 -->
+  <view class="safe-bottom"></view>
 </view>

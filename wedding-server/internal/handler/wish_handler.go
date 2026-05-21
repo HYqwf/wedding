@@ -47,13 +47,19 @@ func (h *WishHandler) Create(c *gin.Context) {
 		return
 	}
 
-	wish, err := h.svc.Create(c.Request.Context(), userID, req.WeddingID, req.Content, req.ImageURL)
+	params := &service.CreateWishParams{
+		WeddingID: req.WeddingID,
+		Content:   req.Content,
+		ImageURL:  req.ImageURL,
+	}
+
+	wishID, err := h.svc.Create(c.Request.Context(), userID, params)
 	if err != nil {
 		response.Error(c, 500, err.Error())
 		return
 	}
 
-	response.Success(c, wish)
+	response.Success(c, map[string]interface{}{"id": wishID})
 }
 
 // List 祝福列表 GET /wishes
@@ -77,6 +83,10 @@ func (h *WishHandler) List(c *gin.Context) {
 // Like 点赞祝福 POST /wishes/:id/like
 func (h *WishHandler) Like(c *gin.Context) {
 	userID := middleware.GetUserID(c)
+	if userID == 0 {
+		response.ErrorUnauthorized(c, "请先登录")
+		return
+	}
 
 	wishIDStr := c.Param("id")
 	wishID, err := strconv.ParseInt(wishIDStr, 10, 64)
@@ -85,11 +95,11 @@ func (h *WishHandler) Like(c *gin.Context) {
 		return
 	}
 
-	result, err := h.svc.Like(c.Request.Context(), userID, wishID)
+	result, err := h.svc.ToggleLike(c.Request.Context(), userID, wishID)
 	if err != nil {
 		response.Error(c, 500, err.Error())
 		return
 	}
 
-	response.Success(c, result)
+	response.Success(c, map[string]interface{}{"liked": result})
 }

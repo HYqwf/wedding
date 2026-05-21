@@ -37,7 +37,7 @@
     <!-- 空状态 -->
     <view wx:if="{{!loading && filteredActivities.length === 0}}" class="empty-state">
       <view class="empty-icon-wrap">
-        <text class="empty-icon-text">&#x1F389;</text>
+        <icon name="party" size="64" color="#D4537E" />
       </view>
       <text class="empty-title">暂无{{activeTab === 'all' ? '' : '相关'}}活动</text>
       <text class="empty-desc">扫一扫婚礼二维码，或创建自己的婚礼活动</text>
@@ -51,7 +51,7 @@
   <!-- 悬浮：随便逛逛 -->
   <view class="float-browse" bindtap="onBrowseAsVisitor">
     <view class="float-btn">
-      <text class="float-icon">&#x1F50D;</text>
+      <icon name="search" size="24" color="#FFFFFF" />
     </view>
     <text class="float-text">随便逛逛</text>
   </view>

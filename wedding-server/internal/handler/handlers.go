@@ -14,6 +14,8 @@ type Handlers struct {
 	Shake    *ShakeHandler
 	Visitor  *VisitorHandler
 	Admin    *AdminHandler
+	WishWall *WishWallHandler
+	Weather  *WeatherHandler
 }
 
 // NewHandlers 创建所有 Handler 实例
@@ -29,5 +31,7 @@ func NewHandlers(services *service.Services) *Handlers {
 		Shake:    NewShakeHandler(services.Shake),
 		Visitor:  NewVisitorHandler(services.Visitor),
 		Admin:    NewAdminHandler(services.Admin),
+		WishWall: NewWishWallHandler(services.WishWall),
+		Weather:  NewWeatherHandler(services.Weather),
 	}
 }

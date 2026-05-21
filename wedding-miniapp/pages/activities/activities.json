@@ -6,6 +6,7 @@
   "enablePullDownRefresh": true,
   "onReachBottomDistance": 100,
   "usingComponents": {
-    "activity-card": "/components/activity-card/activity-card"
+    "activity-card": "/components/activity-card/activity-card",
+    "icon": "/components/icon/icon"
   }
 }

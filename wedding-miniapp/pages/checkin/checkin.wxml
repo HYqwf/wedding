@@ -3,7 +3,7 @@
   <view wx:if="{{checkedIn}}" class="checked-view">
     <view class="success-anim">
       <view class="success-circle">
-        <text class="success-check">✓</text>
+        <icon name="check" size="64" color="#FFFFFF" />
       </view>
     </view>
     <text class="success-title">签到成功</text>
@@ -66,7 +66,7 @@
 
     <!-- 搜索框 -->
     <view class="input-wrapper">
-      <text class="search-icon">⌕</text>
+      <icon name="search" size="28" color="#999" class="search-icon" />
       <input
         class="search-input"
         placeholder="请输入您的姓名"
@@ -98,6 +98,7 @@
 
     <!-- 搜索提示 -->
     <view wx:if="{{searched && searchResults.length === 0}}" class="empty-state">
+      <icon name="user" size="64" color="#ccc" />
       <text class="empty-state__text">未找到匹配的来宾，请确认姓名后重试</text>
     </view>
 

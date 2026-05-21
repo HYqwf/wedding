@@ -1,7 +1,7 @@
 <view class="visitor-page">
   <!-- 婚礼标题栏 -->
   <view class="wedding-banner">
-    <text class="banner-emoji">&#x1F491;</text>
+    <icon name="heart" size="20" color="#FFFFFF" />
     <text class="banner-title">{{weddingTitle}}</text>
     <text class="banner-sub">访客浏览模式</text>
   </view>
@@ -47,11 +47,11 @@
             </view>
             <view class="photo-actions">
               <view class="action-btn" data-id="{{item.id}}" catchtap="onPhotoLike">
-                <text class="action-icon {{item.isLiked ? 'liked' : ''}}">{{item.isLiked ? '&#x2764;' : '&#x2661;'}}</text>
+                <icon name="{{item.isLiked ? 'heart' : 'heart-outline'}}" size="18" color="{{item.isLiked ? '#D4537E' : '#999'}}" />
                 <text class="action-count">{{item.likeCount}}</text>
               </view>
               <view class="action-btn" data-id="{{item.id}}" catchtap="onPhotoCollect">
-                <text class="action-icon {{item.isCollected ? 'collected' : ''}}">{{item.isCollected ? '&#x2605;' : '&#x2606;'}}</text>
+                <icon name="{{item.isCollected ? 'star' : 'star-outline'}}" size="18" color="{{item.isCollected ? '#C9A96E' : '#999'}}" />
                 <text class="action-count">{{item.collectCount}}</text>
               </view>
             </view>
@@ -76,11 +76,11 @@
             </view>
             <view class="photo-actions">
               <view class="action-btn" data-id="{{item.id}}" catchtap="onPhotoLike">
-                <text class="action-icon {{item.isLiked ? 'liked' : ''}}">{{item.isLiked ? '&#x2764;' : '&#x2661;'}}</text>
+                <icon name="{{item.isLiked ? 'heart' : 'heart-outline'}}" size="18" color="{{item.isLiked ? '#D4537E' : '#999'}}" />
                 <text class="action-count">{{item.likeCount}}</text>
               </view>
               <view class="action-btn" data-id="{{item.id}}" catchtap="onPhotoCollect">
-                <text class="action-icon {{item.isCollected ? 'collected' : ''}}">{{item.isCollected ? '&#x2605;' : '&#x2606;'}}</text>
+                <icon name="{{item.isCollected ? 'star' : 'star-outline'}}" size="18" color="{{item.isCollected ? '#C9A96E' : '#999'}}" />
                 <text class="action-count">{{item.collectCount}}</text>
               </view>
             </view>
@@ -114,7 +114,7 @@
       <text class="wish-content">{{item.content}}</text>
       <view class="wish-footer">
         <view class="wish-like" data-id="{{item.id}}" catchtap="onWishLike">
-          <text class="wish-like-icon {{item.isLiked ? 'liked' : ''}}">{{item.isLiked ? '&#x2764;' : '&#x2661;'}}</text>
+          <icon name="{{item.isLiked ? 'heart' : 'heart-outline'}}" size="18" color="{{item.isLiked ? '#D4537E' : '#999'}}" />
           <text class="wish-like-count">{{item.likeCount}}</text>
         </view>
       </view>

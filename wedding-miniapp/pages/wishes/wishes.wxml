@@ -1,7 +1,7 @@
 <view class="wishes-page">
   <!-- 发送祝福按钮（访客不可见） -->
   <view wx:if="{{!isVisitor}}" class="fab" bindtap="showSendPanel">
-    <text class="fab-icon">+</text>
+    <icon name="plus" size="40" color="#FFFFFF" />
   </view>
 
   <!-- 祝福列表（瀑布流） -->
@@ -44,7 +44,7 @@
           />
           <view class="wish-footer">
             <view class="wish-like" data-id="{{item.id}}" bindtap="toggleLike">
-              <text class="like-icon {{item.liked ? 'liked' : ''}}">{{item.liked ? '♥' : '♡'}}</text>
+              <icon name="{{item.liked ? 'heart' : 'heart-outline'}}" size="28" color="{{item.liked ? '#D4537E' : '#999'}}" />
               <text class="like-count" wx:if="{{item.likeCount > 0}}">{{item.likeCount}}</text>
             </view>
           </view>
@@ -79,7 +79,7 @@
           />
           <view class="wish-footer">
             <view class="wish-like" data-id="{{item.id}}" bindtap="toggleLike">
-              <text class="like-icon {{item.liked ? 'liked' : ''}}">{{item.liked ? '♥' : '♡'}}</text>
+              <icon name="{{item.liked ? 'heart' : 'heart-outline'}}" size="28" color="{{item.liked ? '#D4537E' : '#999'}}" />
               <text class="like-count" wx:if="{{item.likeCount > 0}}">{{item.likeCount}}</text>
             </view>
           </view>
@@ -89,7 +89,7 @@
 
     <!-- 空状态 -->
     <view wx:if="{{!loading && allWishes.length === 0}}" class="empty-state">
-      <text class="empty-state__icon">✉</text>
+      <icon name="wish" size="64" color="#ccc" />
       <text class="empty-state__text">还没有祝福，快来发送第一条吧</text>
     </view>
 
@@ -108,7 +108,9 @@
     <view class="send-panel" catchtap>
       <view class="panel-header">
         <text class="panel-title">发送祝福</text>
-        <text class="panel-close" bindtap="hideSendPanel">✕</text>
+        <view class="panel-close" bindtap="hideSendPanel">
+          <icon name="close" size="28" color="#999" />
+        </view>
       </view>
 
       <textarea
@@ -135,14 +137,16 @@
           class="upload-placeholder"
           bindtap="chooseImage"
         >
-          <text class="upload-icon">+</text>
+          <icon name="plus" size="40" color="#ccc" />
           <text class="upload-text">添加照片</text>
         </view>
-        <text
+        <view
           wx:if="{{previewImageUrl}}"
           class="remove-img"
           bindtap="removeImage"
-        >✕</text>
+        >
+          <icon name="close" size="24" color="#fff" />
+        </view>
       </view>
 
       <button

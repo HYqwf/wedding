@@ -195,12 +195,13 @@
 .search-icon {
   position: absolute;
   left: 24rpx;
-  font-size: 32rpx;
-  color: var(--color-text-hint);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
 }
 
 .search-input {
-  padding-left: 56rpx;
+  padding-left: 72rpx;
 }
 
 /* ========== 搜索结果 ========== */

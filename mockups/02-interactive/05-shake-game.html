@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=375">
+<title>05-摇一摇游戏</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f0f2f5;display:flex;justify-content:center;min-height:100vh}
+.phone{width:375px;min-height:812px;background:#fff;position:relative;overflow:hidden;border-radius:40px;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.status-bar{height:44px;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600}
+.phase{display:flex;flex-direction:column;align-items:center;padding:40px 24px;text-align:center}
+.wait-circle{width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,#FFF0F5,#FFE5E5);display:flex;align-items:center;justify-content:center;margin-bottom:24px;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.phone-icon{font-size:52px}
+.wait-title{font-size:28px;font-weight:700;color:#333;margin-bottom:8px}
+.wait-desc{font-size:14px;color:#999}
+.rules{margin:24px 20px;background:#FAFAFA;border-radius:12px;padding:20px}
+.r-title{font-size:15px;font-weight:600;color:#333;margin-bottom:16px}
+.rule-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.r-num{width:24px;height:24px;border-radius:50%;background:#D4537E;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.r-text{font-size:13px;color:#555;line-height:1.6;text-align:left}
+.best-card{margin:0 20px;background:linear-gradient(135deg,#FFFAF0,#FFF5DC);border-radius:12px;padding:16px;text-align:center}
+.best-l{font-size:12px;color:#B8860B;margin-bottom:4px}
+.best-s{font-size:36px;font-weight:700;color:#B8860B}
+.btn-start{margin:30px auto 0;padding:14px 48px;background:#D4537E;color:#fff;border-radius:28px;font-size:16px;font-weight:500;border:none;cursor:pointer;display:block;width:fit-content;margin-left:auto;margin-right:auto}
+.safe{height:80px}
+@media (prefers-reduced-motion: reduce) {
+  .phone-icon { animation: none; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status-bar"><span>9:41</span><span>● ● ●</span></div>
+  
+  <div class="phase">
+    <div class="wait-circle">
+      <div class="phone-icon">📱</div>
+    </div>
+    <div class="wait-title">摇一摇</div>
+    <div class="wait-desc">等待主持人开始游戏</div>
+  </div>
+
+  <div class="rules">
+    <div class="r-title">游戏规则</div>
+    <div class="rule-item">
+      <div class="r-num">1</div>
+      <div class="r-text">主持人宣布开始后，疯狂摇动手机</div>
+    </div>
+    <div class="rule-item">
+      <div class="r-num">2</div>
+      <div class="r-text">限时 30 秒，摇动次数越多越好</div>
+    </div>
+    <div class="rule-item">
+      <div class="r-num">3</div>
+      <div class="r-text">实时排名，摇动最多的前 5 名获胜</div>
+    </div>
+  </div>
+
+  <div class="best-card">
+    <div class="best-l">我的最佳成绩</div>
+    <div class="best-s">186 次</div>
+  </div>
+
+  <button class="btn-start">模拟开始游戏</button>
+  <div class="safe"></div>
+</div>
+</body>
+</html>

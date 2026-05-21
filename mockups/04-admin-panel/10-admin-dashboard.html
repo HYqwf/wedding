@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=375">
+<title>10-管理控制台</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f0f2f5;display:flex;justify-content:center;min-height:100vh}
+.phone{width:375px;min-height:812px;background:#fff;position:relative;overflow:hidden;border-radius:40px;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.header{background:#fff;padding:44px 20px 16px;border-bottom:1px solid #f5f5f5}
+.h-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.back-btn{font-size:18px;color:#999}.h-title{font-size:18px;font-weight:700;color:#333}
+.wedding-info{display:flex;align-items:center;gap:10px}
+.wi-cover{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#FFE5E5,#FFF0F5);display:flex;align-items:center;justify-content:center;font-size:16px}
+.wi-text{flex:1}
+.wi-names{font-size:15px;font-weight:600;color:#333}
+.wi-date{font-size:11px;color:#999}
+
+/* 概览统计 */
+.overview{padding:16px 20px;display:flex;gap:8px}
+.ov-item{flex:1;text-align:center;padding:14px 4px;border-radius:12px}
+.ov-item.pink{background:#FFF5F7}.ov-item.blue{background:#EBF4FD}.ov-item.green{background:#EDF7EE}.ov-item.amber{background:#FFFAF0}
+.ov-num{font-size:22px;font-weight:700}
+.ov-num.c-pink{color:#D4537E}.ov-num.c-blue{color:#185FA5}.ov-num.c-green{color:#0F6E56}.ov-num.c-amber{color:#B8860B}
+.ov-lbl{font-size:11px;color:#666;margin-top:4px}
+
+/* 管理入口 */
+.mgr-section{padding:0 16px;margin-bottom:8px}
+.mgr-title{font-size:14px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:1px;margin:16px 0 10px;padding:0 4px}
+.mg-card{display:flex;align-items:center;padding:14px 16px;border-radius:12px;border:1px solid #f5f5f5;margin-bottom:8px}
+.mg-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-right:12px}
+.mg-icon.pk{background:#FFF0F5}.mg-icon.bl{background:#EBF4FD}.mg-icon.gr{background:#EDF7EE}.mg-icon.sh{background:#FFFAF0}.mg-icon.gs{background:#FFF0F0}.mg-icon.gt{background:#F5E6C8}
+.mg-body{flex:1}
+.mg-t{font-size:14px;font-weight:600;color:#333}
+.mg-d{font-size:11px;color:#999;margin-top:2px}
+.mg-badge{padding:2px 8px;border-radius:8px;font-size:10px;font-weight:500}
+.mg-badge.red{background:#FCEBEB;color:#E24B4A}.mg-badge.blue{background:#E6F1FB;color:#185FA5}
+.safe{height:40px}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="header">
+    <div class="h-top">
+      <span class="back-btn">← 返回</span>
+      <div class="h-title">管理控制台</div>
+      <span style="opacity:0">·</span>
+    </div>
+    <div class="wedding-info">
+      <div class="wi-cover">明&红</div>
+      <div class="wi-text"><div class="wi-names">小明 & 小红的婚礼</div><div class="wi-date">2026-06-18 · 星光婚宴酒店</div></div>
+    </div>
+  </div>
+
+  <!-- 数据概览 -->
+  <div class="overview">
+    <div class="ov-item pink"><div class="ov-num c-pink">48/70</div><div class="ov-lbl">签到率</div></div>
+    <div class="ov-item blue"><div class="ov-num c-blue">126</div><div class="ov-lbl">祝福</div></div>
+    <div class="ov-item green"><div class="ov-num c-green">89</div><div class="ov-lbl">照片</div></div>
+    <div class="ov-item amber"><div class="ov-num c-amber">¥28.8k</div><div class="ov-lbl">礼金</div></div>
+  </div>
+
+  <!-- 核心管理 -->
+  <div class="mgr-section">
+    <div class="mgr-title">核心功能</div>
+    
+    <div class="mg-card">
+      <div class="mg-icon pk">✍️</div>
+      <div class="mg-body"><div class="mg-t">签到管理</div><div class="mg-d">查看签到状态、手动补签</div></div>
+      <div class="mg-badge red">48人</div>
+      <span style="color:#ccc;margin-left:6px">›</span>
+    </div>
+    
+    <div class="mg-card">
+      <div class="mg-icon bl">💬</div>
+      <div class="mg-body"><div class="mg-t">祝福审核</div><div class="mg-d">审核/删除不当内容</div></div>
+      <div class="mg-badge blue">3待审</div>
+      <span style="color:#ccc;margin-left:6px">›</span>
+    </div>
+    
+    <div class="mg-card">
+      <div class="mg-icon gr">📷</div>
+      <div class="mg-body"><div class="mg-t">照片管理</div><div class="mg-d">审核照片、设置封面</div></div>
+      <span style="color:#ccc">›</span>
+    </div>
+
+    <div class="mg-card">
+      <div class="mg-icon sh">📱</div>
+      <div class="mg-body"><div class="mg-t">摇一摇控制</div><div class="mg-d">启动游戏、查看排名</div></div>
+      <span style="color:#ccc">›</span>
+    </div>
+  </div>
+
+  <!-- 数据与设置 -->
+  <div class="mgr-section">
+    <div class="mgr-title">数据与设置</div>
+    
+    <div class="mg-card">
+      <div class="mg-icon gs">👥</div>
+      <div class="mg-body"><div class="mg-t">宾客管理</div><div class="mg-d">导入/编辑宾客名单</div></div>
+      <span style="color:#ccc">›</span>
+    </div>
+
+    <div class="mg-card" style="border-color:#FFE5E5;background:#FFFAFA">
+      <div class="mg-icon gt" style="background:#FFF5DC">🎁</div>
+      <div class="mg-body"><div class="mg-t" style="color:#D4537E">礼尚往来</div><div class="mg-d">礼金登记、实物记录、导出Excel</div></div>
+      <div class="mg-badge red">NEW</div>
+      <span style="color:#D4537E;margin-left:6px">›</span>
+    </div>
+  </div>
+
+  <div class="safe"></div>
+</div>
+</body>
+</html>

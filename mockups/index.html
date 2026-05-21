@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JoyMoment 欢聚时刻 · 全模块界面预览</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;background:#f0f2f5;padding:24px;color:#333}
+
+/* Hero Brand Area */
+.hero-brand{text-align:center;padding:40px 20px 32px}
+.hero-icon{width:72px;height:72px;border-radius:20px;background:linear-gradient(135deg,#D4537E,#FF6B6B,#E056FD,#185FA5);display:inline-flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:16px}
+.hero-title{font-size:32px;font-weight:800;background:linear-gradient(135deg,#D4537E,#E056FD);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+.hero-slogan{font-size:15px;color:#888;font-weight:400}
+
+/* Quality Summary Bar */
+.quality-bar{max-width:900px;margin:0 auto 36px;background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,0.04);display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.qb-score{text-align:center;min-width:80px}
+.qb-big{font-size:48px;font-weight:800;color:#D4537E;line-height:1}
+.qb-sub{font-size:13px;color:#999;margin-top:4px}
+.qb-detail{flex:1;min-width:280px}
+.qb-dim{display:grid;grid-template-columns:120px 1fr 40px;gap:6px 10px;align-items:center;font-size:13px}
+.qb-dim-name{color:#666;text-align:right}
+.qb-dim-bar{height:8px;border-radius:4px;background:#f0f0f0;overflow:hidden}
+.qb-dim-fill{height:100%;border-radius:4px}
+.qb-dim-num{font-weight:700;color:#333}
+.qb-badge{display:inline-block;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:600}
+.qb-badge-ok{background:#EDF7EE;color:#0F6E56}
+
+/* Activity Type Theme Card */
+.theme-card{max-width:900px;margin:0 auto 36px;background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,0.04)}
+.theme-title{font-size:17px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.theme-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.theme-item{border-radius:14px;padding:18px 14px;text-align:center;border:2px solid transparent;transition:all .2s;cursor:pointer}
+.theme-item:hover{transform:translateY(-2px)}
+.ti-birthday{background:linear-gradient(135deg,#FFF8F5,#FFE8DD);border-color:#FFD4C4}
+.ti-anniversary{background:linear-gradient(135deg,#FDF5FF,#F0DFFF);border-color:#E8C8FF}
+.ti-graduation{background:linear-gradient(135deg,#F0F4FA,#D4E4F5);border-color:#B8D0EA}
+.ti-wedding{background:linear-gradient(135deg,#FFF5F7,#FFE5EE);border-color:#F0C0D0}
+.ti-icon{font-size:28px;margin-bottom:8px}
+.ti-name{font-size:14px;font-weight:600;margin-bottom:4px}
+.ti-color{display:inline-block;width:20px;height:20px;border-radius:6px;vertical-align:middle;margin-right:4px}
+.ti-hex{font-size:10px;color:#999;font-family:monospace}
+.ti-bg{font-size:10px;color:#bbb;font-family:monospace}
+
+/* Design Tokens */
+.tokens-card{max-width:900px;margin:0 auto 36px;background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,0.04)}
+.token-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.token-swatch{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;border:1px solid #f0f0f0}
+.token-dot{width:32px;height:32px;border-radius:8px;flex-shrink:0}
+.token-info{font-size:11px}
+.token-name{font-weight:600;color:#333;margin-bottom:2px}
+.token-val{color:#999;font-family:monospace}
+
+/* Module Cards */
+.module{margin-bottom:40px;max-width:900px;margin-left:auto;margin-right:auto}
+.module-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.m-num{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff}
+.m1{background:linear-gradient(135deg,#D4537E,#FF6B6B)}.m2{background:linear-gradient(135deg,#185FA5,#0F6E56)}.m3{background:linear-gradient(135deg,#E056FD,#D4537E)}.m4{background:#B8860B}.m5{background:linear-gradient(135deg,#993556,#D4537E)}.m6{background:linear-gradient(135deg,#FF6B6B,#E056FD)}
+.m-title{font-size:18px;font-weight:700}
+.m-desc{font-size:13px;color:#999;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #eee;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.08)}
+.card-body{padding:14px 16px}
+.card-title{font-size:15px;font-weight:600;color:#333;margin-bottom:6px}
+.card-desc{font-size:12px;color:#888;line-height:1.6}
+.card-path{font-size:10px;color:#bbb;margin-top:6px;font-family:monospace}
+.tag{display:inline-block;padding:2px 7px;border-radius:5px;font-size:10px;font-weight:600;margin-left:6px;vertical-align:middle}
+.tag-new{background:#FFE5E5;color:#D4537E}.tag-fixed{background:#EDF7EE;color:#0F6E56}.tag-admin{background:#FFF5DC;color:#B8860B}.tag-type{padding:3px 8px;border-radius:8px;font-size:9px}
+.link-btn{display:block;text-align:center;padding:10px;background:#FAFAFA;color:#666;font-size:12px;text-decoration:none;border-top:1px solid #f5f5f5;transition:background .2s,color .2s}
+.link-btn:hover{background:#FFF5F7;color:#D4537E}
+
+.footer{text-align:center;padding:40px 20px;font-size:12px;color:#ccc;line-height:1.8}
+.footer strong{color:#333}
+.footer a{color:#D4537E;text-decoration:none}
+
+@media(max-width:700px){
+  .theme-grid{grid-template-columns:repeat(2,1fr)}
+  .qb-dim{grid-template-columns:90px 1fr 30px}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== Hero Brand ========== -->
+<div class="hero-brand">
+  <div class="hero-icon">🎉</div>
+  <div class="hero-title">JoyMoment 欢聚时刻</div>
+  <p class="hero-slogan">记录人生每一个高光时刻 · 🎂生日 · 💑纪念日 · 🎓升学宴 · 💒婚礼</p>
+</div>
+
+<!-- ========== Quality Summary ========== -->
+<div class="quality-bar">
+  <div class="qb-score">
+    <div class="qb-big">19</div>
+    <div class="qb-sub">/ 25 总分</div>
+    <div style="margin-top:8px"><span class="qb-badge qb-badge-ok">✅ 通过</span></div>
+  </div>
+  <div class="qb-detail">
+    <div class="qb-dim">
+      <span class="qb-dim-name">设计哲学</span><div class="qb-dim-bar"><div class="qb-dim-fill" style="width:80%;background:#D4537E"></div></div><span class="qb-dim-num">4</span>
+      <span class="qb-dim-name">视觉层次</span><div class="qb-dim-bar"><div class="qb-dim-fill" style="width:80%;background:#E056FD"></div></div><span class="qb-dim-num">4</span>
+      <span class="qb-dim-name">执行质量</span><div class="qb-dim-bar"><div class="qb-dim-fill" style="width:60%;background:#185FA5"></div></div><span class="qb-dim-num">3</span>
+      <span class="qb-dim-name">场景特异性</span><div class="qb-dim-bar"><div class="qb-dim-fill" style="width:80%;background:#0F6E56"></div></div><span class="qb-dim-num">4</span>
+      <span class="qb-dim-name">设计克制</span><div class="qb-dim-bar"><div class="qb-dim-fill" style="width:80%;background:#B8860B"></div></div><span class="qb-dim-num">4</span>
+    </div>
+  </div>
+</div>
+
+<!-- ========== Activity Type Themes ========== -->
+<div class="theme-card">
+  <div class="theme-title">🎨 四大活动类型主题色系</div>
+  <div class="theme-grid">
+    <div class="theme-item ti-birthday">
+      <div class="ti-icon">🎂</div>
+      <div class="ti-name">生日派对</div><div><span class="ti-color" style="background:#FF6B6B"></span><span class="ti-hex">#FF6B6B</span></div>
+      <div class="ti-bg">bg: #FFF8F5</div>
+    </div>
+    <div class="theme-item ti-anniversary">
+      <div class="ti-icon">💑</div>
+      <div class="ti-name">纪念日</div><div><span class="ti-color" style="background:#E056FD"></span><span class="ti-hex">#E056FD</span></div>
+      <div class="ti-bg">bg: #FDF5FF</div>
+    </div>
+    <div class="theme-item ti-graduation">
+      <div class="ti-icon">🎓</div>
+      <div class="ti-name">升学宴</div><div><span class="ti-color" style="background:#185FA5"></span><span class="ti-hex">#185FA5</span></div>
+      <div class="ti-bg">bg: #F0F4FA</div>
+    </div>
+    <div class="theme-item ti-wedding">
+      <div class="ti-icon">💒</div>
+      <div class="ti-name">婚礼</div><div><span class="ti-color" style="background:#D4537E"></span><span class="ti-hex">#D4537E</span></div>
+      <div class="ti-bg">bg: #FFF5F7</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== Design Tokens ========== -->
+<div class="tokens-card">
+  <div class="tokens-title">🎨 设计令牌 (Design Tokens)</div>
+  <div class="token-grid">
+    <!-- 婚礼主题 -->
+    <div class="token-swatch"><div class="token-dot" style="background:#D4537E"></div><div class="token-info"><div class="token-name">婚礼主色 💒</div><div class="token-val">#D4537E</div></div></div>
+    <div class="token-swatch"><div class="token-dot" style="background:#FFF5F7"></div><div class="token-info"><div class="token-name">婚礼背景</div><div class="token-val">#FFF5F7</div></div></div>
+    <!-- 生日主题 -->
+    <div class="token-swatch"><div class="token-dot" style="background:#FF6B6B"></div><div class="token-info"><div class="token-name">生日主色 🎂</div><div class="token-val">#FF6B6B</div></div></div>
+    <div class="token-swatch"><div class="token-dot" style="background:#FFF8F5"></div><div class="token-info"><div class="token-name">生日背景</div><div class="token-val">#FFF8F5</div></div></div>
+    <!-- 纪念日主题 -->
+    <div class="token-swatch"><div class="token-dot" style="background:#E056FD"></div><div class="token-info"><div class="token-name">纪念日主色 💑</div><div class="token-val">#E056FD</div></div></div>
+    <div class="token-swatch"><div class="token-dot" style="background:#FDF5FF"></div><div class="token-info"><div class="token-name">纪念日背景</div><div class="token-val">#FDF5FF</div></div></div>
+    <!-- 升学宴主题 -->
+    <div class="token-swatch"><div class="token-dot" style="background:#185FA5"></div><div class="token-info"><div class="token-name">升学宴主色 🎓</div><div class="token-val">#185FA5</div></div></div>
+    <div class="token-swatch"><div class="token-dot" style="background:#F0F4FA"></div><div class="token-info"><div class="token-name">升学宴背景</div><div class="token-val">#F0F4FA</div></div></div>
+    <!-- 公共令牌 -->
+    <div class="token-swatch"><div class="token-dot" style="background:#0F6E56"></div><div class="token-info"><div class="token-name">成功绿</div><div class="token-val">#0F6E56</div></div></div>
+    <div class="token-swatch"><div class="token-dot" style="background:#B8860B"></div><div class="token-info"><div class="token-name">警示金</div><div class="token-val">#B8860B</div></div></div>
+    <div class="token-swatch"><div class="token-dot" style="background:#333"></div><div class="token-info"><div class="token-name">主文字</div><div class="token-val">#333333</div></div></div>
+  </div>
+  <div style="margin-top:14px;display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:#888">
+    <span>📐 圆角：卡片 12px | 按钮 24-28px | 手机框 40px</span>
+    <span>📱 视口：375×812 (iPhone 标准)</span>
+    <span>🔤 字体：系统字体栈 (SF / PingFang SC)</span>
+  </div>
+</div>
+
+<!-- ========== Module 1: 核心页面 ========== -->
+<div class="module">
+  <div class="module-header"><div class="m-num m1">01</div><div class="m-title">核心页面</div><span class="m-desc">活动列表（按类型）· 活动详情</span></div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-body">
+        <div class="card-title">📋 活动列表页<span class="tag tag-new">转型</span></div>
+        <div class="card-desc">按活动类型分类 Tab（🎂生日 / 💑纪念日 / 🎓升学宴 / 💒婚礼）、活动卡片展示、统计数据、创建入口</div>
+        <div class="card-path">01-core-pages/01-activities.html</div>
+      </div>
+      <a href="01-core-pages/01-activities.html" target="_blank" class="link-btn">在新标签页打开 →</a>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <div class="card-title">📋 活动详情页<span class="tag tag-new">转型</span></div>
+        <div class="card-desc">动态主题色的 Hero 区、实时统计、功能模块导航入口、管理员控制台入口。支持 4 种活动类型视觉切换。</div>
+        <div class="card-path">01-core-pages/02-event-detail.html</div>
+      </div>
+      <a href="01-core-pages/02-event-detail.html" target="_blank" class="link-btn">在新标签页打开 →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ========== Module 2: 互动功能 ========== -->
+<div class="module">
+  <div class="module-header"><div class="m-num m2">02</div><div class="m-title">互动功能</div><span class="m-desc">祝福 · 照片 · 游戏 · 签到</span></div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-body">
+        <div class="card-title">💌 祝福墙</div>
+        <div class="card-desc">瀑布流祝福卡片布局、发送祝福弹窗、支持多场景祝福语模板（生日/纪念日/毕业/婚礼）</div>
+        <div class="card-path">02-interactive/03-wishes.html</div>
+      </div>
+      <a href="02-interactive/03-wishes.html" target="_blank" class="link-btn">在新标签页打开 →</a>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <div class="card-title">📷 照片墙<span class="tag tag-fixed">已修复</span></div>
+        <div class="card-desc">九宫格照片网格、上传按钮、点赞互动</div>
+        <div class="card-path">02-interactive/04-photos.html</div>
+      </div>
+      <a href="02-interactive/04-photos.html" target="_blank" class="link-btn">在新标签页打开 →</a>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <div class="card-title">🎮 互动游戏<span class="tag tag-fixed">已修复</span></div>
+        <div class="card-desc">等待→规则→游戏中→结果公布四阶段、多种游戏类型（摇一摇/抽奖/抢红包）、动效无障碍降级</div>
+        <div class="card-path">02-interactive/05-shake-game.html</div>
+      </div>
+      <a href="02-interactive/05-shake-game.html" target="_blank" class="link-btn">在新标签页打开 →</a>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <div class="card-title">✍️ 来宾签到</div>
+        <div class="card-desc">搜索宾客、确认签到信息、实时签到进度统计、"桌位"改为通用"座位组"</div>
+        <div class="card-path">02-interactive/06-checkin.html</div>
+      </div>
+      <a href="02-interactive/06-checkin.html" target="_blank" class="link-btn">在新标签页打开 →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ========== Module 3: 用户体系 ========== -->
+<div class="module">
+  <div class="module-header"><div class="m-num m3">03</div><div class="m-title">用户体系</div><span class="m-desc">个人中心 · 授权登录 · 访客浏览</span></div>
+  <div class="grid">
+    <div class="card" style="border-color:#0F6E56">
+      <div class="card-body">
+        <div class="card-title">👤 个人中心<span class="tag tag-fixed">已优化</span></div>
+        <div class="card-desc">个人信息展示、参与活动时间线（跨类型）、互动游戏记录、心意礼物入口</div>
+        <div class="card-path">03-user-system/07-profile-fixed.html</div>
+      </div>
+      <a href="03-user-system/07-profile-fixed.html" target="_blank" class="link-btn" style="background:#EDF7EE;color:#0F6E56">在新标签页打开 →</a>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <div class="card-title">🔐 授权登录<span class="tag tag-fixed">已修复</span></div>
+        <div class="card-desc">JoyMoment 品牌渐变背景、微信授权流程、装饰层响应式适配</div>
+        <div class="card-path">03-user-system/08-auth.html</div>
+      </div>
+      <a href="03-user-system/08-auth.html" target="_blank" class="link-btn">在新标签页打开 →</a>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <div class="card-title">👀 访客浏览<span class="tag tag-fixed">已修复</span></div>
+        <div class="card-desc">照片/祝福双 Tab 切换、统计栏、访客模式提示</div>
+        <div class="card-path">03-user-system/09-visitor.html</div>
+      </div>
+      <a href="03-user-system/09-visitor.html" target="_blank" class="link-btn">在新标签页打开 →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ========== Module 4: 管理后台 ========== -->
+<div class="module">
+  <div class="module-header"><div class="m-num m4">04</div><div class="m-title">管理后台</div><span class="m-desc">控制台总览</span></div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-body">
+        <div class="card-title">⚙️ 管理控制台<span class="tag tag-fixed">已修复</span></div>
+        <div class="card-desc">数据概览面板（签到/祝福/照片/礼物）、核心功能入口、数据设置</div>
+        <div class="card-path">04-admin-panel/10-admin-dashboard.html</div>
+      </div>
+      <a href="04-admin-panel/10-admin-dashboard.html" target="_blank" class="link-btn">在新标签页打开 →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ========== Module 5: 心意礼物 (原礼尚往来) ========== -->
+<div class="module">
+  <div class="module-header"><div class="m-num m5">05</div><div class="m-title">心意礼物</div><span class="m-desc"><span class="tag tag-new">NEW</span> 礼物与心意登记系统</span></div>
+  <div class="grid">
+    <div class="card" style="border-color:#D4537E">
+      <div class="card-body">
+        <div class="card-title">🎁 心意礼物主页<span class="tag tag-new">NEW</span></div>
+        <div class="card-desc">礼金总额概览、Tab 切换（红包/实物）、记录列表、导出功能</div>
+        <div class="card-path">05-gift-registry/11-gift-registry-home.html</div>
+      </div>
+      <a href="05-gift-registry/11-gift-registry-home.html" target="_blank" class="link-btn" style="background:#FFF5F7;color:#D4537E">在新标签页打开 →</a>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <div class="card-title">➕ 登记红包弹窗<span class="tag tag-new">NEW</span></div>
+        <div class="card-desc">宾客选择 + 手动输入姓名、金额输入、备注字段</div>
+        <div class="card-path">05-gift-registry/12-gift-add-modal.html</div>
+      </div>
+      <a href="05-gift-registry/12-gift-add-modal.html" target="_blank" class="link-btn">在新标签页打开 →</a>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <div class="card-title">🎀 实物登记页<span class="tag tag-new">NEW</span></div>
+        <div class="card-desc">分类标签筛选（家电/数码/饰品等）、物品卡片展示</div>
+        <div class="card-path">05-gift-registry/13-gift-physical.html</div>
+      </div>
+      <a href="05-gift-registry/13-gift-physical.html" target="_blank" class="link-btn">在新标签页打开 →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ========== Module 6: 分享功能 ========== -->
+<div class="module">
+  <div class="module-header"><div class="m-num m6">06</div><div class="m-title">分享功能</div><span class="m-desc"><span class="tag tag-new">NEW</span> 邀请 & 分享系统</span></div>
+  <div class="grid">
+    <div class="card" style="border-color:#E056FD">
+      <div class="card-body">
+        <div class="card-title">📤 分享面板<span class="tag tag-new">NEW</span></div>
+        <div class="card-desc">Bottom Sheet 分享面板、三通道（微信好友/朋友圈/生成海报）、自定义文案 + 封面选择</div>
+        <div class="card-path">05-share/14-share-panel.html</div>
+      </div>
+      <a href="05-share/14-share-panel.html" target="_blank" class="link-btn" style="background:#FDF5FF;color:#E056FD">在新标签页打开 →</a>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <div class="card-title">🎨 邀请海报<span class="tag tag-new">NEW</span></div>
+        <div class="card-desc">4 种风格邀请海报（浪漫粉/简约白/喜庆红/派对风）、保存相册 + 一键分享</div>
+        <div class="card-path">05-share/15-invite-poster.html</div>
+      </div>
+      <a href="05-share/15-invite-poster.html" target="_blank" class="link-btn">在新标签页打开 →</a>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <div class="card-title">📱 分享卡片配置<span class="tag tag-new">NEW</span></div>
+        <div class="card-desc">微信分享卡片设置：标题/封面图/路径/参数配置界面</div>
+        <div class="card-path">05-share/16-wechat-share-card.html</div>
+      </div>
+      <a href="05-share/16-wechat-share-card.html" target="_blank" class="link-btn">在新标签页打开 →</a>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <strong>JoyMoment 欢聚时刻</strong> — 人生庆典互动平台<br>
+  版本 2026-05-21 · 全模块原型交付包<br>
+  🎂 生日 · 💑 纪念日 · 🎓 升学宴 · 💒 婚礼 — 记录每一个高光时刻<br>
+  质量评分 19/25 · P1 问题全部清零<br>
+  <a href="DELIVERY.md" target="_blank">📋 查看完整交付清单 DELIVERY.md</a>
+</div>
+
+</body>
+</html>

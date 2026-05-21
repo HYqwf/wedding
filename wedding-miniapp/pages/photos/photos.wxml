@@ -3,7 +3,7 @@
   <view class="top-bar">
     <text class="photo-count">共 {{photoCount}} 张照片</text>
     <view wx:if="{{!isVisitor}}" class="upload-btn" bindtap="uploadPhoto">
-      <text class="upload-btn-icon">+</text>
+      <icon name="plus" size="24" color="#D4537E" />
       <text class="upload-btn-text">上传照片</text>
     </view>
   </view>
@@ -35,7 +35,7 @@
         />
         <view class="photo-overlay">
           <view class="photo-likes" catchtap="toggleLike" data-id="{{item.id}}">
-            <text class="photo-like-icon {{item.liked ? 'liked' : ''}}">{{item.liked ? '♥' : '♡'}}</text>
+            <icon name="{{item.liked ? 'heart' : 'heart-outline'}}" size="24" color="{{item.liked ? '#D4537E' : '#fff'}}" />
             <text class="photo-like-count">{{item.likeCount}}</text>
           </view>
         </view>
@@ -44,7 +44,7 @@
 
     <!-- 空状态 -->
     <view wx:if="{{!loading && photos.length === 0}}" class="empty-state">
-      <text class="empty-state__icon">📷</text>
+      <icon name="photo" size="64" color="#ccc" />
       <text class="empty-state__text">还没有照片，快拍一张上传吧</text>
     </view>
 
@@ -65,11 +65,15 @@
 
       <view class="upload-options">
         <view class="upload-option" bindtap="chooseFromCamera">
-          <view class="option-icon">📷</view>
+          <view class="option-icon">
+            <icon name="camera" size="40" color="#D4537E" />
+          </view>
           <text class="option-text">拍照</text>
         </view>
         <view class="upload-option" bindtap="chooseFromAlbum">
-          <view class="option-icon">🖼</view>
+          <view class="option-icon">
+            <icon name="images" size="40" color="#185FA5" />
+          </view>
           <text class="option-text">从相册选择</text>
         </view>
       </view>
@@ -77,7 +81,9 @@
       <!-- 预览已选照片 -->
       <view wx:if="{{previewUrl}}" class="preview-area">
         <image src="{{previewUrl}}" class="preview-img" mode="aspectFill" />
-        <text class="remove-preview" bindtap="removePreview">✕</text>
+        <view class="remove-preview" bindtap="removePreview">
+          <icon name="close" size="20" color="#fff" />
+        </view>
       </view>
 
       <!-- 描述输入 -->

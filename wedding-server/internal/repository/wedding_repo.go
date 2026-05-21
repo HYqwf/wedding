@@ -13,6 +13,7 @@ type WeddingRepo interface {
 	Update(ctx context.Context, id int64, params *WeddingUpdateParams) error
 	GetPublicWeddings(ctx context.Context, page, pageSize int) ([]*WeddingRow, int64, error)
 	GetWeddingStats(ctx context.Context, weddingID int64) (*WeddingStats, error)
+	GetByDateRange(ctx context.Context, startDate, endDate string) ([]*WeddingRow, error)
 }
 
 type WeddingCreateParams struct {
@@ -38,6 +39,8 @@ type WeddingUpdateParams struct {
 	Status      *string
 	IsPublic    *int8
 	ShakeConfig *string
+	CityCode    *string // 城市代码 (QWeather location ID)
+	Location    *string // 详细地址
 }
 
 type WeddingRow struct {
@@ -53,6 +56,8 @@ type WeddingRow struct {
 	CreatorID   int64
 	IsPublic    int8
 	ShakeConfig string
+	CityCode    string // 城市代码
+	Location    string // 详细地址
 }
 
 type WeddingStats struct {

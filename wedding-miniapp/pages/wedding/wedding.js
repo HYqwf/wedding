@@ -60,10 +60,10 @@ Page({
   setupModules: function() {
     var role = this.data.activeRole;
     var guestModules = [
-      { id: 'checkin', title: '来宾签到', desc: '扫码签到，查看座位', icon: '\uD83D\uDCCB', color: '#D4537E', bgColor: '#FFF5F7', page: '/pages/checkin/checkin' },
-      { id: 'wishes', title: '祝福墙', desc: '送上祝福，传递幸福', icon: '\uD83D\uDC8C', color: '#C9A96E', bgColor: '#FDF8F0', page: '/pages/wishes/wishes' },
-      { id: 'photos', title: '照片墙', desc: '随拍随传，记录美好', icon: '\uD83D\uDCF7', color: '#185FA5', bgColor: '#F0F7FF', page: '/pages/photos/photos' },
-      { id: 'shake', title: '摇一摇', desc: '互动竞速，赢取好礼', icon: '\uD83C\uDF89', color: '#0F6E56', bgColor: '#F0FBF7', page: '/pages/shake-game/shake-game' },
+      { id: 'checkin', title: '来宾签到', desc: '扫码签到，查看座位', icon: 'user', color: '#D4537E', bgColor: '#FFF5F7', page: '/pages/checkin/checkin' },
+      { id: 'wishes', title: '祝福墙', desc: '送上祝福，传递幸福', icon: 'heart', color: '#C9A96E', bgColor: '#FFF8F0', page: '/pages/wishes/wishes' },
+      { id: 'photos', title: '照片墙', desc: '随拍随传，记录美好', icon: 'photo', color: '#185FA5', bgColor: '#F0F7FF', page: '/pages/photos/photos' },
+      { id: 'shake', title: '摇一摇', desc: '互动竞速，赢取好礼', icon: 'stats', color: '#0F6E56', bgColor: '#F0FBF7', page: '/pages/shake-game/shake-game' },
     ];
 
     if (role === 'guest' || role === 'admin') {
