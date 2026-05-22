@@ -106,7 +106,7 @@ func (s *UserService) GetMyStats(ctx context.Context, userID int64) (*MyStats, e
 	}
 
 	return &MyStats{
-		WeddingCount:    stats.WeddingCount,
+		ActivityCount:   stats.ActivityCount,
 		WishCount:       stats.WishCount,
 		PhotoCount:      stats.PhotoCount,
 		LikeCount:       stats.LikeCount,
@@ -117,7 +117,7 @@ func (s *UserService) GetMyStats(ctx context.Context, userID int64) (*MyStats, e
 
 // MyStats 我的统计
 type MyStats struct {
-	WeddingCount    int `json:"wedding_count"`
+	ActivityCount   int `json:"activity_count"`
 	WishCount       int `json:"wish_count"`
 	PhotoCount      int `json:"photo_count"`
 	LikeCount       int `json:"like_count"`
@@ -125,40 +125,43 @@ type MyStats struct {
 	GameCount       int `json:"game_count"`
 }
 
-// GetMyWeddings 获取我的婚礼列表
-func (s *UserService) GetMyWeddings(ctx context.Context, userID int64) ([]*MyWedding, error) {
-	members, err := s.repos.WeddingMember.GetUserWeddings(ctx, userID)
+// GetMyActivities 获取我的活动列表
+func (s *UserService) GetMyActivities(ctx context.Context, userID int64) ([]*MyActivity, error) {
+	members, err := s.repos.ActivityMember.GetUserActivities(ctx, userID)
 	if err != nil {
-		return nil, fmt.Errorf("获取婚礼列表失败: %w", err)
+		return nil, fmt.Errorf("获取活动列表失败: %w", err)
 	}
 
-	result := make([]*MyWedding, 0, len(members))
+	result := make([]*MyActivity, 0, len(members))
 	for _, m := range members {
-		result = append(result, &MyWedding{
-			WeddingID:  m.WeddingID,
-			Role:        m.Role,
-			GroomName:   m.GroomName,
-			BrideName:   m.BrideName,
-			WeddingDate: m.WeddingDate,
-			Venue:       m.Venue,
-			CoverURL:    m.CoverURL,
-			Status:      m.Status,
+		a := m.ActivityRow
+		result = append(result, &MyActivity{
+			ActivityID:   a.ID,
+			ActivityType: a.ActivityType,
+			Role:         m.Role,
+			Title:        a.Title,
+			Organizers:   a.Organizers,
+			ActivityDate: a.ActivityDate,
+			Venue:        a.Venue,
+			CoverURL:     a.CoverURL,
+			Status:       a.Status,
 		})
 	}
 
 	return result, nil
 }
 
-// MyWedding 我的婚礼
-type MyWedding struct {
-	WeddingID  int64  `json:"wedding_id"`
-	Role       string `json:"role"`
-	GroomName  string `json:"groom_name"`
-	BrideName  string `json:"bride_name"`
-	WeddingDate string `json:"wedding_date"`
-	Venue      string `json:"venue"`
-	CoverURL   string `json:"cover_url"`
-	Status     string `json:"status"`
+// MyActivity 我的活动
+type MyActivity struct {
+	ActivityID   int64  `json:"activity_id"`
+	ActivityType string `json:"activity_type"`
+	Role         string `json:"role"`
+	Title        string `json:"title"`
+	Organizers   string `json:"organizers"`
+	ActivityDate string `json:"activity_date"`
+	Venue        string `json:"venue"`
+	CoverURL     string `json:"cover_url"`
+	Status       string `json:"status"`
 }
 
 // GetCollections 获取收藏列表
@@ -231,7 +234,7 @@ func (s *UserService) GetBrowseHistory(ctx context.Context, userID int64, page, 
 			ID:         r.ID,
 			TargetType: r.TargetType,
 			TargetID:   r.TargetID,
-			WeddingID:  r.WeddingID,
+			ActivityID: r.ActivityID,
 			Title:      r.Title,
 			Cover:      r.Cover,
 			Content:    r.Content,
@@ -247,7 +250,7 @@ type BrowseItem struct {
 	ID         int64  `json:"id"`
 	TargetType string `json:"target_type"`
 	TargetID   int64  `json:"target_id"`
-	WeddingID  *int64 `json:"wedding_id"`
+	ActivityID *int64 `json:"activity_id"`
 	Title      string `json:"title"`
 	Cover      string `json:"cover"`
 	Content    string `json:"content"`

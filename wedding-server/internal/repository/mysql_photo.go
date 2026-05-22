@@ -14,9 +14,9 @@ type mysqlPhotoRepo struct {
 var _ PhotoRepo = (*mysqlPhotoRepo)(nil)
 
 func (r *mysqlPhotoRepo) Create(ctx context.Context, params *PhotoCreateParams) (int64, error) {
-	query := `INSERT INTO photos (wedding_id, user_id, url, thumb_url, description) VALUES (?, ?, ?, ?, ?)`
+	query := `INSERT INTO photos (activity_id, user_id, url, thumb_url, description) VALUES (?, ?, ?, ?, ?)`
 	result, err := r.db.ExecContext(ctx, query,
-		params.WeddingID, params.UserID, params.URL, params.ThumbURL, params.Description)
+		params.ActivityID, params.UserID, params.URL, params.ThumbURL, params.Description)
 	if err != nil {
 		return 0, err
 	}
@@ -24,7 +24,7 @@ func (r *mysqlPhotoRepo) Create(ctx context.Context, params *PhotoCreateParams) 
 }
 
 func (r *mysqlPhotoRepo) GetByID(ctx context.Context, id int64) (*PhotoRow, error) {
-	query := `SELECT p.id, p.wedding_id, p.user_id, p.url, p.thumb_url, p.description, p.like_count,
+	query := `SELECT p.id, p.activity_id, p.user_id, p.url, p.thumb_url, p.description, p.like_count,
 		p.is_featured, p.status, p.reviewed_at, p.reviewed_by, p.created_at,
 		COALESCE(u.nick_name, ''), COALESCE(u.avatar_url, '')
 		FROM photos p
@@ -34,10 +34,10 @@ func (r *mysqlPhotoRepo) GetByID(ctx context.Context, id int64) (*PhotoRow, erro
 	return scanPhotoRow(row)
 }
 
-func (r *mysqlPhotoRepo) List(ctx context.Context, weddingID string, status string, featuredOnly bool, page, pageSize int) ([]*PhotoRow, int64, error) {
+func (r *mysqlPhotoRepo) List(ctx context.Context, activityID string, status string, featuredOnly bool, page, pageSize int) ([]*PhotoRow, int64, error) {
 	var args []interface{}
-	whereClause := "WHERE p.wedding_id = ?"
-	args = append(args, weddingID)
+	whereClause := "WHERE p.activity_id = ?"
+	args = append(args, activityID)
 
 	if status != "" && status != "all" {
 		whereClause += " AND p.status = ?"
@@ -54,7 +54,7 @@ func (r *mysqlPhotoRepo) List(ctx context.Context, weddingID string, status stri
 	}
 
 	offset := (page - 1) * pageSize
-	query := fmt.Sprintf(`SELECT p.id, p.wedding_id, p.user_id, p.url, p.thumb_url, p.description, p.like_count,
+	query := fmt.Sprintf(`SELECT p.id, p.activity_id, p.user_id, p.url, p.thumb_url, p.description, p.like_count,
 		p.is_featured, p.status, p.reviewed_at, p.reviewed_by, p.created_at,
 		COALESCE(u.nick_name, ''), COALESCE(u.avatar_url, '')
 		FROM photos p
@@ -105,30 +105,30 @@ func (r *mysqlPhotoRepo) Delete(ctx context.Context, id int64) error {
 	return err
 }
 
-func (r *mysqlPhotoRepo) CountByWedding(ctx context.Context, weddingID int64) (int64, error) {
-	query := `SELECT COUNT(*) FROM photos WHERE wedding_id = ? AND status = 'approved'`
+func (r *mysqlPhotoRepo) CountByActivity(ctx context.Context, activityID int64) (int64, error) {
+	query := `SELECT COUNT(*) FROM photos WHERE activity_id = ? AND status = 'approved'`
 	var count int64
-	err := r.db.QueryRowContext(ctx, query, weddingID).Scan(&count)
+	err := r.db.QueryRowContext(ctx, query, activityID).Scan(&count)
 	if err == sql.ErrNoRows {
 		return 0, nil
 	}
 	return count, err
 }
 
-func (r *mysqlPhotoRepo) GetStats(ctx context.Context, weddingID int64) (*PhotoStats, error) {
+func (r *mysqlPhotoRepo) GetStats(ctx context.Context, activityID int64) (*PhotoStats, error) {
 	stats := &PhotoStats{}
 
 	queries := []struct {
 		sql  string
 		dest *int64
 	}{
-		{`SELECT COUNT(*) FROM photos WHERE wedding_id = ? AND status = 'approved'`, &stats.Total},
-		{`SELECT COUNT(*) FROM photos WHERE wedding_id = ? AND is_featured = 1 AND status = 'approved'`, &stats.Featured},
-		{`SELECT COALESCE(SUM(like_count), 0) FROM photos WHERE wedding_id = ?`, &stats.TotalLikes},
+		{`SELECT COUNT(*) FROM photos WHERE activity_id = ? AND status = 'approved'`, &stats.Total},
+		{`SELECT COUNT(*) FROM photos WHERE activity_id = ? AND is_featured = 1 AND status = 'approved'`, &stats.Featured},
+		{`SELECT COALESCE(SUM(like_count), 0) FROM photos WHERE activity_id = ?`, &stats.TotalLikes},
 	}
 
 	for _, q := range queries {
-		if err := r.db.QueryRowContext(ctx, q.sql, weddingID).Scan(q.dest); err != nil && err != sql.ErrNoRows {
+		if err := r.db.QueryRowContext(ctx, q.sql, activityID).Scan(q.dest); err != nil && err != sql.ErrNoRows {
 			return nil, err
 		}
 	}
@@ -138,7 +138,7 @@ func (r *mysqlPhotoRepo) GetStats(ctx context.Context, weddingID int64) (*PhotoS
 
 func scanPhotoRow(row *sql.Row) (*PhotoRow, error) {
 	var p PhotoRow
-	err := row.Scan(&p.ID, &p.WeddingID, &p.UserID, &p.URL, &p.ThumbURL, &p.Description, &p.LikeCount,
+	err := row.Scan(&p.ID, &p.ActivityID, &p.UserID, &p.URL, &p.ThumbURL, &p.Description, &p.LikeCount,
 		&p.IsFeatured, &p.Status, &p.ReviewedAt, &p.ReviewedBy, &p.CreatedAt, &p.UserNickName, &p.UserAvatar)
 	if err == sql.ErrNoRows {
 		return nil, err
@@ -151,7 +151,7 @@ func scanPhotoRow(row *sql.Row) (*PhotoRow, error) {
 
 func scanPhotoRowFromRows(rows *sql.Rows) (*PhotoRow, error) {
 	var p PhotoRow
-	err := rows.Scan(&p.ID, &p.WeddingID, &p.UserID, &p.URL, &p.ThumbURL, &p.Description, &p.LikeCount,
+	err := rows.Scan(&p.ID, &p.ActivityID, &p.UserID, &p.URL, &p.ThumbURL, &p.Description, &p.LikeCount,
 		&p.IsFeatured, &p.Status, &p.ReviewedAt, &p.ReviewedBy, &p.CreatedAt, &p.UserNickName, &p.UserAvatar)
 	if err != nil {
 		return nil, err

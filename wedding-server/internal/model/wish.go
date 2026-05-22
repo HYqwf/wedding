@@ -5,7 +5,7 @@ import "time"
 // Wish 祝福模型
 type Wish struct {
 	ID         int64      `json:"id" gorm:"primaryKey;autoIncrement"`
-	WeddingID  int64      `json:"wedding_id" gorm:"not null;index:idx_wedding_status_created,priority:1;composite:idx_wedding_status_created"`
+	ActivityID  int64      `json:"activity_id" gorm:"not null;index:idx_activity_status_created,priority:1;composite:idx_activity_status_created"`
 	UserID     int64      `json:"user_id" gorm:"not null;index"`
 	Content    string     `json:"content" gorm:"type:text;not null;comment:祝福内容"`
 	ImageURL   string     `json:"image_url" gorm:"type:varchar(512);default:'';comment:配图"`
@@ -28,3 +28,5 @@ const (
 	StatusApproved = "approved"
 	StatusRejected = "rejected"
 )
+
+// 注意：TargetType* 常量统一定义在 like.go

@@ -33,21 +33,21 @@ func Setup(r *gin.Engine, h *handler.Handlers) {
 			visitor.POST("/photos/:id/collect", h.Visitor.CollectPhoto)
 			visitor.POST("/wishes/:id/like", h.Visitor.LikeWish)
 			visitor.GET("/stats", h.Visitor.Stats)
-			visitor.GET("/public-weddings", h.Visitor.PublicWeddings)
+			visitor.GET("/public-activities", h.Visitor.PublicActivities)
 		}
 
-		// 婚礼信息 (可选登录, 访客也能查看)
-		wedding := public.Group("/wedding")
-		wedding.Use(middleware.OptionalJWT())
+		// 活动信息 (可选登录, 访客也能查看)
+		activity := public.Group("/activity")
+		activity.Use(middleware.OptionalJWT())
 		{
-			wedding.GET("/info", h.Wedding.GetInfo)
-			wedding.GET("/stats", h.Wedding.GetStats)
+			activity.GET("/info", h.Activity.GetInfo)
+			activity.GET("/stats", h.Activity.GetStats)
 			// 祝福墙
-			wedding.GET("/:id/wishes/recent", h.WishWall.GetRecentWishes)
-			wedding.GET("/:id/wish-wall/info", h.WishWall.GetConnectionInfo)
+			activity.GET("/:id/wishes/recent", h.WishWall.GetRecentWishes)
+			activity.GET("/:id/wish-wall/info", h.WishWall.GetConnectionInfo)
 			// 天气预报
-			wedding.GET("/:id/weather", h.Weather.GetWeather)
-			wedding.GET("/:id/weather/now", h.Weather.GetNowWeather)
+			activity.GET("/:id/weather", h.Weather.GetWeather)
+			activity.GET("/:id/weather/now", h.Weather.GetNowWeather)
 		}
 
 		// 天气（独立端点）
@@ -77,7 +77,7 @@ func Setup(r *gin.Engine, h *handler.Handlers) {
 			user.POST("/sync-avatar", h.User.SyncAvatar)
 			user.POST("/bind-phone", h.User.BindPhone)
 			user.GET("/my-stats", h.User.GetMyStats)
-			user.GET("/my-weddings", h.User.GetMyWeddings)
+			user.GET("/my-activities", h.User.GetMyActivities)
 			user.GET("/collections", h.User.GetCollections)
 			user.POST("/remove-collection", h.User.RemoveCollection)
 			user.GET("/browse-history", h.User.GetBrowseHistory)
@@ -127,8 +127,8 @@ func Setup(r *gin.Engine, h *handler.Handlers) {
 			admin.GET("/overview", h.Admin.Overview)
 			admin.GET("/online-count", h.Admin.OnlineCount)
 
-			// 婚礼管理
-			admin.PUT("/weddings/:id", h.Admin.UpdateWedding)
+			// 活动管理
+			admin.PUT("/activities/:id", h.Admin.UpdateActivity)
 
 			// 签到管理
 			admin.GET("/checkin/list", h.Admin.GetCheckinList)

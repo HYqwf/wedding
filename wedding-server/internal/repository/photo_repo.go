@@ -10,26 +10,26 @@ import (
 type PhotoRepo interface {
 	Create(ctx context.Context, params *PhotoCreateParams) (int64, error)
 	GetByID(ctx context.Context, id int64) (*PhotoRow, error)
-	List(ctx context.Context, weddingID string, status string, featuredOnly bool, page, pageSize int) ([]*PhotoRow, int64, error)
+	List(ctx context.Context, activityID string, status string, featuredOnly bool, page, pageSize int) ([]*PhotoRow, int64, error)
 	UpdateLikeCount(ctx context.Context, id int64, delta int) error
 	UpdateStatus(ctx context.Context, id int64, status string, reviewedBy int64) error
 	SetFeatured(ctx context.Context, id int64, featured int8) error
 	Delete(ctx context.Context, id int64) error
-	CountByWedding(ctx context.Context, weddingID int64) (int64, error)
-	GetStats(ctx context.Context, weddingID int64) (*PhotoStats, error)
+	CountByActivity(ctx context.Context, activityID int64) (int64, error)
+	GetStats(ctx context.Context, activityID int64) (*PhotoStats, error)
 }
 
 type PhotoCreateParams struct {
-	WeddingID  int64
-	UserID     int64
-	URL        string
-	ThumbURL   string
+	ActivityID  int64
+	UserID      int64
+	URL         string
+	ThumbURL    string
 	Description string
 }
 
 type PhotoRow struct {
 	ID          int64
-	WeddingID   int64
+	ActivityID  int64
 	UserID      int64
 	URL         string
 	ThumbURL    string

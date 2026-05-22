@@ -15,9 +15,9 @@ type mysqlGuestRepo struct {
 var _ GuestRepo = (*mysqlGuestRepo)(nil)
 
 func (r *mysqlGuestRepo) Create(ctx context.Context, params *GuestCreateParams) (int64, error) {
-	query := `INSERT INTO guests (wedding_id, name, phone, table_name, group_name, invited) VALUES (?, ?, ?, ?, ?, ?)`
+	query := `INSERT INTO guests (activity_id, name, phone, seat_name, group_name, invited) VALUES (?, ?, ?, ?, ?, ?)`
 	result, err := r.db.ExecContext(ctx, query,
-		params.WeddingID, params.Name, params.Phone, params.TableName, params.GroupName, params.Invited)
+		params.ActivityID, params.Name, params.Phone, params.SeatName, params.GroupName, params.Invited)
 	if err != nil {
 		return 0, err
 	}
@@ -25,23 +25,23 @@ func (r *mysqlGuestRepo) Create(ctx context.Context, params *GuestCreateParams) 
 }
 
 func (r *mysqlGuestRepo) GetByID(ctx context.Context, id int64) (*GuestRow, error) {
-	query := `SELECT id, wedding_id, name, phone, table_name, group_name, checked_in, checked_in_at, invited
+	query := `SELECT id, activity_id, name, phone, seat_name, group_name, checked_in, checked_in_at, invited
 		FROM guests WHERE id = ?`
 	row := r.db.QueryRowContext(ctx, query, id)
 	return scanGuestRow(row)
 }
 
-func (r *mysqlGuestRepo) GetByWedding(ctx context.Context, weddingID int64, page, pageSize int) ([]*GuestRow, int64, error) {
-	countQuery := `SELECT COUNT(*) FROM guests WHERE wedding_id = ?`
+func (r *mysqlGuestRepo) GetByActivity(ctx context.Context, activityID int64, page, pageSize int) ([]*GuestRow, int64, error) {
+	countQuery := `SELECT COUNT(*) FROM guests WHERE activity_id = ?`
 	var total int64
-	if err := r.db.QueryRowContext(ctx, countQuery, weddingID).Scan(&total); err != nil {
+	if err := r.db.QueryRowContext(ctx, countQuery, activityID).Scan(&total); err != nil {
 		return nil, 0, err
 	}
 
 	offset := (page - 1) * pageSize
-	query := `SELECT id, wedding_id, name, phone, table_name, group_name, checked_in, checked_in_at, invited
-		FROM guests WHERE wedding_id = ? ORDER BY id ASC LIMIT ? OFFSET ?`
-	rows, err := r.db.QueryContext(ctx, query, weddingID, pageSize, offset)
+	query := `SELECT id, activity_id, name, phone, seat_name, group_name, checked_in, checked_in_at, invited
+		FROM guests WHERE activity_id = ? ORDER BY id ASC LIMIT ? OFFSET ?`
+	rows, err := r.db.QueryContext(ctx, query, activityID, pageSize, offset)
 	if err != nil {
 		return nil, 0, err
 	}
@@ -58,11 +58,11 @@ func (r *mysqlGuestRepo) GetByWedding(ctx context.Context, weddingID int64, page
 	return results, total, rows.Err()
 }
 
-func (r *mysqlGuestRepo) Search(ctx context.Context, weddingID int64, keyword string) ([]*GuestRow, error) {
+func (r *mysqlGuestRepo) Search(ctx context.Context, activityID int64, keyword string) ([]*GuestRow, error) {
 	pattern := "%" + keyword + "%"
-	query := `SELECT id, wedding_id, name, phone, table_name, group_name, checked_in, checked_in_at, invited
-		FROM guests WHERE wedding_id = ? AND (name LIKE ? OR phone LIKE ?) ORDER BY id ASC`
-	rows, err := r.db.QueryContext(ctx, query, weddingID, pattern, pattern)
+	query := `SELECT id, activity_id, name, phone, seat_name, group_name, checked_in, checked_in_at, invited
+		FROM guests WHERE activity_id = ? AND (name LIKE ? OR phone LIKE ?) ORDER BY id ASC`
+	rows, err := r.db.QueryContext(ctx, query, activityID, pattern, pattern)
 	if err != nil {
 		return nil, err
 	}
@@ -91,9 +91,9 @@ func (r *mysqlGuestRepo) Update(ctx context.Context, id int64, params *GuestUpda
 		sets = append(sets, "phone = ?")
 		args = append(args, *params.Phone)
 	}
-	if params.TableName != nil {
-		sets = append(sets, "table_name = ?")
-		args = append(args, *params.TableName)
+	if params.SeatName != nil {
+		sets = append(sets, "seat_name = ?")
+		args = append(args, *params.SeatName)
 	}
 	if params.GroupName != nil {
 		sets = append(sets, "group_name = ?")
@@ -132,18 +132,18 @@ func (r *mysqlGuestRepo) CancelCheckIn(ctx context.Context, id int64) error {
 	return err
 }
 
-func (r *mysqlGuestRepo) GetCheckinStats(ctx context.Context, weddingID int64) (*CheckinStats, error) {
+func (r *mysqlGuestRepo) GetCheckinStats(ctx context.Context, activityID int64) (*CheckinStats, error) {
 	stats := &CheckinStats{}
 
 	if err := r.db.QueryRowContext(ctx,
-		`SELECT COUNT(*), SUM(checked_in), SUM(1-checked_in) FROM guests WHERE wedding_id = ?`,
-		weddingID).Scan(&stats.Total, &stats.CheckedIn, &stats.Unchecked); err != nil {
+		`SELECT COUNT(*), SUM(checked_in), SUM(1-checked_in) FROM guests WHERE activity_id = ?`,
+		activityID).Scan(&stats.Total, &stats.CheckedIn, &stats.Unchecked); err != nil {
 		return nil, err
 	}
 
 	query := `SELECT group_name, COUNT(*), SUM(checked_in) FROM guests
-		WHERE wedding_id = ? GROUP BY group_name ORDER BY group_name`
-	rows, err := r.db.QueryContext(ctx, query, weddingID)
+		WHERE activity_id = ? GROUP BY group_name ORDER BY group_name`
+	rows, err := r.db.QueryContext(ctx, query, activityID)
 	if err != nil {
 		return nil, err
 	}
@@ -159,9 +159,9 @@ func (r *mysqlGuestRepo) GetCheckinStats(ctx context.Context, weddingID int64) (
 	return stats, rows.Err()
 }
 
-func (r *mysqlGuestRepo) GetGroups(ctx context.Context, weddingID int64) ([]string, error) {
-	query := `SELECT DISTINCT group_name FROM guests WHERE wedding_id = ? AND group_name != '' ORDER BY group_name`
-	rows, err := r.db.QueryContext(ctx, query, weddingID)
+func (r *mysqlGuestRepo) GetGroups(ctx context.Context, activityID int64) ([]string, error) {
+	query := `SELECT DISTINCT group_name FROM guests WHERE activity_id = ? AND group_name != '' ORDER BY group_name`
+	rows, err := r.db.QueryContext(ctx, query, activityID)
 	if err != nil {
 		return nil, err
 	}
@@ -183,15 +183,14 @@ func (r *mysqlGuestRepo) BatchCreate(ctx context.Context, guests []*GuestCreateP
 		return 0, nil
 	}
 
-	// 构建批量插入SQL
 	placeholders := make([]string, len(guests))
 	args := make([]interface{}, 0, len(guests)*6)
 	for i, g := range guests {
 		placeholders[i] = "(?, ?, ?, ?, ?, ?)"
-		args = append(args, g.WeddingID, g.Name, g.Phone, g.TableName, g.GroupName, g.Invited)
+		args = append(args, g.ActivityID, g.Name, g.Phone, g.SeatName, g.GroupName, g.Invited)
 	}
 
-	query := fmt.Sprintf(`INSERT INTO guests (wedding_id, name, phone, table_name, group_name, invited) VALUES %s`,
+	query := fmt.Sprintf(`INSERT INTO guests (activity_id, name, phone, seat_name, group_name, invited) VALUES %s`,
 		strings.Join(placeholders, ", "))
 
 	result, err := r.db.ExecContext(ctx, query, args...)
@@ -205,7 +204,7 @@ func (r *mysqlGuestRepo) BatchCreate(ctx context.Context, guests []*GuestCreateP
 
 func scanGuestRow(row *sql.Row) (*GuestRow, error) {
 	var g GuestRow
-	err := row.Scan(&g.ID, &g.WeddingID, &g.Name, &g.Phone, &g.TableName, &g.GroupName, &g.CheckedIn, &g.CheckedInAt, &g.Invited)
+	err := row.Scan(&g.ID, &g.ActivityID, &g.Name, &g.Phone, &g.SeatName, &g.GroupName, &g.CheckedIn, &g.CheckedInAt, &g.Invited)
 	if err == sql.ErrNoRows {
 		return nil, err
 	}
@@ -217,7 +216,7 @@ func scanGuestRow(row *sql.Row) (*GuestRow, error) {
 
 func scanGuestRowFromRows(rows *sql.Rows) (*GuestRow, error) {
 	var g GuestRow
-	err := rows.Scan(&g.ID, &g.WeddingID, &g.Name, &g.Phone, &g.TableName, &g.GroupName, &g.CheckedIn, &g.CheckedInAt, &g.Invited)
+	err := rows.Scan(&g.ID, &g.ActivityID, &g.Name, &g.Phone, &g.SeatName, &g.GroupName, &g.CheckedIn, &g.CheckedInAt, &g.Invited)
 	if err != nil {
 		return nil, err
 	}

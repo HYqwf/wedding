@@ -45,8 +45,8 @@ func (s *CheckinService) CheckIn(ctx context.Context, guestID int64) error {
 }
 
 // GetStats 获取签到统计
-func (s *CheckinService) GetStats(ctx context.Context, weddingID int64) (*CheckinStatsResult, error) {
-	stats, err := s.repos.Guest.GetCheckinStats(ctx, weddingID)
+func (s *CheckinService) GetStats(ctx context.Context, activityID int64) (*CheckinStatsResult, error) {
+	stats, err := s.repos.Guest.GetCheckinStats(ctx, activityID)
 	if err != nil {
 		return nil, fmt.Errorf("获取签到统计失败: %w", err)
 	}
@@ -85,7 +85,7 @@ type GroupStatsResult struct {
 }
 
 // GetList 获取签到列表
-func (s *CheckinService) GetList(ctx context.Context, weddingID int64, page, pageSize int) ([]*CheckinItem, int64, error) {
+func (s *CheckinService) GetList(ctx context.Context, activityID int64, page, pageSize int) ([]*CheckinItem, int64, error) {
 	if page < 1 {
 		page = 1
 	}
@@ -93,7 +93,7 @@ func (s *CheckinService) GetList(ctx context.Context, weddingID int64, page, pag
 		pageSize = 20
 	}
 
-	guests, total, err := s.repos.Guest.GetByWedding(ctx, weddingID, page, pageSize)
+	guests, total, err := s.repos.Guest.GetByActivity(ctx, activityID, page, pageSize)
 	if err != nil {
 		return nil, 0, fmt.Errorf("获取签到列表失败: %w", err)
 	}
@@ -102,11 +102,11 @@ func (s *CheckinService) GetList(ctx context.Context, weddingID int64, page, pag
 	for _, g := range guests {
 		if g.CheckedIn == 1 {
 			result = append(result, &CheckinItem{
-				GuestID:    g.ID,
-				Name:       g.Name,
-				TableName:  g.TableName,
-				GroupName:  g.GroupName,
-				CheckedIn:  true,
+				GuestID:   g.ID,
+				Name:      g.Name,
+				SeatName:  g.SeatName,
+				GroupName: g.GroupName,
+				CheckedIn: true,
 			})
 		}
 	}
@@ -116,11 +116,11 @@ func (s *CheckinService) GetList(ctx context.Context, weddingID int64, page, pag
 
 // CheckinItem 签到项
 type CheckinItem struct {
-	GuestID    int64  `json:"guest_id"`
-	Name       string `json:"name"`
-	TableName  string `json:"table_name"`
-	GroupName  string `json:"group_name"`
-	CheckedIn  bool   `json:"checked_in"`
+	GuestID   int64  `json:"guest_id"`
+	Name      string `json:"name"`
+	SeatName  string `json:"seat_name"`
+	GroupName string `json:"group_name"`
+	CheckedIn bool   `json:"checked_in"`
 }
 
 // CancelCheckin 取消签到

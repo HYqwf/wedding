@@ -35,14 +35,14 @@ type BindPhoneRequest struct {
 
 // CollectionListRequest 收藏列表请求
 type CollectionListRequest struct {
-	TargetType string `form:"target_type" binding:"required,oneof=photo wish"`
+	TargetType string `form:"target_type" binding:"required,oneof=photo wish message"`
 	response.PageParams
 }
 
 // RemoveCollectionRequest 取消收藏请求
 type RemoveCollectionRequest struct {
 	TargetID   int64  `json:"target_id" binding:"required"`
-	TargetType string `json:"target_type" binding:"required,oneof=photo wish"`
+	TargetType string `json:"target_type" binding:"required,oneof=photo wish message"`
 }
 
 // GetProfile 获取用户资料 GET /user/profile
@@ -148,21 +148,21 @@ func (h *UserHandler) GetMyStats(c *gin.Context) {
 	response.Success(c, stats)
 }
 
-// GetMyWeddings 获取我的婚礼列表 GET /user/my-weddings
-func (h *UserHandler) GetMyWeddings(c *gin.Context) {
+// GetMyActivities 获取我的活动列表 GET /user/my-activities
+func (h *UserHandler) GetMyActivities(c *gin.Context) {
 	userID := middleware.GetUserID(c)
 	if userID == 0 {
 		response.ErrorUnauthorized(c, "请先登录")
 		return
 	}
 
-	weddings, err := h.svc.GetMyWeddings(c.Request.Context(), userID)
+	activities, err := h.svc.GetMyActivities(c.Request.Context(), userID)
 	if err != nil {
 		response.Error(c, 500, err.Error())
 		return
 	}
 
-	response.Success(c, weddings)
+	response.Success(c, activities)
 }
 
 // GetCollections 获取收藏列表 GET /user/collections

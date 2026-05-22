@@ -52,19 +52,19 @@ func (s *WishWallService) PushApprovedWish(ctx context.Context, wishID int64) er
 		CreatedAt: wish.CreatedAt.Format("2006-01-02 15:04:05"),
 	}
 
-	// 通过 WebSocket 推送
-	ws.PublishWish(s.hub, wish.WeddingID, data)
+	// 通过 WebSocket 推送（使用 ActivityID 替代 WeddingID）
+	ws.PublishWish(s.hub, wish.ActivityID, data)
 
 	return nil
 }
 
 // GetRecentWishes 获取最近的祝福（用于大屏初始化）
-func (s *WishWallService) GetRecentWishes(ctx context.Context, weddingID int64, limit int) ([]*WishWallData, error) {
+func (s *WishWallService) GetRecentWishes(ctx context.Context, activityID int64, limit int) ([]*WishWallData, error) {
 	if limit <= 0 || limit > 20 {
 		limit = 10
 	}
 
-	wishes, _, err := s.repos.Wish.List(ctx, fmt.Sprintf("%d", weddingID), "approved", 1, limit)
+	wishes, _, err := s.repos.Wish.List(ctx, fmt.Sprintf("%d", activityID), "approved", 1, limit)
 	if err != nil {
 		return nil, fmt.Errorf("获取祝福列表失败: %w", err)
 	}

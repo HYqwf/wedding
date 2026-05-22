@@ -5,7 +5,7 @@ import "time"
 // Photo 照片模型
 type Photo struct {
 	ID          int64      `json:"id" gorm:"primaryKey;autoIncrement"`
-	WeddingID   int64      `json:"wedding_id" gorm:"not null;index:idx_wedding_status_created,priority:1"`
+	ActivityID  int64      `json:"activity_id" gorm:"not null;index:idx_activity_status_created,priority:1"`
 	UserID      int64      `json:"user_id" gorm:"not null;index"`
 	URL         string     `json:"url" gorm:"type:varchar(512);not null;comment:图片CDN地址"`
 	ThumbURL    string     `json:"thumb_url" gorm:"type:varchar(512);default:'';comment:缩略图"`

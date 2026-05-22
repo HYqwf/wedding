@@ -30,9 +30,9 @@ func NewShakeService(repos *repository.MySQLRepos) *ShakeService {
 }
 
 // Join 加入游戏
-func (s *ShakeService) Join(ctx context.Context, weddingID int64, userID int64) (*JoinGameResult, error) {
+func (s *ShakeService) Join(ctx context.Context, activityID int64, userID int64) (*JoinGameResult, error) {
 	// 获取当前正在进行的游戏
-	game, err := s.repos.Shake.GetLatestGame(ctx, weddingID)
+	game, err := s.repos.Shake.GetLatestGame(ctx, activityID)
 	if err != nil {
 		// 没有进行中的游戏
 		return &JoinGameResult{
@@ -155,8 +155,8 @@ type RankingItem struct {
 }
 
 // GetStatus 获取游戏状态
-func (s *ShakeService) GetStatus(ctx context.Context, weddingID int64) (*GameStatus, error) {
-	game, err := s.repos.Shake.GetLatestGame(ctx, weddingID)
+func (s *ShakeService) GetStatus(ctx context.Context, activityID int64) (*GameStatus, error) {
+	game, err := s.repos.Shake.GetLatestGame(ctx, activityID)
 	if err != nil {
 		return &GameStatus{
 			Status: "no_game",
@@ -184,8 +184,8 @@ type GameStatus struct {
 }
 
 // GetMyBest 获取个人最佳
-func (s *ShakeService) GetMyBest(ctx context.Context, weddingID int64, userID int64) (*MyBestScore, error) {
-	score, err := s.repos.Shake.GetMyBestScore(ctx, weddingID, userID)
+func (s *ShakeService) GetMyBest(ctx context.Context, activityID int64, userID int64) (*MyBestScore, error) {
+	score, err := s.repos.Shake.GetMyBestScore(ctx, activityID, userID)
 	if err != nil {
 		return &MyBestScore{
 			HasRecord: false,
@@ -211,7 +211,7 @@ type MyBestScore struct {
 }
 
 // GetGameHistory 获取游戏历史
-func (s *ShakeService) GetGameHistory(ctx context.Context, weddingID int64, page, pageSize int) ([]*GameHistoryItem, int64, error) {
+func (s *ShakeService) GetGameHistory(ctx context.Context, activityID int64, page, pageSize int) ([]*GameHistoryItem, int64, error) {
 	if page < 1 {
 		page = 1
 	}
@@ -219,7 +219,7 @@ func (s *ShakeService) GetGameHistory(ctx context.Context, weddingID int64, page
 		pageSize = 20
 	}
 
-	games, total, err := s.repos.Shake.GetGameHistory(ctx, weddingID, page, pageSize)
+	games, total, err := s.repos.Shake.GetGameHistory(ctx, activityID, page, pageSize)
 	if err != nil {
 		return nil, 0, fmt.Errorf("获取游戏历史失败: %w", err)
 	}

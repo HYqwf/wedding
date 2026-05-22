@@ -21,8 +21,8 @@ func NewGuestHandler(svc *service.GuestService) *GuestHandler {
 
 // GuestSearchRequest 搜索来宾请求
 type GuestSearchRequest struct {
-	WeddingID int64  `form:"wedding_id" binding:"required"`
-	Keyword   string `form:"keyword"`
+	ActivityID int64  `form:"activity_id" binding:"required"`
+	Keyword    string `form:"keyword"`
 }
 
 // GetInfo 获取来宾信息 GET /guest/info
@@ -56,7 +56,7 @@ func (h *GuestHandler) Search(c *gin.Context) {
 		return
 	}
 
-	guests, err := h.svc.Search(c.Request.Context(), req.WeddingID, req.Keyword)
+	guests, err := h.svc.Search(c.Request.Context(), req.ActivityID, req.Keyword)
 	if err != nil {
 		response.Error(c, 500, err.Error())
 		return

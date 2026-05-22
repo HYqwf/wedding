@@ -9,8 +9,8 @@ import (
 
 // VisitorService 访客服务
 type VisitorService struct {
-	repos        *repository.MySQLRepos
-	redisClient  interface{}
+	repos       *repository.MySQLRepos
+	redisClient interface{}
 }
 
 // NewVisitorService 创建访客服务
@@ -22,29 +22,28 @@ func NewVisitorService(repos *repository.MySQLRepos, redisClient interface{}) *V
 }
 
 // TrackVisit 记录访问
-func (s *VisitorService) TrackVisit(ctx context.Context, weddingID int64, visitorID string) error {
-	// 使用Redis计数
-	key := fmt.Sprintf("wedding:%d:visits", weddingID)
+func (s *VisitorService) TrackVisit(ctx context.Context, activityID int64, visitorID string) error {
+	key := fmt.Sprintf("activity:%d:visits", activityID)
 	s.incrRedis(key)
 	return nil
 }
 
 // TrackLike 记录点赞
-func (s *VisitorService) TrackLike(ctx context.Context, weddingID int64, visitorID string) error {
-	key := fmt.Sprintf("wedding:%d:likes", weddingID)
+func (s *VisitorService) TrackLike(ctx context.Context, activityID int64, visitorID string) error {
+	key := fmt.Sprintf("activity:%d:likes", activityID)
 	s.incrRedis(key)
 	return nil
 }
 
 // TrackCollect 记录收藏
-func (s *VisitorService) TrackCollect(ctx context.Context, weddingID int64, visitorID string) error {
-	key := fmt.Sprintf("wedding:%d:collects", weddingID)
+func (s *VisitorService) TrackCollect(ctx context.Context, activityID int64, visitorID string) error {
+	key := fmt.Sprintf("activity:%d:collects", activityID)
 	s.incrRedis(key)
 	return nil
 }
 
 // GetPhotos 获取访客照片列表
-func (s *VisitorService) GetPhotos(ctx context.Context, weddingID int64, page, pageSize int) ([]*PhotoItem, int64, error) {
+func (s *VisitorService) GetPhotos(ctx context.Context, activityID int64, page, pageSize int) ([]*PhotoItem, int64, error) {
 	if page < 1 {
 		page = 1
 	}
@@ -52,7 +51,7 @@ func (s *VisitorService) GetPhotos(ctx context.Context, weddingID int64, page, p
 		pageSize = 20
 	}
 
-	photos, total, err := s.repos.Photo.List(ctx, fmt.Sprintf("%d", weddingID), "approved", false, page, pageSize)
+	photos, total, err := s.repos.Photo.List(ctx, fmt.Sprintf("%d", activityID), "approved", false, page, pageSize)
 	if err != nil {
 		return nil, 0, fmt.Errorf("获取照片列表失败: %w", err)
 	}
@@ -61,7 +60,7 @@ func (s *VisitorService) GetPhotos(ctx context.Context, weddingID int64, page, p
 	for _, p := range photos {
 		result = append(result, &PhotoItem{
 			ID:          p.ID,
-			WeddingID:   p.WeddingID,
+			ActivityID:  p.ActivityID,
 			UserID:      p.UserID,
 			URL:         p.URL,
 			ThumbURL:    p.ThumbURL,
@@ -79,7 +78,7 @@ func (s *VisitorService) GetPhotos(ctx context.Context, weddingID int64, page, p
 }
 
 // GetWishes 获取访客祝福列表
-func (s *VisitorService) GetWishes(ctx context.Context, weddingID int64, page, pageSize int) ([]*WishItem, int64, error) {
+func (s *VisitorService) GetWishes(ctx context.Context, activityID int64, page, pageSize int) ([]*WishItem, int64, error) {
 	if page < 1 {
 		page = 1
 	}
@@ -87,7 +86,7 @@ func (s *VisitorService) GetWishes(ctx context.Context, weddingID int64, page, p
 		pageSize = 20
 	}
 
-	wishes, total, err := s.repos.Wish.List(ctx, fmt.Sprintf("%d", weddingID), "approved", page, pageSize)
+	wishes, total, err := s.repos.Wish.List(ctx, fmt.Sprintf("%d", activityID), "approved", page, pageSize)
 	if err != nil {
 		return nil, 0, fmt.Errorf("获取祝福列表失败: %w", err)
 	}
@@ -95,16 +94,16 @@ func (s *VisitorService) GetWishes(ctx context.Context, weddingID int64, page, p
 	result := make([]*WishItem, 0, len(wishes))
 	for _, w := range wishes {
 		result = append(result, &WishItem{
-			ID:        w.ID,
-			WeddingID: w.WeddingID,
-			UserID:    w.UserID,
-			Content:   w.Content,
-			ImageURL:  w.ImageURL,
-			LikeCount: w.LikeCount,
-			Status:    w.Status,
-			NickName:  w.UserNickName.String,
-			AvatarURL: w.UserAvatar.String,
-			CreatedAt: w.CreatedAt.Format("2006-01-02 15:04:05"),
+			ID:         w.ID,
+			ActivityID: w.ActivityID,
+			UserID:     w.UserID,
+			Content:    w.Content,
+			ImageURL:   w.ImageURL,
+			LikeCount:  w.LikeCount,
+			Status:     w.Status,
+			NickName:   w.UserNickName.String,
+			AvatarURL:  w.UserAvatar.String,
+			CreatedAt:  w.CreatedAt.Format("2006-01-02 15:04:05"),
 		})
 	}
 
@@ -112,14 +111,13 @@ func (s *VisitorService) GetWishes(ctx context.Context, weddingID int64, page, p
 }
 
 // LikePhoto 访客点赞照片
-func (s *VisitorService) LikePhoto(ctx context.Context, weddingID int64, photoID int64, visitorID string) error {
+func (s *VisitorService) LikePhoto(ctx context.Context, activityID int64, photoID int64, visitorID string) error {
 	// 检查照片是否存在
 	_, err := s.repos.Photo.GetByID(ctx, photoID)
 	if err != nil {
 		return ErrPhotoNotFound
 	}
 
-	// 访客点赞使用 visitorID 作为用户标识
 	visitorUserID := s.visitorIDToUserID(visitorID)
 
 	// 切换点赞状态
@@ -137,14 +135,14 @@ func (s *VisitorService) LikePhoto(ctx context.Context, weddingID int64, photoID
 
 	// 记录到Redis
 	if isLiked {
-		_ = s.TrackLike(ctx, weddingID, visitorID)
+		_ = s.TrackLike(ctx, activityID, visitorID)
 	}
 
 	return nil
 }
 
 // CollectPhoto 访客收藏照片
-func (s *VisitorService) CollectPhoto(ctx context.Context, weddingID int64, photoID int64, visitorID string) error {
+func (s *VisitorService) CollectPhoto(ctx context.Context, activityID int64, photoID int64, visitorID string) error {
 	// 检查照片是否存在
 	_, err := s.repos.Photo.GetByID(ctx, photoID)
 	if err != nil {
@@ -160,13 +158,13 @@ func (s *VisitorService) CollectPhoto(ctx context.Context, weddingID int64, phot
 	}
 
 	// 记录到Redis
-	_ = s.TrackCollect(ctx, weddingID, visitorID)
+	_ = s.TrackCollect(ctx, activityID, visitorID)
 
 	return nil
 }
 
 // LikeWish 访客点赞祝福
-func (s *VisitorService) LikeWish(ctx context.Context, weddingID int64, wishID int64, visitorID string) error {
+func (s *VisitorService) LikeWish(ctx context.Context, activityID int64, wishID int64, visitorID string) error {
 	// 检查祝福是否存在
 	_, err := s.repos.Wish.GetByID(ctx, wishID)
 	if err != nil {
@@ -190,7 +188,7 @@ func (s *VisitorService) LikeWish(ctx context.Context, weddingID int64, wishID i
 
 	// 记录到Redis
 	if isLiked {
-		_ = s.TrackLike(ctx, weddingID, visitorID)
+		_ = s.TrackLike(ctx, activityID, visitorID)
 	}
 
 	return nil
@@ -204,11 +202,10 @@ type VisitorStats struct {
 }
 
 // GetStats 获取访客统计
-func (s *VisitorService) GetStats(ctx context.Context, weddingID int64) (*VisitorStats, error) {
-	// 从Redis获取统计数据
-	visitsKey := fmt.Sprintf("wedding:%d:visits", weddingID)
-	likesKey := fmt.Sprintf("wedding:%d:likes", weddingID)
-	collectsKey := fmt.Sprintf("wedding:%d:collects", weddingID)
+func (s *VisitorService) GetStats(ctx context.Context, activityID int64) (*VisitorStats, error) {
+	visitsKey := fmt.Sprintf("activity:%d:visits", activityID)
+	likesKey := fmt.Sprintf("activity:%d:likes", activityID)
+	collectsKey := fmt.Sprintf("activity:%d:collects", activityID)
 
 	return &VisitorStats{
 		Visits:   s.getRedisCount(visitsKey),
@@ -217,8 +214,8 @@ func (s *VisitorService) GetStats(ctx context.Context, weddingID int64) (*Visito
 	}, nil
 }
 
-// GetPublicWeddings 获取公开婚礼列表
-func (s *VisitorService) GetPublicWeddings(ctx context.Context, page, pageSize int) ([]*PublicWedding, int64, error) {
+// GetPublicActivities 获取公开活动列表
+func (s *VisitorService) GetPublicActivities(ctx context.Context, activityType string, page, pageSize int) ([]*PublicActivity, int64, error) {
 	if page < 1 {
 		page = 1
 	}
@@ -226,52 +223,54 @@ func (s *VisitorService) GetPublicWeddings(ctx context.Context, page, pageSize i
 		pageSize = 20
 	}
 
-	weddings, total, err := s.repos.Wedding.GetPublicWeddings(ctx, page, pageSize)
+	activities, total, err := s.repos.Activity.GetPublicActivities(ctx, activityType, page, pageSize)
 	if err != nil {
-		return nil, 0, fmt.Errorf("获取公开婚礼列表失败: %w", err)
+		return nil, 0, fmt.Errorf("获取公开活动列表失败: %w", err)
 	}
 
-	result := make([]*PublicWedding, 0, len(weddings))
-	for _, w := range weddings {
-		result = append(result, &PublicWedding{
-			ID:          w.ID,
-			GroomName:   w.GroomName,
-			BrideName:   w.BrideName,
-			WeddingDate: w.WeddingDate,
-			Venue:       w.Venue,
-			CoverURL:    w.CoverURL,
+	result := make([]*PublicActivity, 0, len(activities))
+	for _, a := range activities {
+		result = append(result, &PublicActivity{
+			ID:           a.ID,
+			ActivityType: a.ActivityType,
+			Title:        a.Title,
+			Organizers:   a.Organizers,
+			ActivityDate: a.ActivityDate,
+			Venue:        a.Venue,
+			CoverURL:     a.CoverURL,
 		})
 	}
 
 	return result, total, nil
 }
 
-// GetWeddingInfo 获取婚礼信息（访客视角）
-func (s *VisitorService) GetWeddingInfo(ctx context.Context, weddingID int64) (*WeddingInfo, error) {
-	wedding, err := s.repos.Wedding.GetByID(ctx, weddingID)
+// GetActivityInfo 获取活动信息（访客视角）
+func (s *VisitorService) GetActivityInfo(ctx context.Context, activityID int64) (*ActivityInfo, error) {
+	activity, err := s.repos.Activity.GetByID(ctx, activityID)
 	if err != nil {
-		return nil, ErrWeddingNotFound
+		return nil, ErrActivityNotFound
 	}
 
-	return &WeddingInfo{
-		ID:           wedding.ID,
-		GroomName:    wedding.GroomName,
-		BrideName:    wedding.BrideName,
-		WeddingDate:  wedding.WeddingDate,
-		Venue:        wedding.Venue,
-		CoverURL:     wedding.CoverURL,
-		Description:  wedding.Description,
-		Status:       wedding.Status,
-		InviteCode:   wedding.InviteCode,
-		CreatorID:    wedding.CreatorID,
-		IsPublic:     wedding.IsPublic,
-		ShakeConfig:  wedding.ShakeConfig,
+	return &ActivityInfo{
+		ID:           activity.ID,
+		ActivityType: activity.ActivityType,
+		Title:        activity.Title,
+		Organizers:   activity.Organizers,
+		ActivityDate: activity.ActivityDate,
+		Venue:        activity.Venue,
+		CoverURL:     activity.CoverURL,
+		Description:  activity.Description,
+		Status:       activity.Status,
+		InviteCode:   activity.InviteCode,
+		CreatorID:    activity.CreatorID,
+		IsPublic:     activity.IsPublic,
+		ShakeConfig:  activity.ShakeConfig,
+		ExtraConfig:  activity.ExtraConfig,
 	}, nil
 }
 
 // visitorIDToUserID 将访客ID转换为用户ID
 func (s *VisitorService) visitorIDToUserID(visitorID string) int64 {
-	// 简单的hash映射，实际应该用更好的方式
 	var sum int64
 	for _, c := range visitorID {
 		sum = sum*31 + int64(c)

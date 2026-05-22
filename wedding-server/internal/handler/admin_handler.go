@@ -23,13 +23,13 @@ func NewAdminHandler(svc *service.AdminService) *AdminHandler {
 
 // --- 概览统计 ---
 
-// Overview 婚礼概览 GET /admin/overview
+// Overview 活动概览 GET /admin/overview
 func (h *AdminHandler) Overview(c *gin.Context) {
-	weddingID, err := h.requireAdmin(c)
+	activityID, err := h.requireAdmin(c)
 	if err != nil {
 		return
 	}
-	data, svcErr := h.svc.Overview(c.Request.Context(), weddingID)
+	data, svcErr := h.svc.Overview(c.Request.Context(), activityID)
 	if svcErr != nil {
 		response.Error(c, 500, svcErr.Error())
 		return
@@ -39,11 +39,11 @@ func (h *AdminHandler) Overview(c *gin.Context) {
 
 // OnlineCount 在线人数 GET /admin/online-count
 func (h *AdminHandler) OnlineCount(c *gin.Context) {
-	weddingID, err := h.requireAdmin(c)
+	activityID, err := h.requireAdmin(c)
 	if err != nil {
 		return
 	}
-	data, svcErr := h.svc.OnlineCount(c.Request.Context(), weddingID)
+	data, svcErr := h.svc.OnlineCount(c.Request.Context(), activityID)
 	if svcErr != nil {
 		response.Error(c, 500, svcErr.Error())
 		return
@@ -51,10 +51,10 @@ func (h *AdminHandler) OnlineCount(c *gin.Context) {
 	response.Success(c, data)
 }
 
-// --- 婚礼管理 ---
+// --- 活动管理 ---
 
-// UpdateWedding 更新婚礼 PUT /admin/weddings/:id
-func (h *AdminHandler) UpdateWedding(c *gin.Context) {
+// UpdateActivity 更新活动 PUT /admin/activities/:id
+func (h *AdminHandler) UpdateActivity(c *gin.Context) {
 	idStr := c.Param("id")
 	id, err := strconv.ParseInt(idStr, 10, 64)
 	if err != nil || id <= 0 {
@@ -63,9 +63,10 @@ func (h *AdminHandler) UpdateWedding(c *gin.Context) {
 	}
 
 	var body struct {
-		GroomName   *string `json:"groom_name"`
-		BrideName   *string `json:"bride_name"`
-		WeddingDate *string `json:"wedding_date"`
+		Title       *string `json:"title"`
+		Organizers  *string `json:"organizers"`
+		ActivityType *string `json:"activity_type"`
+		EventDate   *string `json:"event_date"`
 		Venue       *string `json:"venue"`
 		CoverURL    *string `json:"cover_url"`
 		Description *string `json:"description"`
@@ -78,10 +79,11 @@ func (h *AdminHandler) UpdateWedding(c *gin.Context) {
 		return
 	}
 
-	params := &repository.WeddingUpdateParams{
-		GroomName:   body.GroomName,
-		BrideName:   body.BrideName,
-		WeddingDate: body.WeddingDate,
+	params := &repository.ActivityUpdateParams{
+		Title:       body.Title,
+		Organizers:  body.Organizers,
+		ActivityType: body.ActivityType,
+		ActivityDate: body.EventDate,
 		Venue:       body.Venue,
 		CoverURL:    body.CoverURL,
 		Description: body.Description,
@@ -89,7 +91,7 @@ func (h *AdminHandler) UpdateWedding(c *gin.Context) {
 		IsPublic:    body.IsPublic,
 		ShakeConfig: body.ShakeConfig,
 	}
-	if svcErr := h.svc.UpdateWedding(c.Request.Context(), id, params); svcErr != nil {
+	if svcErr := h.svc.UpdateActivity(c.Request.Context(), id, params); svcErr != nil {
 		response.Error(c, 500, svcErr.Error())
 		return
 	}
@@ -100,13 +102,13 @@ func (h *AdminHandler) UpdateWedding(c *gin.Context) {
 
 // GetCheckinList 签到管理列表 GET /admin/checkin/list
 func (h *AdminHandler) GetCheckinList(c *gin.Context) {
-	weddingID, err := h.requireAdmin(c)
+	activityID, err := h.requireAdmin(c)
 	if err != nil {
 		return
 	}
 	page, pageSize := h.getPage(c)
 
-	data, svcErr := h.svc.GetCheckinList(c.Request.Context(), weddingID, page, pageSize)
+	data, svcErr := h.svc.GetCheckinList(c.Request.Context(), activityID, page, pageSize)
 	if svcErr != nil {
 		response.Error(c, 500, svcErr.Error())
 		return
@@ -120,11 +122,11 @@ func (h *AdminHandler) GetCheckinList(c *gin.Context) {
 
 // GetCheckinDetail 签到详情统计 GET /admin/checkin/detail
 func (h *AdminHandler) GetCheckinDetail(c *gin.Context) {
-	weddingID, err := h.requireAdmin(c)
+	activityID, err := h.requireAdmin(c)
 	if err != nil {
 		return
 	}
-	data, svcErr := h.svc.GetCheckinDetail(c.Request.Context(), weddingID)
+	data, svcErr := h.svc.GetCheckinDetail(c.Request.Context(), activityID)
 	if svcErr != nil {
 		response.Error(c, 500, svcErr.Error())
 		return
@@ -168,14 +170,14 @@ func (h *AdminHandler) CancelCheckin(c *gin.Context) {
 
 // GetWishList 祝福管理列表 GET /admin/wishes/list
 func (h *AdminHandler) GetWishList(c *gin.Context) {
-	weddingID, err := h.requireAdmin(c)
+	activityID, err := h.requireAdmin(c)
 	if err != nil {
 		return
 	}
 	status := c.DefaultQuery("status", "approved")
 	page, pageSize := h.getPage(c)
 
-	data, svcErr := h.svc.GetWishList(c.Request.Context(), weddingID, status, page, pageSize)
+	data, svcErr := h.svc.GetWishList(c.Request.Context(), activityID, status, page, pageSize)
 	if svcErr != nil {
 		response.Error(c, 500, svcErr.Error())
 		return
@@ -247,7 +249,7 @@ func (h *AdminHandler) BatchReviewWishes(c *gin.Context) {
 
 // GetPhotoList 照片管理列表 GET /admin/photos/list
 func (h *AdminHandler) GetPhotoList(c *gin.Context) {
-	weddingID, err := h.getWeddingID(c)
+	activityID, err := h.getActivityID(c)
 	if err != nil {
 		response.ErrorParam(c, err.Error())
 		return
@@ -255,7 +257,7 @@ func (h *AdminHandler) GetPhotoList(c *gin.Context) {
 	status := c.DefaultQuery("status", "approved")
 	page, pageSize := h.getPage(c)
 
-	data, svcErr := h.svc.GetPhotoList(c.Request.Context(), weddingID, status, page, pageSize)
+	data, svcErr := h.svc.GetPhotoList(c.Request.Context(), activityID, status, page, pageSize)
 	if svcErr != nil {
 		response.Error(c, 500, svcErr.Error())
 		return
@@ -339,12 +341,12 @@ func (h *AdminHandler) UnsetFeatured(c *gin.Context) {
 
 // GetShakeStatus 获取游戏状态 GET /admin/shake/status
 func (h *AdminHandler) GetShakeStatus(c *gin.Context) {
-	weddingID, err := h.getWeddingID(c)
+	activityID, err := h.getActivityID(c)
 	if err != nil {
 		response.ErrorParam(c, err.Error())
 		return
 	}
-	data, svcErr := h.svc.GetShakeStatus(c.Request.Context(), weddingID)
+	data, svcErr := h.svc.GetShakeStatus(c.Request.Context(), activityID)
 	if svcErr != nil {
 		response.Error(c, 500, svcErr.Error())
 		return
@@ -355,7 +357,7 @@ func (h *AdminHandler) GetShakeStatus(c *gin.Context) {
 // CreateGame 创建游戏 POST /admin/shake/create
 func (h *AdminHandler) CreateGame(c *gin.Context) {
 	var body struct {
-		WeddingID  int64 `json:"wedding_id" binding:"required"`
+		ActivityID int64 `json:"activity_id" binding:"required"`
 		Duration   int   `json:"duration" binding:"omitempty,min=5,max=60"`
 		MaxPlayers int   `json:"max_players" binding:"omitempty,min=2,max=500"`
 	}
@@ -369,7 +371,7 @@ func (h *AdminHandler) CreateGame(c *gin.Context) {
 	if body.MaxPlayers <= 0 {
 		body.MaxPlayers = 100
 	}
-	data, svcErr := h.svc.CreateGame(c.Request.Context(), body.WeddingID, body.Duration, body.MaxPlayers)
+	data, svcErr := h.svc.CreateGame(c.Request.Context(), body.ActivityID, body.Duration, body.MaxPlayers)
 	if svcErr != nil {
 		response.Error(c, 500, svcErr.Error())
 		return
@@ -432,14 +434,14 @@ func (h *AdminHandler) GetGameRanking(c *gin.Context) {
 
 // GetGameHistory 游戏历史 GET /admin/shake/history
 func (h *AdminHandler) GetGameHistory(c *gin.Context) {
-	weddingID, err := h.getWeddingID(c)
+	activityID, err := h.getActivityID(c)
 	if err != nil {
 		response.ErrorParam(c, err.Error())
 		return
 	}
 	page, pageSize := h.getPage(c)
 
-	data, svcErr := h.svc.GetGameHistory(c.Request.Context(), weddingID, page, pageSize)
+	data, svcErr := h.svc.GetGameHistory(c.Request.Context(), activityID, page, pageSize)
 	if svcErr != nil {
 		response.Error(c, 500, svcErr.Error())
 		return
@@ -454,7 +456,7 @@ func (h *AdminHandler) GetGameHistory(c *gin.Context) {
 // UpdateGameConfig 更新摇一摇配置 PUT /admin/shake/config
 func (h *AdminHandler) UpdateGameConfig(c *gin.Context) {
 	var body struct {
-		WeddingID  int64 `json:"wedding_id" binding:"required"`
+		ActivityID int64 `json:"activity_id" binding:"required"`
 		Duration   int   `json:"duration"`
 		MaxPlayers int   `json:"max_players"`
 	}
@@ -466,7 +468,7 @@ func (h *AdminHandler) UpdateGameConfig(c *gin.Context) {
 		"duration":     body.Duration,
 		"max_players": body.MaxPlayers,
 	}
-	if svcErr := h.svc.UpdateGameConfig(c.Request.Context(), body.WeddingID, config); svcErr != nil {
+	if svcErr := h.svc.UpdateGameConfig(c.Request.Context(), body.ActivityID, config); svcErr != nil {
 		response.Error(c, 500, svcErr.Error())
 		return
 	}
@@ -477,13 +479,13 @@ func (h *AdminHandler) UpdateGameConfig(c *gin.Context) {
 
 // GetGuestList 来宾列表 GET /admin/guests/list
 func (h *AdminHandler) GetGuestList(c *gin.Context) {
-	weddingID, err := h.requireAdmin(c)
+	activityID, err := h.requireAdmin(c)
 	if err != nil {
 		return
 	}
 	page, pageSize := h.getPage(c)
 
-	data, svcErr := h.svc.GetGuestList(c.Request.Context(), weddingID, page, pageSize)
+	data, svcErr := h.svc.GetGuestList(c.Request.Context(), activityID, page, pageSize)
 	if svcErr != nil {
 		response.Error(c, 500, svcErr.Error())
 		return
@@ -497,11 +499,11 @@ func (h *AdminHandler) GetGuestList(c *gin.Context) {
 
 // GetGuestGroups 来宾分组 GET /admin/guests/groups
 func (h *AdminHandler) GetGuestGroups(c *gin.Context) {
-	weddingID, err := h.requireAdmin(c)
+	activityID, err := h.requireAdmin(c)
 	if err != nil {
 		return
 	}
-	data, svcErr := h.svc.GetGuestGroups(c.Request.Context(), weddingID)
+	data, svcErr := h.svc.GetGuestGroups(c.Request.Context(), activityID)
 	if svcErr != nil {
 		response.Error(c, 500, svcErr.Error())
 		return
@@ -512,22 +514,22 @@ func (h *AdminHandler) GetGuestGroups(c *gin.Context) {
 // AddGuest 添加来宾 POST /admin/guests/add
 func (h *AdminHandler) AddGuest(c *gin.Context) {
 	var body struct {
-		WeddingID int64   `json:"wedding_id" binding:"required"`
-		Name      string  `json:"name" binding:"required,min=1,max=32"`
-		Phone     *string `json:"phone"`
-		TableName string  `json:"table_name"`
-		GroupName string  `json:"group_name"`
+		ActivityID int64  `json:"activity_id" binding:"required"`
+		Name       string `json:"name" binding:"required,min=1,max=32"`
+		Phone      *string `json:"phone"`
+		SeatName   string `json:"seat_name"`
+		GroupName  string `json:"group_name"`
 	}
 	if err := c.ShouldBindJSON(&body); err != nil {
 		response.ErrorParam(c, "参数格式不正确")
 		return
 	}
 	params := &repository.GuestCreateParams{
-		WeddingID: body.WeddingID,
-		Name:      body.Name,
-		Phone:     body.Phone,
-		TableName: body.TableName,
-		GroupName: body.GroupName,
+		ActivityID: body.ActivityID,
+		Name:       body.Name,
+		Phone:      body.Phone,
+		SeatName:   body.SeatName,
+		GroupName:  body.GroupName,
 	}
 	data, svcErr := h.svc.AddGuest(c.Request.Context(), params)
 	if svcErr != nil {
@@ -548,7 +550,7 @@ func (h *AdminHandler) EditGuest(c *gin.Context) {
 	var body struct {
 		Name      *string `json:"name"`
 		Phone     *string `json:"phone"`
-		TableName *string `json:"table_name"`
+		SeatName  *string `json:"seat_name"`
 		GroupName *string `json:"group_name"`
 	}
 	if err := c.ShouldBindJSON(&body); err != nil {
@@ -558,7 +560,7 @@ func (h *AdminHandler) EditGuest(c *gin.Context) {
 	params := &repository.GuestUpdateParams{
 		Name:      body.Name,
 		Phone:     body.Phone,
-		TableName: body.TableName,
+		SeatName:  body.SeatName,
 		GroupName: body.GroupName,
 	}
 	if svcErr := h.svc.EditGuest(c.Request.Context(), id, params); svcErr != nil {
@@ -586,11 +588,11 @@ func (h *AdminHandler) DeleteGuest(c *gin.Context) {
 // ImportGuests 批量导入来宾 POST /admin/guests/import
 func (h *AdminHandler) ImportGuests(c *gin.Context) {
 	var body struct {
-		WeddingID int64 `json:"wedding_id" binding:"required"`
-		Guests    []struct {
+		ActivityID int64 `json:"activity_id" binding:"required"`
+		Guests     []struct {
 			Name      string  `json:"name" binding:"required"`
 			Phone     *string `json:"phone"`
-			TableName string  `json:"table_name"`
+			SeatName  string  `json:"seat_name"`
 			GroupName string  `json:"group_name"`
 		} `json:"guests" binding:"required,min=1,max=200"`
 	}
@@ -601,13 +603,14 @@ func (h *AdminHandler) ImportGuests(c *gin.Context) {
 	guests := make([]repository.GuestCreateParams, len(body.Guests))
 	for i, g := range body.Guests {
 		guests[i] = repository.GuestCreateParams{
-			Name:      g.Name,
-			Phone:     g.Phone,
-			TableName: g.TableName,
-			GroupName: g.GroupName,
+			ActivityID: body.ActivityID,
+			Name:       g.Name,
+			Phone:      g.Phone,
+			SeatName:   g.SeatName,
+			GroupName:  g.GroupName,
 		}
 	}
-	data, svcErr := h.svc.ImportGuests(c.Request.Context(), body.WeddingID, guests)
+	data, svcErr := h.svc.ImportGuests(c.Request.Context(), body.ActivityID, guests)
 	if svcErr != nil {
 		response.Error(c, 500, svcErr.Error())
 		return
@@ -619,11 +622,11 @@ func (h *AdminHandler) ImportGuests(c *gin.Context) {
 
 // GetHostStatus 流程状态 GET /admin/host/status
 func (h *AdminHandler) GetHostStatus(c *gin.Context) {
-	weddingID, err := h.requireHost(c)
+	activityID, err := h.requireHost(c)
 	if err != nil {
 		return
 	}
-	data, svcErr := h.svc.GetHostStatus(c.Request.Context(), weddingID)
+	data, svcErr := h.svc.GetHostStatus(c.Request.Context(), activityID)
 	if svcErr != nil {
 		response.Error(c, 500, svcErr.Error())
 		return
@@ -640,8 +643,8 @@ func (h *AdminHandler) SwitchPhase(c *gin.Context) {
 	}
 
 	var body struct {
-		WeddingID int64  `json:"wedding_id" binding:"required"`
-		Phase     string `json:"phase" binding:"required,oneof=preparing ceremony banquet ended"`
+		ActivityID int64  `json:"activity_id" binding:"required"`
+		Phase      string `json:"phase" binding:"required,oneof=draft upcoming ongoing ended"`
 	}
 	if err := c.ShouldBindJSON(&body); err != nil {
 		response.ErrorParam(c, "参数格式不正确")
@@ -649,12 +652,12 @@ func (h *AdminHandler) SwitchPhase(c *gin.Context) {
 	}
 
 	// 验证主持人权限
-	if err := h.svc.CheckHostAccess(c.Request.Context(), body.WeddingID, userID); err != nil {
+	if err := h.svc.CheckHostAccess(c.Request.Context(), body.ActivityID, userID); err != nil {
 		response.ErrorForbidden(c, "需要主持人或管理员权限")
 		return
 	}
 
-	if svcErr := h.svc.SwitchPhase(c.Request.Context(), body.WeddingID, body.Phase); svcErr != nil {
+	if svcErr := h.svc.SwitchPhase(c.Request.Context(), body.ActivityID, body.Phase); svcErr != nil {
 		response.Error(c, 500, svcErr.Error())
 		return
 	}
@@ -670,8 +673,8 @@ func (h *AdminHandler) SetWishDisplay(c *gin.Context) {
 	}
 
 	var body struct {
-		WeddingID int64  `json:"wedding_id" binding:"required"`
-		Mode      string `json:"mode" binding:"required"`
+		ActivityID int64  `json:"activity_id" binding:"required"`
+		Mode       string `json:"mode" binding:"required"`
 	}
 	if err := c.ShouldBindJSON(&body); err != nil {
 		response.ErrorParam(c, "参数格式不正确")
@@ -679,12 +682,12 @@ func (h *AdminHandler) SetWishDisplay(c *gin.Context) {
 	}
 
 	// 验证主持人权限
-	if err := h.svc.CheckHostAccess(c.Request.Context(), body.WeddingID, userID); err != nil {
+	if err := h.svc.CheckHostAccess(c.Request.Context(), body.ActivityID, userID); err != nil {
 		response.ErrorForbidden(c, "需要主持人或管理员权限")
 		return
 	}
 
-	if svcErr := h.svc.SetWishDisplay(c.Request.Context(), body.WeddingID, body.Mode); svcErr != nil {
+	if svcErr := h.svc.SetWishDisplay(c.Request.Context(), body.ActivityID, body.Mode); svcErr != nil {
 		response.Error(c, 500, svcErr.Error())
 		return
 	}
@@ -700,8 +703,8 @@ func (h *AdminHandler) PushPhoto(c *gin.Context) {
 	}
 
 	var body struct {
-		WeddingID int64 `json:"wedding_id" binding:"required"`
-		PhotoID   int64 `json:"photo_id" binding:"required"`
+		ActivityID int64 `json:"activity_id" binding:"required"`
+		PhotoID    int64 `json:"photo_id" binding:"required"`
 	}
 	if err := c.ShouldBindJSON(&body); err != nil {
 		response.ErrorParam(c, "参数格式不正确")
@@ -709,12 +712,12 @@ func (h *AdminHandler) PushPhoto(c *gin.Context) {
 	}
 
 	// 验证主持人权限
-	if err := h.svc.CheckHostAccess(c.Request.Context(), body.WeddingID, userID); err != nil {
+	if err := h.svc.CheckHostAccess(c.Request.Context(), body.ActivityID, userID); err != nil {
 		response.ErrorForbidden(c, "需要主持人或管理员权限")
 		return
 	}
 
-	if svcErr := h.svc.PushPhoto(c.Request.Context(), body.WeddingID, body.PhotoID); svcErr != nil {
+	if svcErr := h.svc.PushPhoto(c.Request.Context(), body.ActivityID, body.PhotoID); svcErr != nil {
 		response.Error(c, 500, svcErr.Error())
 		return
 	}
@@ -723,11 +726,11 @@ func (h *AdminHandler) PushPhoto(c *gin.Context) {
 
 // LiveDashboard 实时看板 GET /admin/host/dashboard
 func (h *AdminHandler) LiveDashboard(c *gin.Context) {
-	weddingID, err := h.requireHost(c)
+	activityID, err := h.requireHost(c)
 	if err != nil {
 		return
 	}
-	data, svcErr := h.svc.LiveDashboard(c.Request.Context(), weddingID)
+	data, svcErr := h.svc.LiveDashboard(c.Request.Context(), activityID)
 	if svcErr != nil {
 		response.Error(c, 500, svcErr.Error())
 		return
@@ -737,8 +740,8 @@ func (h *AdminHandler) LiveDashboard(c *gin.Context) {
 
 // --- 辅助方法 ---
 
-// requireAdmin 验证用户是否是婚礼管理员
-// 返回 weddingID 和 error
+// requireAdmin 验证用户是否是活动管理员
+// 返回 activityID 和 error
 func (h *AdminHandler) requireAdmin(c *gin.Context) (int64, error) {
 	userID := middleware.GetUserID(c)
 	if userID == 0 {
@@ -746,20 +749,20 @@ func (h *AdminHandler) requireAdmin(c *gin.Context) (int64, error) {
 		return 0, fmt.Errorf("未登录")
 	}
 
-	weddingID, err := h.getWeddingID(c)
+	activityID, err := h.getActivityID(c)
 	if err != nil {
 		return 0, err
 	}
 
-	if err := h.svc.CheckAdminAccess(c.Request.Context(), weddingID, userID); err != nil {
+	if err := h.svc.CheckAdminAccess(c.Request.Context(), activityID, userID); err != nil {
 		response.ErrorForbidden(c, "需要管理员权限")
 		return 0, fmt.Errorf("权限不足")
 	}
 
-	return weddingID, nil
+	return activityID, nil
 }
 
-// requireHost 验证用户是否是婚礼主持人
+// requireHost 验证用户是否是活动主持人
 func (h *AdminHandler) requireHost(c *gin.Context) (int64, error) {
 	userID := middleware.GetUserID(c)
 	if userID == 0 {
@@ -767,27 +770,27 @@ func (h *AdminHandler) requireHost(c *gin.Context) (int64, error) {
 		return 0, fmt.Errorf("未登录")
 	}
 
-	weddingID, err := h.getWeddingID(c)
+	activityID, err := h.getActivityID(c)
 	if err != nil {
 		return 0, err
 	}
 
-	if err := h.svc.CheckHostAccess(c.Request.Context(), weddingID, userID); err != nil {
+	if err := h.svc.CheckHostAccess(c.Request.Context(), activityID, userID); err != nil {
 		response.ErrorForbidden(c, "需要主持人或管理员权限")
 		return 0, fmt.Errorf("权限不足")
 	}
 
-	return weddingID, nil
+	return activityID, nil
 }
 
-func (h *AdminHandler) getWeddingID(c *gin.Context) (int64, error) {
-	s := c.Query("wedding_id")
+func (h *AdminHandler) getActivityID(c *gin.Context) (int64, error) {
+	s := c.Query("activity_id")
 	if s == "" {
-		return 0, fmt.Errorf("wedding_id不能为空")
+		return 0, fmt.Errorf("activity_id不能为空")
 	}
 	id, err := strconv.ParseInt(s, 10, 64)
 	if err != nil || id <= 0 {
-		return 0, fmt.Errorf("wedding_id格式不正确")
+		return 0, fmt.Errorf("activity_id格式不正确")
 	}
 	return id, nil
 }

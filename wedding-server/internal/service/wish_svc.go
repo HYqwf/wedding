@@ -29,9 +29,9 @@ func NewWishService(repos *repository.MySQLRepos) *WishService {
 
 // CreateWishParams 创建祝福参数
 type CreateWishParams struct {
-	WeddingID int64  `json:"wedding_id" binding:"required"`
-	Content   string `json:"content" binding:"required"`
-	ImageURL  string `json:"image_url"`
+	ActivityID int64  `json:"activity_id" binding:"required"`
+	Content    string `json:"content" binding:"required"`
+	ImageURL   string `json:"image_url"`
 }
 
 // Create 发送祝福
@@ -44,10 +44,10 @@ func (s *WishService) Create(ctx context.Context, userID int64, params *CreateWi
 	}
 
 	createParams := &repository.WishCreateParams{
-		WeddingID: params.WeddingID,
-		UserID:    userID,
-		Content:   params.Content,
-		ImageURL:  params.ImageURL,
+		ActivityID: params.ActivityID,
+		UserID:     userID,
+		Content:    params.Content,
+		ImageURL:   params.ImageURL,
 	}
 
 	wishID, err := s.repos.Wish.Create(ctx, createParams)
@@ -61,7 +61,7 @@ func (s *WishService) Create(ctx context.Context, userID int64, params *CreateWi
 // WishItem 祝福项
 type WishItem struct {
 	ID         int64  `json:"id"`
-	WeddingID  int64  `json:"wedding_id"`
+	ActivityID int64  `json:"activity_id"`
 	UserID     int64  `json:"user_id"`
 	Content    string `json:"content"`
 	ImageURL   string `json:"image_url"`
@@ -73,7 +73,7 @@ type WishItem struct {
 }
 
 // List 获取祝福列表
-func (s *WishService) List(ctx context.Context, weddingID int64, page, pageSize int) ([]*WishItem, int64, error) {
+func (s *WishService) List(ctx context.Context, activityID int64, page, pageSize int) ([]*WishItem, int64, error) {
 	if page < 1 {
 		page = 1
 	}
@@ -82,7 +82,7 @@ func (s *WishService) List(ctx context.Context, weddingID int64, page, pageSize 
 	}
 
 	// 只获取已审核通过的祝福
-	wishes, total, err := s.repos.Wish.List(ctx, fmt.Sprintf("%d", weddingID), "approved", page, pageSize)
+	wishes, total, err := s.repos.Wish.List(ctx, fmt.Sprintf("%d", activityID), "approved", page, pageSize)
 	if err != nil {
 		return nil, 0, fmt.Errorf("获取祝福列表失败: %w", err)
 	}
@@ -90,16 +90,16 @@ func (s *WishService) List(ctx context.Context, weddingID int64, page, pageSize 
 	result := make([]*WishItem, 0, len(wishes))
 	for _, w := range wishes {
 		result = append(result, &WishItem{
-			ID:        w.ID,
-			WeddingID: w.WeddingID,
-			UserID:    w.UserID,
-			Content:   w.Content,
-			ImageURL:  w.ImageURL,
-			LikeCount: w.LikeCount,
-			Status:    w.Status,
-			NickName:  w.UserNickName.String,
-			AvatarURL: w.UserAvatar.String,
-			CreatedAt: w.CreatedAt.Format("2006-01-02 15:04:05"),
+			ID:         w.ID,
+			ActivityID: w.ActivityID,
+			UserID:     w.UserID,
+			Content:    w.Content,
+			ImageURL:   w.ImageURL,
+			LikeCount:  w.LikeCount,
+			Status:     w.Status,
+			NickName:   w.UserNickName.String,
+			AvatarURL:  w.UserAvatar.String,
+			CreatedAt:  w.CreatedAt.Format("2006-01-02 15:04:05"),
 		})
 	}
 
@@ -138,16 +138,16 @@ func (s *WishService) GetByID(ctx context.Context, wishID int64) (*WishItem, err
 	}
 
 	return &WishItem{
-		ID:        wish.ID,
-		WeddingID: wish.WeddingID,
-		UserID:    wish.UserID,
-		Content:   wish.Content,
-		ImageURL:  wish.ImageURL,
-		LikeCount: wish.LikeCount,
-		Status:    wish.Status,
-		NickName:  wish.UserNickName.String,
-		AvatarURL: wish.UserAvatar.String,
-		CreatedAt: wish.CreatedAt.Format("2006-01-02 15:04:05"),
+		ID:         wish.ID,
+		ActivityID: wish.ActivityID,
+		UserID:     wish.UserID,
+		Content:    wish.Content,
+		ImageURL:   wish.ImageURL,
+		LikeCount:  wish.LikeCount,
+		Status:     wish.Status,
+		NickName:   wish.UserNickName.String,
+		AvatarURL:  wish.UserAvatar.String,
+		CreatedAt:  wish.CreatedAt.Format("2006-01-02 15:04:05"),
 	}, nil
 }
 

@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 
@@ -33,58 +34,58 @@ func (s *AdminService) SetWishWallService(wishWallSvc *WishWallService) {
 	s.wishWallSvc = wishWallSvc
 }
 
-// CheckAdminAccess 验证用户是否是婚礼管理员(admin)或创建者
-func (s *AdminService) CheckAdminAccess(ctx context.Context, weddingID, userID int64) error {
+// CheckAdminAccess 验证用户是否是活动管理员(admin/organizer)或创建者
+func (s *AdminService) CheckAdminAccess(ctx context.Context, activityID, userID int64) error {
 	if userID == 0 {
 		return ErrNotAdmin
 	}
 
 	// 检查是否是创建者
-	wedding, err := s.repos.Wedding.GetByID(ctx, weddingID)
+	activity, err := s.repos.Activity.GetByID(ctx, activityID)
 	if err != nil {
 		return err
 	}
 
-	if wedding.CreatorID == userID {
+	if activity.CreatorID == userID {
 		return nil
 	}
 
-	// 检查是否是 admin 角色
-	role, err := s.repos.WeddingMember.GetRole(ctx, weddingID, userID)
+	// 检查是否是 admin/host/organizer 角色
+	role, err := s.repos.ActivityMember.GetRole(ctx, activityID, userID)
 	if err != nil {
 		return ErrNotAdmin
 	}
 
-	if role == model.RoleAdmin || role == model.RoleHost {
+	if role == model.RoleAdmin || role == model.RoleHost || role == model.RoleOrganizer {
 		return nil
 	}
 
 	return ErrNotAdmin
 }
 
-// CheckHostAccess 验证用户是否是婚礼主持人(host)或管理员
-func (s *AdminService) CheckHostAccess(ctx context.Context, weddingID, userID int64) error {
+// CheckHostAccess 验证用户是否是活动主持人(host)或管理员
+func (s *AdminService) CheckHostAccess(ctx context.Context, activityID, userID int64) error {
 	if userID == 0 {
 		return ErrNotHost
 	}
 
 	// 检查是否是创建者
-	wedding, err := s.repos.Wedding.GetByID(ctx, weddingID)
+	activity, err := s.repos.Activity.GetByID(ctx, activityID)
 	if err != nil {
 		return err
 	}
 
-	if wedding.CreatorID == userID {
+	if activity.CreatorID == userID {
 		return nil
 	}
 
-	// 检查是否是 admin 或 host 角色
-	role, err := s.repos.WeddingMember.GetRole(ctx, weddingID, userID)
+	// 检查是否是 admin/host/organizer 角色
+	role, err := s.repos.ActivityMember.GetRole(ctx, activityID, userID)
 	if err != nil {
 		return ErrNotHost
 	}
 
-	if role == model.RoleAdmin || role == model.RoleHost {
+	if role == model.RoleAdmin || role == model.RoleHost || role == model.RoleOrganizer {
 		return nil
 	}
 
@@ -93,9 +94,9 @@ func (s *AdminService) CheckHostAccess(ctx context.Context, weddingID, userID in
 
 // --- 概览统计 ---
 
-// Overview 婚礼概览统计
-func (s *AdminService) Overview(ctx context.Context, weddingID int64) (interface{}, error) {
-	stats, err := s.repos.Wedding.GetWeddingStats(ctx, weddingID)
+// Overview 活动概览统计
+func (s *AdminService) Overview(ctx context.Context, activityID int64) (interface{}, error) {
+	stats, err := s.repos.Activity.GetActivityStats(ctx, activityID)
 	if err != nil {
 		return nil, fmt.Errorf("获取统计失败: %w", err)
 	}
@@ -103,26 +104,26 @@ func (s *AdminService) Overview(ctx context.Context, weddingID int64) (interface
 }
 
 // OnlineCount 在线人数 (从 Redis 获取)
-func (s *AdminService) OnlineCount(ctx context.Context, weddingID int64) (interface{}, error) {
+func (s *AdminService) OnlineCount(ctx context.Context, activityID int64) (interface{}, error) {
 	// TODO: 从 Redis 获取 WebSocket 在线人数
 	return map[string]interface{}{
-		"wedding_id": weddingID,
+		"activity_id":   activityID,
 		"online_count": 0,
 	}, nil
 }
 
-// --- 婚礼管理 ---
+// --- 活动管理 ---
 
-// UpdateWedding 更新婚礼信息
-func (s *AdminService) UpdateWedding(ctx context.Context, weddingID int64, params *repository.WeddingUpdateParams) error {
-	return s.repos.Wedding.Update(ctx, weddingID, params)
+// UpdateActivity 更新活动信息
+func (s *AdminService) UpdateActivity(ctx context.Context, activityID int64, params *repository.ActivityUpdateParams) error {
+	return s.repos.Activity.Update(ctx, activityID, params)
 }
 
 // --- 签到管理 ---
 
 // GetCheckinList 签到列表
-func (s *AdminService) GetCheckinList(ctx context.Context, weddingID int64, page, pageSize int) (interface{}, error) {
-	list, total, err := s.repos.Guest.GetByWedding(ctx, weddingID, page, pageSize)
+func (s *AdminService) GetCheckinList(ctx context.Context, activityID int64, page, pageSize int) (interface{}, error) {
+	list, total, err := s.repos.Guest.GetByActivity(ctx, activityID, page, pageSize)
 	if err != nil {
 		return nil, err
 	}
@@ -133,8 +134,8 @@ func (s *AdminService) GetCheckinList(ctx context.Context, weddingID int64, page
 }
 
 // GetCheckinDetail 签到详情统计
-func (s *AdminService) GetCheckinDetail(ctx context.Context, weddingID int64) (interface{}, error) {
-	stats, err := s.repos.Guest.GetCheckinStats(ctx, weddingID)
+func (s *AdminService) GetCheckinDetail(ctx context.Context, activityID int64) (interface{}, error) {
+	stats, err := s.repos.Guest.GetCheckinStats(ctx, activityID)
 	if err != nil {
 		return nil, err
 	}
@@ -154,8 +155,8 @@ func (s *AdminService) CancelCheckin(ctx context.Context, guestID int64) error {
 // --- 祝福管理 ---
 
 // GetWishList 祝福管理列表
-func (s *AdminService) GetWishList(ctx context.Context, weddingID int64, status string, page, pageSize int) (interface{}, error) {
-	list, total, err := s.repos.Wish.List(ctx, fmt.Sprintf("%d", weddingID), status, page, pageSize)
+func (s *AdminService) GetWishList(ctx context.Context, activityID int64, status string, page, pageSize int) (interface{}, error) {
+	list, total, err := s.repos.Wish.List(ctx, fmt.Sprintf("%d", activityID), status, page, pageSize)
 	if err != nil {
 		return nil, err
 	}
@@ -211,8 +212,8 @@ func (s *AdminService) BatchReviewWishes(ctx context.Context, ids []int64, statu
 // --- 照片管理 ---
 
 // GetPhotoList 照片管理列表
-func (s *AdminService) GetPhotoList(ctx context.Context, weddingID int64, status string, page, pageSize int) (interface{}, error) {
-	list, total, err := s.repos.Photo.List(ctx, fmt.Sprintf("%d", weddingID), status, false, page, pageSize)
+func (s *AdminService) GetPhotoList(ctx context.Context, activityID int64, status string, page, pageSize int) (interface{}, error) {
+	list, total, err := s.repos.Photo.List(ctx, fmt.Sprintf("%d", activityID), status, false, page, pageSize)
 	if err != nil {
 		return nil, err
 	}
@@ -245,8 +246,8 @@ func (s *AdminService) UnsetFeatured(ctx context.Context, photoID int64) error {
 // --- 摇一摇管理 ---
 
 // GetShakeStatus 获取游戏状态
-func (s *AdminService) GetShakeStatus(ctx context.Context, weddingID int64) (interface{}, error) {
-	game, err := s.repos.Shake.GetLatestGame(ctx, weddingID)
+func (s *AdminService) GetShakeStatus(ctx context.Context, activityID int64) (interface{}, error) {
+	game, err := s.repos.Shake.GetLatestGame(ctx, activityID)
 	if err != nil {
 		return nil, err
 	}
@@ -254,8 +255,8 @@ func (s *AdminService) GetShakeStatus(ctx context.Context, weddingID int64) (int
 }
 
 // CreateGame 创建游戏
-func (s *AdminService) CreateGame(ctx context.Context, weddingID int64, duration, maxPlayers int) (interface{}, error) {
-	id, err := s.repos.Shake.CreateGame(ctx, weddingID, duration, maxPlayers)
+func (s *AdminService) CreateGame(ctx context.Context, activityID int64, duration, maxPlayers int) (interface{}, error) {
+	id, err := s.repos.Shake.CreateGame(ctx, activityID, duration, maxPlayers)
 	if err != nil {
 		return nil, err
 	}
@@ -290,8 +291,8 @@ func (s *AdminService) GetGameRanking(ctx context.Context, gameID int64) (interf
 }
 
 // GetGameHistory 游戏历史
-func (s *AdminService) GetGameHistory(ctx context.Context, weddingID int64, page, pageSize int) (interface{}, error) {
-	list, total, err := s.repos.Shake.GetGameHistory(ctx, weddingID, page, pageSize)
+func (s *AdminService) GetGameHistory(ctx context.Context, activityID int64, page, pageSize int) (interface{}, error) {
+	list, total, err := s.repos.Shake.GetGameHistory(ctx, activityID, page, pageSize)
 	if err != nil {
 		return nil, err
 	}
@@ -302,16 +303,21 @@ func (s *AdminService) GetGameHistory(ctx context.Context, weddingID int64, page
 }
 
 // UpdateGameConfig 更新摇一摇配置
-func (s *AdminService) UpdateGameConfig(ctx context.Context, weddingID int64, config map[string]interface{}) error {
-	// TODO: 将 config 序列化为 JSON 并更新婚礼的 shake_config 字段
-	return nil
+func (s *AdminService) UpdateGameConfig(ctx context.Context, activityID int64, config map[string]interface{}) error {
+	// 将 config 序列化为 JSON 并更新活动的 shake_config 字段
+	configJSON, err := json.Marshal(config)
+	if err != nil {
+		return fmt.Errorf("序列化配置失败: %w", err)
+	}
+	configStr := string(configJSON)
+	return s.repos.Activity.Update(ctx, activityID, &repository.ActivityUpdateParams{ShakeConfig: &configStr})
 }
 
 // --- 来宾管理 ---
 
 // GetGuestList 来宾列表
-func (s *AdminService) GetGuestList(ctx context.Context, weddingID int64, page, pageSize int) (interface{}, error) {
-	list, total, err := s.repos.Guest.GetByWedding(ctx, weddingID, page, pageSize)
+func (s *AdminService) GetGuestList(ctx context.Context, activityID int64, page, pageSize int) (interface{}, error) {
+	list, total, err := s.repos.Guest.GetByActivity(ctx, activityID, page, pageSize)
 	if err != nil {
 		return nil, err
 	}
@@ -322,8 +328,8 @@ func (s *AdminService) GetGuestList(ctx context.Context, weddingID int64, page, 
 }
 
 // GetGuestGroups 来宾分组
-func (s *AdminService) GetGuestGroups(ctx context.Context, weddingID int64) (interface{}, error) {
-	groups, err := s.repos.Guest.GetGroups(ctx, weddingID)
+func (s *AdminService) GetGuestGroups(ctx context.Context, activityID int64) (interface{}, error) {
+	groups, err := s.repos.Guest.GetGroups(ctx, activityID)
 	if err != nil {
 		return nil, err
 	}
@@ -350,9 +356,9 @@ func (s *AdminService) DeleteGuest(ctx context.Context, guestID int64) error {
 }
 
 // ImportGuests 批量导入来宾
-func (s *AdminService) ImportGuests(ctx context.Context, weddingID int64, guests []repository.GuestCreateParams) (interface{}, error) {
+func (s *AdminService) ImportGuests(ctx context.Context, activityID int64, guests []repository.GuestCreateParams) (interface{}, error) {
 	for i := range guests {
-		guests[i].WeddingID = weddingID
+		guests[i].ActivityID = activityID
 	}
 	ptrs := make([]*repository.GuestCreateParams, len(guests))
 	for i := range guests {
@@ -368,50 +374,51 @@ func (s *AdminService) ImportGuests(ctx context.Context, weddingID int64, guests
 // --- 主持人流程控制 ---
 
 // GetHostStatus 获取流程状态
-func (s *AdminService) GetHostStatus(ctx context.Context, weddingID int64) (interface{}, error) {
-	wedding, err := s.repos.Wedding.GetByID(ctx, weddingID)
+func (s *AdminService) GetHostStatus(ctx context.Context, activityID int64) (interface{}, error) {
+	activity, err := s.repos.Activity.GetByID(ctx, activityID)
 	if err != nil {
 		return nil, err
 	}
 	return map[string]interface{}{
-		"wedding_id":   weddingID,
-		"status":       wedding.Status,
-		"groom_name":   wedding.GroomName,
-		"bride_name":   wedding.BrideName,
+		"activity_id":   activityID,
+		"status":        activity.Status,
+		"activity_type": activity.ActivityType,
+		"title":         activity.Title,
+		"organizers":    activity.Organizers,
 	}, nil
 }
 
 // SwitchPhase 切换阶段
-func (s *AdminService) SwitchPhase(ctx context.Context, weddingID int64, phase string) error {
-	return s.repos.Wedding.Update(ctx, weddingID, &repository.WeddingUpdateParams{Status: &phase})
+func (s *AdminService) SwitchPhase(ctx context.Context, activityID int64, phase string) error {
+	return s.repos.Activity.Update(ctx, activityID, &repository.ActivityUpdateParams{Status: &phase})
 }
 
 // SetWishDisplay 设置祝福展示模式
-func (s *AdminService) SetWishDisplay(ctx context.Context, weddingID int64, mode string) error {
+func (s *AdminService) SetWishDisplay(ctx context.Context, activityID int64, mode string) error {
 	// TODO: 存储到 Redis, 控制大屏祝福展示模式
 	return nil
 }
 
 // PushPhoto 推送照片到大屏
-func (s *AdminService) PushPhoto(ctx context.Context, weddingID int64, photoID int64) error {
-	// TODO: 通过 WebSocket 推送照片到婚礼大屏
+func (s *AdminService) PushPhoto(ctx context.Context, activityID int64, photoID int64) error {
+	// TODO: 通过 WebSocket 推送照片到活动大屏
 	return nil
 }
 
 // LiveDashboard 实时看板数据
-func (s *AdminService) LiveDashboard(ctx context.Context, weddingID int64) (interface{}, error) {
-	stats, err := s.repos.Wedding.GetWeddingStats(ctx, weddingID)
+func (s *AdminService) LiveDashboard(ctx context.Context, activityID int64) (interface{}, error) {
+	stats, err := s.repos.Activity.GetActivityStats(ctx, activityID)
 	if err != nil {
 		return nil, err
 	}
 
-	checkinStats, err := s.repos.Guest.GetCheckinStats(ctx, weddingID)
+	checkinStats, err := s.repos.Guest.GetCheckinStats(ctx, activityID)
 	if err != nil {
 		return nil, err
 	}
 
 	return map[string]interface{}{
-		"wedding_stats": stats,
-		"checkin_stats": checkinStats,
+		"activity_stats": stats,
+		"checkin_stats":  checkinStats,
 	}, nil
 }

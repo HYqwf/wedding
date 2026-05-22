@@ -21,33 +21,33 @@ func NewVisitorHandler(svc *service.VisitorService) *VisitorHandler {
 
 // TrackVisitRequest 记录访问请求
 type TrackVisitRequest struct {
-	WeddingID int64  `json:"wedding_id" binding:"required"`
-	Page      string `json:"page" binding:"required"`
+	ActivityID int64  `json:"activity_id" binding:"required"`
+	Page       string `json:"page" binding:"required"`
 }
 
 // TrackLikeRequest 记录点赞请求
 type TrackLikeRequest struct {
-	WeddingID int64  `json:"wedding_id" binding:"required"`
-	TargetID  int64  `json:"target_id" binding:"required"`
-	TargetType string `json:"target_type" binding:"required,oneof=photo wish"`
+	ActivityID int64  `json:"activity_id" binding:"required"`
+	TargetID   int64  `json:"target_id" binding:"required"`
+	TargetType string `json:"target_type" binding:"required,oneof=photo wish message"`
 }
 
 // TrackCollectRequest 记录收藏请求
 type TrackCollectRequest struct {
-	WeddingID  int64  `json:"wedding_id" binding:"required"`
+	ActivityID int64  `json:"activity_id" binding:"required"`
 	TargetID   int64  `json:"target_id" binding:"required"`
-	TargetType string `json:"target_type" binding:"required,oneof=photo wish"`
+	TargetType string `json:"target_type" binding:"required,oneof=photo wish message"`
 }
 
 // VisitorPhotoListRequest 访客照片列表请求
 type VisitorPhotoListRequest struct {
-	WeddingID int64 `form:"wedding_id" binding:"required"`
+	ActivityID int64 `form:"activity_id" binding:"required"`
 	response.PageParams
 }
 
 // VisitorWishListRequest 访客祝福列表请求
 type VisitorWishListRequest struct {
-	WeddingID int64 `form:"wedding_id" binding:"required"`
+	ActivityID int64 `form:"activity_id" binding:"required"`
 	response.PageParams
 }
 
@@ -61,7 +61,7 @@ func (h *VisitorHandler) TrackVisit(c *gin.Context) {
 
 	visitorID := c.GetHeader("X-Visitor-ID")
 
-	err := h.svc.TrackVisit(c.Request.Context(), req.WeddingID, visitorID)
+	err := h.svc.TrackVisit(c.Request.Context(), req.ActivityID, visitorID)
 	if err != nil {
 		response.Error(c, 500, err.Error())
 		return
@@ -80,7 +80,7 @@ func (h *VisitorHandler) TrackLike(c *gin.Context) {
 
 	visitorID := c.GetHeader("X-Visitor-ID")
 
-	err := h.svc.TrackLike(c.Request.Context(), req.WeddingID, visitorID)
+	err := h.svc.TrackLike(c.Request.Context(), req.ActivityID, visitorID)
 	if err != nil {
 		response.Error(c, 500, err.Error())
 		return
@@ -99,7 +99,7 @@ func (h *VisitorHandler) TrackCollect(c *gin.Context) {
 
 	visitorID := c.GetHeader("X-Visitor-ID")
 
-	err := h.svc.TrackCollect(c.Request.Context(), req.WeddingID, visitorID)
+	err := h.svc.TrackCollect(c.Request.Context(), req.ActivityID, visitorID)
 	if err != nil {
 		response.Error(c, 500, err.Error())
 		return
@@ -117,7 +117,7 @@ func (h *VisitorHandler) Photos(c *gin.Context) {
 	}
 	req.PageParams.Normalize()
 
-	list, total, err := h.svc.GetPhotos(c.Request.Context(), req.WeddingID, req.Page, req.PageSize)
+	list, total, err := h.svc.GetPhotos(c.Request.Context(), req.ActivityID, req.Page, req.PageSize)
 	if err != nil {
 		response.Error(c, 500, err.Error())
 		return
@@ -135,7 +135,7 @@ func (h *VisitorHandler) Wishes(c *gin.Context) {
 	}
 	req.PageParams.Normalize()
 
-	list, total, err := h.svc.GetWishes(c.Request.Context(), req.WeddingID, req.Page, req.PageSize)
+	list, total, err := h.svc.GetWishes(c.Request.Context(), req.ActivityID, req.Page, req.PageSize)
 	if err != nil {
 		response.Error(c, 500, err.Error())
 		return
@@ -155,10 +155,10 @@ func (h *VisitorHandler) LikePhoto(c *gin.Context) {
 		return
 	}
 
-	weddingIDStr := c.Query("wedding_id")
-	weddingID, _ := strconv.ParseInt(weddingIDStr, 10, 64)
+	activityIDStr := c.Query("activity_id")
+	activityID, _ := strconv.ParseInt(activityIDStr, 10, 64)
 
-	err = h.svc.LikePhoto(c.Request.Context(), weddingID, photoID, visitorID)
+	err = h.svc.LikePhoto(c.Request.Context(), activityID, photoID, visitorID)
 	if err != nil {
 		response.Error(c, 500, err.Error())
 		return
@@ -178,10 +178,10 @@ func (h *VisitorHandler) CollectPhoto(c *gin.Context) {
 		return
 	}
 
-	weddingIDStr := c.Query("wedding_id")
-	weddingID, _ := strconv.ParseInt(weddingIDStr, 10, 64)
+	activityIDStr := c.Query("activity_id")
+	activityID, _ := strconv.ParseInt(activityIDStr, 10, 64)
 
-	err = h.svc.CollectPhoto(c.Request.Context(), weddingID, photoID, visitorID)
+	err = h.svc.CollectPhoto(c.Request.Context(), activityID, photoID, visitorID)
 	if err != nil {
 		response.Error(c, 500, err.Error())
 		return
@@ -201,10 +201,10 @@ func (h *VisitorHandler) LikeWish(c *gin.Context) {
 		return
 	}
 
-	weddingIDStr := c.Query("wedding_id")
-	weddingID, _ := strconv.ParseInt(weddingIDStr, 10, 64)
+	activityIDStr := c.Query("activity_id")
+	activityID, _ := strconv.ParseInt(activityIDStr, 10, 64)
 
-	err = h.svc.LikeWish(c.Request.Context(), weddingID, wishID, visitorID)
+	err = h.svc.LikeWish(c.Request.Context(), activityID, wishID, visitorID)
 	if err != nil {
 		response.Error(c, 500, err.Error())
 		return
@@ -215,19 +215,19 @@ func (h *VisitorHandler) LikeWish(c *gin.Context) {
 
 // Stats 访客统计 GET /visitor/stats
 func (h *VisitorHandler) Stats(c *gin.Context) {
-	weddingIDStr := c.Query("wedding_id")
-	if weddingIDStr == "" {
-		response.ErrorParam(c, "wedding_id不能为空")
+	activityIDStr := c.Query("activity_id")
+	if activityIDStr == "" {
+		response.ErrorParam(c, "activity_id不能为空")
 		return
 	}
 
-	weddingID, err := strconv.ParseInt(weddingIDStr, 10, 64)
-	if err != nil || weddingID <= 0 {
-		response.ErrorParam(c, "wedding_id格式不正确")
+	activityID, err := strconv.ParseInt(activityIDStr, 10, 64)
+	if err != nil || activityID <= 0 {
+		response.ErrorParam(c, "activity_id格式不正确")
 		return
 	}
 
-	stats, err := h.svc.GetStats(c.Request.Context(), weddingID)
+	stats, err := h.svc.GetStats(c.Request.Context(), activityID)
 	if err != nil {
 		response.Error(c, 500, err.Error())
 		return
@@ -236,8 +236,8 @@ func (h *VisitorHandler) Stats(c *gin.Context) {
 	response.Success(c, stats)
 }
 
-// PublicWeddings 公开婚礼列表 GET /visitor/public-weddings
-func (h *VisitorHandler) PublicWeddings(c *gin.Context) {
+// PublicActivities 公开活动列表 GET /visitor/public-activities
+func (h *VisitorHandler) PublicActivities(c *gin.Context) {
 	var pageReq response.PageParams
 	if err := c.ShouldBindQuery(&pageReq); err != nil {
 		response.ErrorParam(c, validator.GetErrorMsg(err))
@@ -245,7 +245,7 @@ func (h *VisitorHandler) PublicWeddings(c *gin.Context) {
 	}
 	pageReq.Normalize()
 
-	list, total, err := h.svc.GetPublicWeddings(c.Request.Context(), pageReq.Page, pageReq.PageSize)
+	list, total, err := h.svc.GetPublicActivities(c.Request.Context(), "", pageReq.Page, pageReq.PageSize)
 	if err != nil {
 		response.Error(c, 500, err.Error())
 		return

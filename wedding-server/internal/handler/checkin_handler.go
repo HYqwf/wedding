@@ -26,7 +26,7 @@ type CheckinCreateRequest struct {
 
 // CheckinListRequest 签到列表请求
 type CheckinListRequest struct {
-	WeddingID int64 `form:"wedding_id" binding:"required"`
+	ActivityID int64 `form:"activity_id" binding:"required"`
 	response.PageParams
 }
 
@@ -48,19 +48,19 @@ func (h *CheckinHandler) Create(c *gin.Context) {
 
 // GetStats 获取签到统计 GET /checkin/stats
 func (h *CheckinHandler) GetStats(c *gin.Context) {
-	weddingIDStr := c.Query("wedding_id")
-	if weddingIDStr == "" {
-		response.ErrorParam(c, "wedding_id不能为空")
+	activityIDStr := c.Query("activity_id")
+	if activityIDStr == "" {
+		response.ErrorParam(c, "activity_id不能为空")
 		return
 	}
 
-	weddingID, err := strconv.ParseInt(weddingIDStr, 10, 64)
-	if err != nil || weddingID <= 0 {
-		response.ErrorParam(c, "wedding_id格式不正确")
+	activityID, err := strconv.ParseInt(activityIDStr, 10, 64)
+	if err != nil || activityID <= 0 {
+		response.ErrorParam(c, "activity_id格式不正确")
 		return
 	}
 
-	stats, err := h.svc.GetStats(c.Request.Context(), weddingID)
+	stats, err := h.svc.GetStats(c.Request.Context(), activityID)
 	if err != nil {
 		response.Error(c, 500, err.Error())
 		return
@@ -78,7 +78,7 @@ func (h *CheckinHandler) GetList(c *gin.Context) {
 	}
 	req.PageParams.Normalize()
 
-	list, total, err := h.svc.GetList(c.Request.Context(), req.WeddingID, req.Page, req.PageSize)
+	list, total, err := h.svc.GetList(c.Request.Context(), req.ActivityID, req.Page, req.PageSize)
 	if err != nil {
 		response.Error(c, 500, err.Error())
 		return

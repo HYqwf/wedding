@@ -13,7 +13,7 @@ type BrowseCreateParams struct {
 	UserID     int64
 	TargetType string
 	TargetID   int64
-	WeddingID  *int64
+	ActivityID *int64
 	Title      string
 }
 
@@ -22,7 +22,7 @@ type BrowseRow struct {
 	UserID     int64
 	TargetType string
 	TargetID   int64
-	WeddingID  *int64
+	ActivityID *int64
 	Title      string
 	CreatedAt  string
 	// JOIN 预览字段
@@ -36,7 +36,7 @@ type UserStatsRepo interface {
 }
 
 type UserStats struct {
-	WeddingCount    int `json:"wedding_count"`
+	ActivityCount   int `json:"activity_count"`
 	WishCount       int `json:"wish_count"`
 	PhotoCount      int `json:"photo_count"`
 	LikeCount       int `json:"like_count"`

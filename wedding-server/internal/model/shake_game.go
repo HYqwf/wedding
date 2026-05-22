@@ -5,7 +5,7 @@ import "time"
 // ShakeGame 摇一摇游戏模型
 type ShakeGame struct {
 	ID         int64      `json:"id" gorm:"primaryKey;autoIncrement"`
-	WeddingID  int64      `json:"wedding_id" gorm:"not null;index:idx_wedding_created,priority:1"`
+	ActivityID  int64      `json:"activity_id" gorm:"not null;index:idx_activity_created,priority:1"`
 	Status     string     `json:"status" gorm:"type:varchar(20);default:'waiting';comment:waiting/countdown/playing/ended"`
 	Duration   int        `json:"duration" gorm:"type:int;default:10;comment:游戏时长(秒)"`
 	MaxPlayers int        `json:"max_players" gorm:"type:int;default:100"`

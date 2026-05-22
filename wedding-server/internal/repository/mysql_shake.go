@@ -12,9 +12,9 @@ type mysqlShakeRepo struct {
 
 var _ ShakeRepo = (*mysqlShakeRepo)(nil)
 
-func (r *mysqlShakeRepo) CreateGame(ctx context.Context, weddingID int64, duration, maxPlayers int) (int64, error) {
-	query := `INSERT INTO shake_games (wedding_id, duration, max_players) VALUES (?, ?, ?)`
-	result, err := r.db.ExecContext(ctx, query, weddingID, duration, maxPlayers)
+func (r *mysqlShakeRepo) CreateGame(ctx context.Context, activityID int64, duration, maxPlayers int) (int64, error) {
+	query := `INSERT INTO shake_games (activity_id, duration, max_players) VALUES (?, ?, ?)`
+	result, err := r.db.ExecContext(ctx, query, activityID, duration, maxPlayers)
 	if err != nil {
 		return 0, err
 	}
@@ -22,16 +22,16 @@ func (r *mysqlShakeRepo) CreateGame(ctx context.Context, weddingID int64, durati
 }
 
 func (r *mysqlShakeRepo) GetGame(ctx context.Context, gameID int64) (*ShakeGameRow, error) {
-	query := `SELECT id, wedding_id, status, duration, max_players, started_at, ended_at, created_at
+	query := `SELECT id, activity_id, status, duration, max_players, started_at, ended_at, created_at
 		FROM shake_games WHERE id = ?`
 	row := r.db.QueryRowContext(ctx, query, gameID)
 	return scanShakeGameRow(row)
 }
 
-func (r *mysqlShakeRepo) GetLatestGame(ctx context.Context, weddingID int64) (*ShakeGameRow, error) {
-	query := `SELECT id, wedding_id, status, duration, max_players, started_at, ended_at, created_at
-		FROM shake_games WHERE wedding_id = ? ORDER BY created_at DESC LIMIT 1`
-	row := r.db.QueryRowContext(ctx, query, weddingID)
+func (r *mysqlShakeRepo) GetLatestGame(ctx context.Context, activityID int64) (*ShakeGameRow, error) {
+	query := `SELECT id, activity_id, status, duration, max_players, started_at, ended_at, created_at
+		FROM shake_games WHERE activity_id = ? ORDER BY created_at DESC LIMIT 1`
+	row := r.db.QueryRowContext(ctx, query, activityID)
 	return scanShakeGameRow(row)
 }
 
@@ -85,30 +85,30 @@ func (r *mysqlShakeRepo) GetRanking(ctx context.Context, gameID int64, limit int
 	return results, rows.Err()
 }
 
-func (r *mysqlShakeRepo) GetMyBestScore(ctx context.Context, weddingID, userID int64) (*ScoreRow, error) {
+func (r *mysqlShakeRepo) GetMyBestScore(ctx context.Context, activityID, userID int64) (*ScoreRow, error) {
 	query := `SELECT s.id, s.game_id, s.user_id, s.shake_count, s.duration, s.rank, s.created_at,
 		COALESCE(u.nick_name, ''), COALESCE(u.avatar_url, '')
 		FROM shake_scores s
 		LEFT JOIN users u ON s.user_id = u.id
-		WHERE s.game_id IN (SELECT id FROM shake_games WHERE wedding_id = ?)
+		WHERE s.game_id IN (SELECT id FROM shake_games WHERE activity_id = ?)
 		AND s.user_id = ?
 		ORDER BY s.shake_count DESC, s.duration ASC
 		LIMIT 1`
-	row := r.db.QueryRowContext(ctx, query, weddingID, userID)
+	row := r.db.QueryRowContext(ctx, query, activityID, userID)
 	return scanScoreRow(row)
 }
 
-func (r *mysqlShakeRepo) GetGameHistory(ctx context.Context, weddingID int64, page, pageSize int) ([]*ShakeGameRow, int64, error) {
-	countQuery := `SELECT COUNT(*) FROM shake_games WHERE wedding_id = ?`
+func (r *mysqlShakeRepo) GetGameHistory(ctx context.Context, activityID int64, page, pageSize int) ([]*ShakeGameRow, int64, error) {
+	countQuery := `SELECT COUNT(*) FROM shake_games WHERE activity_id = ?`
 	var total int64
-	if err := r.db.QueryRowContext(ctx, countQuery, weddingID).Scan(&total); err != nil {
+	if err := r.db.QueryRowContext(ctx, countQuery, activityID).Scan(&total); err != nil {
 		return nil, 0, err
 	}
 
 	offset := (page - 1) * pageSize
-	query := `SELECT id, wedding_id, status, duration, max_players, started_at, ended_at, created_at
-		FROM shake_games WHERE wedding_id = ? ORDER BY created_at DESC LIMIT ? OFFSET ?`
-	rows, err := r.db.QueryContext(ctx, query, weddingID, pageSize, offset)
+	query := `SELECT id, activity_id, status, duration, max_players, started_at, ended_at, created_at
+		FROM shake_games WHERE activity_id = ? ORDER BY created_at DESC LIMIT ? OFFSET ?`
+	rows, err := r.db.QueryContext(ctx, query, activityID, pageSize, offset)
 	if err != nil {
 		return nil, 0, err
 	}
@@ -126,7 +126,6 @@ func (r *mysqlShakeRepo) GetGameHistory(ctx context.Context, weddingID int64, pa
 }
 
 func (r *mysqlShakeRepo) UpdateRanks(ctx context.Context, gameID int64) error {
-	// 使用子查询更新排名: 摇动次数降序, 用时升序
 	query := `UPDATE shake_scores ss
 		SET ss.rank = (
 			SELECT COUNT(*) + 1 FROM (
@@ -143,7 +142,7 @@ func scanShakeGameRow(row *sql.Row) (*ShakeGameRow, error) {
 	var g ShakeGameRow
 	var startedAt, endedAt, createdAt sql.NullString
 
-	err := row.Scan(&g.ID, &g.WeddingID, &g.Status, &g.Duration, &g.MaxPlayers, &startedAt, &endedAt, &createdAt)
+	err := row.Scan(&g.ID, &g.ActivityID, &g.Status, &g.Duration, &g.MaxPlayers, &startedAt, &endedAt, &createdAt)
 	if err == sql.ErrNoRows {
 		return nil, err
 	}
@@ -164,7 +163,7 @@ func scanShakeGameRowFromRows(rows *sql.Rows) (*ShakeGameRow, error) {
 	var g ShakeGameRow
 	var startedAt, endedAt, createdAt sql.NullString
 
-	err := rows.Scan(&g.ID, &g.WeddingID, &g.Status, &g.Duration, &g.MaxPlayers, &startedAt, &endedAt, &createdAt)
+	err := rows.Scan(&g.ID, &g.ActivityID, &g.Status, &g.Duration, &g.MaxPlayers, &startedAt, &endedAt, &createdAt)
 	if err != nil {
 		return nil, err
 	}

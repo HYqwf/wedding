@@ -16,17 +16,19 @@ type DBExecutor interface {
 type MySQLRepos struct {
 	db DBExecutor
 
-	User          UserRepo
-	Wedding       WeddingRepo
-	WeddingMember WeddingMemberRepo
-	Guest         GuestRepo
-	Wish          WishRepo
-	Photo         PhotoRepo
-	Like          LikeRepo
-	Collection    CollectionRepo
-	Shake         ShakeRepo
-	Browse        BrowseRepo
-	UserStats     UserStatsRepo
+	User           UserRepo
+	Activity       ActivityRepo       // 新增：活动仓储（替代 Wedding）
+	ActivityMember ActivityMemberRepo // 新增：活动成员仓储（替代 WeddingMember）
+	Wedding        WeddingRepo        // Deprecated: 保留向后兼容，迁移完成后移除
+	WeddingMember  WeddingMemberRepo  // Deprecated: 保留向后兼容，迁移完成后移除
+	Guest          GuestRepo
+	Wish           WishRepo
+	Photo          PhotoRepo
+	Like           LikeRepo
+	Collection     CollectionRepo
+	Shake          ShakeRepo
+	Browse         BrowseRepo
+	UserStats      UserStatsRepo
 }
 
 // DB 获取底层 *sql.DB (用于事务等)
@@ -42,6 +44,8 @@ func NewMySQLRepos(db *sql.DB) *MySQLRepos {
 	repos := &MySQLRepos{db: db}
 
 	repos.User = &mysqlUserRepo{db: db}
+	repos.Activity = &mysqlActivityRepo{db: db}
+	repos.ActivityMember = &mysqlActivityMemberRepo{db: db}
 	repos.Wedding = &mysqlWeddingRepo{db: db}
 	repos.WeddingMember = &mysqlWeddingMemberRepo{db: db}
 	repos.Guest = &mysqlGuestRepo{db: db}
@@ -61,6 +65,8 @@ func (r *MySQLRepos) WithTx(tx *sql.Tx) *MySQLRepos {
 	repos := *r
 	repos.db = tx
 	repos.User = &mysqlUserRepo{db: tx}
+	repos.Activity = &mysqlActivityRepo{db: tx}
+	repos.ActivityMember = &mysqlActivityMemberRepo{db: tx}
 	repos.Wedding = &mysqlWeddingRepo{db: tx}
 	repos.WeddingMember = &mysqlWeddingMemberRepo{db: tx}
 	repos.Guest = &mysqlGuestRepo{db: tx}

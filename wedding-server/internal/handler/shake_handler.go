@@ -22,7 +22,7 @@ func NewShakeHandler(svc *service.ShakeService) *ShakeHandler {
 
 // ShakeJoinRequest 加入游戏请求
 type ShakeJoinRequest struct {
-	WeddingID int64 `json:"wedding_id" binding:"required"`
+	ActivityID int64 `json:"activity_id" binding:"required"`
 }
 
 // SubmitScoreRequest 提交成绩请求
@@ -45,7 +45,7 @@ func (h *ShakeHandler) Join(c *gin.Context) {
 		return
 	}
 
-	result, err := h.svc.Join(c.Request.Context(), req.WeddingID, userID)
+	result, err := h.svc.Join(c.Request.Context(), req.ActivityID, userID)
 	if err != nil {
 		response.Error(c, 500, err.Error())
 		return
@@ -104,19 +104,19 @@ func (h *ShakeHandler) GetRanking(c *gin.Context) {
 
 // GetStatus 获取摇一摇状态 GET /shake/status
 func (h *ShakeHandler) GetStatus(c *gin.Context) {
-	weddingIDStr := c.Query("wedding_id")
-	if weddingIDStr == "" {
-		response.ErrorParam(c, "wedding_id不能为空")
+	activityIDStr := c.Query("activity_id")
+	if activityIDStr == "" {
+		response.ErrorParam(c, "activity_id不能为空")
 		return
 	}
 
-	weddingID, err := strconv.ParseInt(weddingIDStr, 10, 64)
-	if err != nil || weddingID <= 0 {
-		response.ErrorParam(c, "wedding_id格式不正确")
+	activityID, err := strconv.ParseInt(activityIDStr, 10, 64)
+	if err != nil || activityID <= 0 {
+		response.ErrorParam(c, "activity_id格式不正确")
 		return
 	}
 
-	status, err := h.svc.GetStatus(c.Request.Context(), weddingID)
+	status, err := h.svc.GetStatus(c.Request.Context(), activityID)
 	if err != nil {
 		response.Error(c, 500, err.Error())
 		return
@@ -133,19 +133,19 @@ func (h *ShakeHandler) GetMyBest(c *gin.Context) {
 		return
 	}
 
-	weddingIDStr := c.Query("wedding_id")
-	if weddingIDStr == "" {
-		response.ErrorParam(c, "wedding_id不能为空")
+	activityIDStr := c.Query("activity_id")
+	if activityIDStr == "" {
+		response.ErrorParam(c, "activity_id不能为空")
 		return
 	}
 
-	weddingID, err := strconv.ParseInt(weddingIDStr, 10, 64)
-	if err != nil || weddingID <= 0 {
-		response.ErrorParam(c, "wedding_id格式不正确")
+	activityID, err := strconv.ParseInt(activityIDStr, 10, 64)
+	if err != nil || activityID <= 0 {
+		response.ErrorParam(c, "activity_id格式不正确")
 		return
 	}
 
-	best, err := h.svc.GetMyBest(c.Request.Context(), userID, weddingID)
+	best, err := h.svc.GetMyBest(c.Request.Context(), userID, activityID)
 	if err != nil {
 		response.Error(c, 500, err.Error())
 		return

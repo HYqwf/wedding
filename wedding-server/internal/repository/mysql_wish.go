@@ -15,9 +15,9 @@ type mysqlWishRepo struct {
 var _ WishRepo = (*mysqlWishRepo)(nil)
 
 func (r *mysqlWishRepo) Create(ctx context.Context, params *WishCreateParams) (int64, error) {
-	query := `INSERT INTO wishes (wedding_id, user_id, content, image_url) VALUES (?, ?, ?, ?)`
+	query := `INSERT INTO wishes (activity_id, user_id, content, image_url) VALUES (?, ?, ?, ?)`
 	result, err := r.db.ExecContext(ctx, query,
-		params.WeddingID, params.UserID, params.Content, params.ImageURL)
+		params.ActivityID, params.UserID, params.Content, params.ImageURL)
 	if err != nil {
 		return 0, err
 	}
@@ -25,7 +25,7 @@ func (r *mysqlWishRepo) Create(ctx context.Context, params *WishCreateParams) (i
 }
 
 func (r *mysqlWishRepo) GetByID(ctx context.Context, id int64) (*WishRow, error) {
-	query := `SELECT w.id, w.wedding_id, w.user_id, w.content, w.image_url, w.like_count, w.status,
+	query := `SELECT w.id, w.activity_id, w.user_id, w.content, w.image_url, w.like_count, w.status,
 		w.reviewed_at, w.reviewed_by, w.created_at,
 		COALESCE(u.nick_name, ''), COALESCE(u.avatar_url, '')
 		FROM wishes w
@@ -35,10 +35,10 @@ func (r *mysqlWishRepo) GetByID(ctx context.Context, id int64) (*WishRow, error)
 	return scanWishRow(row)
 }
 
-func (r *mysqlWishRepo) List(ctx context.Context, weddingID string, status string, page, pageSize int) ([]*WishRow, int64, error) {
+func (r *mysqlWishRepo) List(ctx context.Context, activityID string, status string, page, pageSize int) ([]*WishRow, int64, error) {
 	var args []interface{}
-	whereClause := "WHERE w.wedding_id = ?"
-	args = append(args, weddingID)
+	whereClause := "WHERE w.activity_id = ?"
+	args = append(args, activityID)
 
 	if status != "" && status != "all" {
 		whereClause += " AND w.status = ?"
@@ -52,7 +52,7 @@ func (r *mysqlWishRepo) List(ctx context.Context, weddingID string, status strin
 	}
 
 	offset := (page - 1) * pageSize
-	query := fmt.Sprintf(`SELECT w.id, w.wedding_id, w.user_id, w.content, w.image_url, w.like_count, w.status,
+	query := fmt.Sprintf(`SELECT w.id, w.activity_id, w.user_id, w.content, w.image_url, w.like_count, w.status,
 		w.reviewed_at, w.reviewed_by, w.created_at,
 		COALESCE(u.nick_name, ''), COALESCE(u.avatar_url, '')
 		FROM wishes w
@@ -115,10 +115,10 @@ func (r *mysqlWishRepo) Delete(ctx context.Context, id int64) error {
 	return err
 }
 
-func (r *mysqlWishRepo) CountByWedding(ctx context.Context, weddingID int64) (int64, error) {
-	query := `SELECT COUNT(*) FROM wishes WHERE wedding_id = ? AND status = 'approved'`
+func (r *mysqlWishRepo) CountByActivity(ctx context.Context, activityID int64) (int64, error) {
+	query := `SELECT COUNT(*) FROM wishes WHERE activity_id = ? AND status = 'approved'`
 	var count int64
-	err := r.db.QueryRowContext(ctx, query, weddingID).Scan(&count)
+	err := r.db.QueryRowContext(ctx, query, activityID).Scan(&count)
 	if err == sql.ErrNoRows {
 		return 0, nil
 	}
@@ -127,7 +127,7 @@ func (r *mysqlWishRepo) CountByWedding(ctx context.Context, weddingID int64) (in
 
 func scanWishRow(row *sql.Row) (*WishRow, error) {
 	var w WishRow
-	err := row.Scan(&w.ID, &w.WeddingID, &w.UserID, &w.Content, &w.ImageURL, &w.LikeCount, &w.Status,
+	err := row.Scan(&w.ID, &w.ActivityID, &w.UserID, &w.Content, &w.ImageURL, &w.LikeCount, &w.Status,
 		&w.ReviewedAt, &w.ReviewedBy, &w.CreatedAt, &w.UserNickName, &w.UserAvatar)
 	if err == sql.ErrNoRows {
 		return nil, err
@@ -140,7 +140,7 @@ func scanWishRow(row *sql.Row) (*WishRow, error) {
 
 func scanWishRowFromRows(rows *sql.Rows) (*WishRow, error) {
 	var w WishRow
-	err := rows.Scan(&w.ID, &w.WeddingID, &w.UserID, &w.Content, &w.ImageURL, &w.LikeCount, &w.Status,
+	err := rows.Scan(&w.ID, &w.ActivityID, &w.UserID, &w.Content, &w.ImageURL, &w.LikeCount, &w.Status,
 		&w.ReviewedAt, &w.ReviewedBy, &w.CreatedAt, &w.UserNickName, &w.UserAvatar)
 	if err != nil {
 		return nil, err

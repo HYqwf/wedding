@@ -27,7 +27,7 @@ func NewPhotoService(repos *repository.MySQLRepos) *PhotoService {
 
 // UploadPhotoParams 上传照片参数
 type UploadPhotoParams struct {
-	WeddingID   int64  `json:"wedding_id" binding:"required"`
+	ActivityID  int64  `json:"activity_id" binding:"required"`
 	URL         string `json:"url" binding:"required"`
 	ThumbURL    string `json:"thumb_url"`
 	Description string `json:"description"`
@@ -40,7 +40,7 @@ func (s *PhotoService) Upload(ctx context.Context, userID int64, params *UploadP
 	}
 
 	createParams := &repository.PhotoCreateParams{
-		WeddingID:   params.WeddingID,
+		ActivityID:  params.ActivityID,
 		UserID:      userID,
 		URL:         params.URL,
 		ThumbURL:    params.ThumbURL,
@@ -58,7 +58,7 @@ func (s *PhotoService) Upload(ctx context.Context, userID int64, params *UploadP
 // PhotoItem 照片项
 type PhotoItem struct {
 	ID          int64  `json:"id"`
-	WeddingID   int64  `json:"wedding_id"`
+	ActivityID  int64  `json:"activity_id"`
 	UserID      int64  `json:"user_id"`
 	URL         string `json:"url"`
 	ThumbURL    string `json:"thumb_url"`
@@ -72,7 +72,7 @@ type PhotoItem struct {
 }
 
 // List 获取照片列表
-func (s *PhotoService) List(ctx context.Context, weddingID int64, page, pageSize int) ([]*PhotoItem, int64, error) {
+func (s *PhotoService) List(ctx context.Context, activityID int64, page, pageSize int) ([]*PhotoItem, int64, error) {
 	if page < 1 {
 		page = 1
 	}
@@ -81,7 +81,7 @@ func (s *PhotoService) List(ctx context.Context, weddingID int64, page, pageSize
 	}
 
 	// 只获取已审核通过的照片
-	photos, total, err := s.repos.Photo.List(ctx, fmt.Sprintf("%d", weddingID), "approved", false, page, pageSize)
+	photos, total, err := s.repos.Photo.List(ctx, fmt.Sprintf("%d", activityID), "approved", false, page, pageSize)
 	if err != nil {
 		return nil, 0, fmt.Errorf("获取照片列表失败: %w", err)
 	}
@@ -90,7 +90,7 @@ func (s *PhotoService) List(ctx context.Context, weddingID int64, page, pageSize
 	for _, p := range photos {
 		result = append(result, &PhotoItem{
 			ID:          p.ID,
-			WeddingID:   p.WeddingID,
+			ActivityID:  p.ActivityID,
 			UserID:      p.UserID,
 			URL:         p.URL,
 			ThumbURL:    p.ThumbURL,
@@ -132,8 +132,8 @@ func (s *PhotoService) ToggleLike(ctx context.Context, userID int64, photoID int
 }
 
 // GetStats 获取照片统计
-func (s *PhotoService) GetStats(ctx context.Context, weddingID int64) (*PhotoStatsResult, error) {
-	stats, err := s.repos.Photo.GetStats(ctx, weddingID)
+func (s *PhotoService) GetStats(ctx context.Context, activityID int64) (*PhotoStatsResult, error) {
+	stats, err := s.repos.Photo.GetStats(ctx, activityID)
 	if err != nil {
 		return nil, fmt.Errorf("获取照片统计失败: %w", err)
 	}
@@ -161,7 +161,7 @@ func (s *PhotoService) GetByID(ctx context.Context, photoID int64) (*PhotoItem, 
 
 	return &PhotoItem{
 		ID:          photo.ID,
-		WeddingID:   photo.WeddingID,
+		ActivityID:  photo.ActivityID,
 		UserID:      photo.UserID,
 		URL:         photo.URL,
 		ThumbURL:    photo.ThumbURL,

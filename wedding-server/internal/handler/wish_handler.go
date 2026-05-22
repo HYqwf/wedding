@@ -22,14 +22,14 @@ func NewWishHandler(svc *service.WishService) *WishHandler {
 
 // CreateWishRequest 创建祝福请求
 type CreateWishRequest struct {
-	WeddingID int64  `json:"wedding_id" binding:"required"`
-	Content   string `json:"content" binding:"required,min=1,max=500"`
-	ImageURL  string `json:"image_url" binding:"omitempty,max=512"`
+	ActivityID int64  `json:"activity_id" binding:"required"`
+	Content    string `json:"content" binding:"required,min=1,max=500"`
+	ImageURL   string `json:"image_url" binding:"omitempty,max=512"`
 }
 
 // WishListRequest 祝福列表请求
 type WishListRequest struct {
-	WeddingID int64 `form:"wedding_id" binding:"required"`
+	ActivityID int64 `form:"activity_id" binding:"required"`
 	response.PageParams
 }
 
@@ -48,9 +48,9 @@ func (h *WishHandler) Create(c *gin.Context) {
 	}
 
 	params := &service.CreateWishParams{
-		WeddingID: req.WeddingID,
-		Content:   req.Content,
-		ImageURL:  req.ImageURL,
+		ActivityID: req.ActivityID,
+		Content:    req.Content,
+		ImageURL:   req.ImageURL,
 	}
 
 	wishID, err := h.svc.Create(c.Request.Context(), userID, params)
@@ -71,7 +71,7 @@ func (h *WishHandler) List(c *gin.Context) {
 	}
 	req.PageParams.Normalize()
 
-	list, total, err := h.svc.List(c.Request.Context(), req.WeddingID, req.Page, req.PageSize)
+	list, total, err := h.svc.List(c.Request.Context(), req.ActivityID, req.Page, req.PageSize)
 	if err != nil {
 		response.Error(c, 500, err.Error())
 		return

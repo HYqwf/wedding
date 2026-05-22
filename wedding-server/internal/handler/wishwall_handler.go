@@ -19,12 +19,12 @@ func NewWishWallHandler(svc *service.WishWallService) *WishWallHandler {
 	return &WishWallHandler{svc: svc}
 }
 
-// GetRecentWishes 获取最近的祝福（用于大屏初始化） GET /v1/wedding/:id/wishes/recent
+// GetRecentWishes 获取最近的祝福（用于大屏初始化） GET /v1/activity/:id/wishes/recent
 func (h *WishWallHandler) GetRecentWishes(c *gin.Context) {
 	idStr := c.Param("id")
-	weddingID, err := strconv.ParseInt(idStr, 10, 64)
-	if err != nil || weddingID <= 0 {
-		response.ErrorParam(c, "wedding_id格式不正确")
+	activityID, err := strconv.ParseInt(idStr, 10, 64)
+	if err != nil || activityID <= 0 {
+		response.ErrorParam(c, "activity_id格式不正确")
 		return
 	}
 
@@ -37,7 +37,7 @@ func (h *WishWallHandler) GetRecentWishes(c *gin.Context) {
 		limit = 10
 	}
 
-	wishes, err := h.svc.GetRecentWishes(c.Request.Context(), weddingID, limit)
+	wishes, err := h.svc.GetRecentWishes(c.Request.Context(), activityID, limit)
 	if err != nil {
 		response.Error(c, 500, err.Error())
 		return
@@ -53,12 +53,12 @@ type WishWallInfo struct {
 	SubscribeMsg string `json:"subscribe_msg"`
 }
 
-// GetConnectionInfo 获取 WebSocket 连接信息 GET /v1/wedding/:id/wish-wall/info
+// GetConnectionInfo 获取 WebSocket 连接信息 GET /v1/activity/:id/wish-wall/info
 func (h *WishWallHandler) GetConnectionInfo(c *gin.Context) {
 	idStr := c.Param("id")
-	weddingID, err := strconv.ParseInt(idStr, 10, 64)
-	if err != nil || weddingID <= 0 {
-		response.ErrorParam(c, "wedding_id格式不正确")
+	activityID, err := strconv.ParseInt(idStr, 10, 64)
+	if err != nil || activityID <= 0 {
+		response.ErrorParam(c, "activity_id格式不正确")
 		return
 	}
 

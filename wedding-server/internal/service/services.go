@@ -13,7 +13,8 @@ import (
 type Services struct {
 	Auth      *AuthService
 	User      *UserService
-	Wedding   *WeddingService
+	Activity  *ActivityService  // 新增：活动服务（替代 Wedding）
+	Wedding   *WeddingService   // Deprecated: 保留向后兼容，迁移完成后移除
 	Guest     *GuestService
 	Wish      *WishService
 	Photo     *PhotoService
@@ -28,16 +29,17 @@ type Services struct {
 // NewServices 创建服务层实例
 func NewServices(repos *repository.MySQLRepos, redisClient interface{}, wxClient *wechat.Client, hub *ws.Hub, weatherClient *weather.Client) *Services {
 	svcs := &Services{
-		Auth:    NewAuthService(repos, wxClient),
-		User:    NewUserService(repos),
-		Wedding: NewWeddingService(repos),
-		Guest:   NewGuestService(repos),
-		Wish:    NewWishService(repos),
-		Photo:   NewPhotoService(repos),
-		Checkin: NewCheckinService(repos),
-		Shake:   NewShakeService(repos),
-		Visitor: NewVisitorService(repos, redisClient),
-		Admin:   NewAdminService(repos, redisClient),
+		Auth:     NewAuthService(repos, wxClient),
+		User:     NewUserService(repos),
+		Activity: NewActivityService(repos),
+		Wedding:  NewWeddingService(repos),
+		Guest:    NewGuestService(repos),
+		Wish:     NewWishService(repos),
+		Photo:    NewPhotoService(repos),
+		Checkin:  NewCheckinService(repos),
+		Shake:    NewShakeService(repos),
+		Visitor:  NewVisitorService(repos, redisClient),
+		Admin:    NewAdminService(repos, redisClient),
 	}
 
 	// 创建祝福墙服务

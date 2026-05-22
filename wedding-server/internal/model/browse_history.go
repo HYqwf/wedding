@@ -6,9 +6,9 @@ import "time"
 type BrowseHistory struct {
 	ID         int64     `json:"id" gorm:"primaryKey;autoIncrement"`
 	UserID     int64     `json:"user_id" gorm:"not null;index:idx_user_time,priority:1"`
-	TargetType string    `json:"target_type" gorm:"type:varchar(20);not null;comment:photo/wish/shake/checkin/wedding"`
+	TargetType string    `json:"target_type" gorm:"type:varchar(20);not null;comment:photo/wish/message/shake/checkin/activity"`
 	TargetID   int64     `json:"target_id" gorm:"not null"`
-	WeddingID  *int64    `json:"wedding_id" gorm:"default:null"`
+	ActivityID *int64    `json:"activity_id" gorm:"default:null"`
 	Title      string    `json:"title" gorm:"type:varchar(128);default:''"`
 	CreatedAt  time.Time `json:"created_at" gorm:"autoCreateTime;index:idx_user_time,priority:2,sort:desc"`
 }
@@ -23,5 +23,6 @@ const (
 	BrowseTypeWish    = "wish"
 	BrowseTypeShake   = "shake"
 	BrowseTypeCheckin = "checkin"
-	BrowseTypeWedding = "wedding"
+	BrowseTypeWedding  = "wedding"
+	BrowseTypeActivity = "activity" // 新增：活动
 )
