@@ -1,0 +1,85 @@
+<view class="home-page">
+  <!-- 自定义导航栏 -->
+  <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-bar__content" style="height: {{navBarHeight}}px;">
+      <text class="nav-bar__title">JoyMoment</text>
+    </view>
+  </view>
+
+  <!-- 活动信息卡 -->
+  <view class="activity-hero">
+    <view class="activity-hero__cover">
+      <image
+        wx:if="{{activityInfo.coverUrl}}"
+        src="{{activityInfo.coverUrl}}"
+        class="activity-hero__img"
+        mode="aspectFill"
+      />
+      <view wx:else class="activity-hero__placeholder">
+        <view class="hero-letters">
+          <text class="hero-letter">{{activityInfo.organizers[0]}}</text>
+          <text class="hero-ampersand">&</text>
+          <text class="hero-letter">{{activityInfo.organizers[activityInfo.organizers.length - 1]}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="activity-hero__info">
+      <text class="activity-names">{{activityInfo.organizers}}</text>
+      <view class="activity-meta">
+        <view class="meta-item">
+          <icon name="calendar" size="24" color="#D4537E" />
+          <text class="meta-text">{{activityInfo.date}} {{activityInfo.time}}</text>
+        </view>
+        <view class="meta-item">
+          <icon name="location" size="24" color="#D4537E" />
+          <text class="meta-text">{{activityInfo.venue}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 实时统计 -->
+  <view class="stats-bar">
+    <view class="stats-item">
+      <text class="stats-num">{{stats.checkedInCount}}</text>
+      <text class="stats-label">已签到</text>
+    </view>
+    <view class="stats-divider"></view>
+    <view class="stats-item">
+      <text class="stats-num">{{stats.wishCount}}</text>
+      <text class="stats-label">条祝福</text>
+    </view>
+    <view class="stats-divider"></view>
+    <view class="stats-item">
+      <text class="stats-num">{{stats.photoCount}}</text>
+      <text class="stats-label">张照片</text>
+    </view>
+  </view>
+
+  <!-- 功能模块 -->
+  <view class="module-grid">
+    <view
+      wx:for="{{modules}}"
+      wx:key="id"
+      class="module-card"
+      style="background: {{item.bgColor}};"
+      data-page="{{item.page}}"
+      bindtap="onModuleTap"
+    >
+      <view class="module-icon-wrap" style="background: {{item.color}};">
+        <icon name="{{item.icon}}" size="36" color="#FFFFFF" />
+      </view>
+      <text class="module-title" style="color: {{item.color}};">{{item.title}}</text>
+      <text class="module-desc">{{item.desc}}</text>
+    </view>
+  </view>
+
+  <!-- 签到状态提示 -->
+  <view wx:if="{{checkedIn && guestInfo}}" class="checked-in-tip">
+    <icon name="check" size="28" color="#D4537E" />
+    <text class="tip-text">已签到 · {{guestInfo.tableName || ''}}</text>
+  </view>
+
+  <!-- 底部安全区 -->
+  <view class="safe-bottom"></view>
+</view>

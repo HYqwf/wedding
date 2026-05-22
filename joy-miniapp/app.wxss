@@ -1,0 +1,245 @@
+/**
+ * JoyMoment 全局样式
+ */
+
+/* ========== 主题变量 ========== */
+page {
+  --color-primary: #D4537E;
+  --color-primary-light: #F4C0D1;
+  --color-primary-bg: #FFF5F7;
+  --color-gold: #C9A96E;
+  --color-gold-light: #F5E6D0;
+  --color-text: #2C2C2A;
+  --color-text-secondary: #888780;
+  --color-text-hint: #B4B2A9;
+  --color-bg: #FFF5F7;
+  --color-bg-white: #FFFFFF;
+  --color-border: #F4C0D1;
+  --color-success: #0F6E56;
+  --color-danger: #E24B4A;
+  --color-warning: #BA7517;
+
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue',
+    'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 28rpx;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  box-sizing: border-box;
+}
+
+/* ========== 通用布局 ========== */
+.container {
+  padding: 24rpx 32rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+}
+
+.page-section {
+  margin-bottom: 32rpx;
+}
+
+.page-section__title {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: var(--color-text);
+  margin-bottom: 20rpx;
+  padding-left: 16rpx;
+  border-left: 6rpx solid var(--color-primary);
+}
+
+/* ========== 按钮体系 ========== */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  background: linear-gradient(135deg, #D4537E, #E87A9F);
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: 500;
+  border-radius: 44rpx;
+  border: none;
+  box-shadow: 0 4rpx 16rpx rgba(212, 83, 126, 0.3);
+  transition: opacity 0.2s;
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+.btn-primary:active {
+  opacity: 0.8;
+}
+
+.btn-primary.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.btn-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 28rpx;
+  font-weight: 500;
+  border-radius: 44rpx;
+  border: 2rpx solid var(--color-primary);
+}
+
+.btn-outline::after {
+  border: none;
+}
+
+.btn-gold {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  background: linear-gradient(135deg, #C9A96E, #E0C48F);
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: 500;
+  border-radius: 44rpx;
+  border: none;
+}
+
+.btn-gold::after {
+  border: none;
+}
+
+/* ========== 卡片 ========== */
+.card {
+  background: var(--color-bg-white);
+  border-radius: 20rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: var(--color-text);
+  margin-bottom: 16rpx;
+}
+
+/* ========== 输入框 ========== */
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  background: var(--color-bg);
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 20rpx;
+  border: 2rpx solid transparent;
+  transition: border-color 0.2s;
+}
+
+.input-wrapper:focus-within {
+  border-color: var(--color-primary-light);
+}
+
+.input-wrapper input {
+  flex: 1;
+  font-size: 28rpx;
+  color: var(--color-text);
+}
+
+.input-wrapper input::placeholder {
+  color: var(--color-text-hint);
+}
+
+/* ========== 标签 ========== */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 16rpx;
+  font-size: 22rpx;
+  border-radius: 8rpx;
+  background: var(--color-primary-bg);
+  color: var(--color-primary);
+}
+
+.tag-gold {
+  background: var(--color-gold-light);
+  color: var(--color-gold);
+}
+
+/* ========== 空状态 ========== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.empty-state__icon {
+  font-size: 96rpx;
+  color: var(--color-text-hint);
+  margin-bottom: 24rpx;
+}
+
+.empty-state__text {
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+}
+
+/* ========== 加载 ========== */
+.loading-mask {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200rpx;
+}
+
+/* ========== Flex 工具类 ========== */
+.flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+/* ========== 间距工具类 ========== */
+.mt-8 { margin-top: 16rpx; }
+.mt-16 { margin-top: 32rpx; }
+.mt-24 { margin-top: 48rpx; }
+.mb-8 { margin-bottom: 16rpx; }
+.mb-16 { margin-bottom: 32rpx; }
+.mb-24 { margin-bottom: 48rpx; }
+.p-24 { padding: 48rpx; }
+
+/* ========== 文本工具类 ========== */
+.text-primary { color: var(--color-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-hint { color: var(--color-text-hint); }
+.text-center { text-align: center; }
+.text-bold { font-weight: 500; }
+.text-sm { font-size: 24rpx; }
+.text-lg { font-size: 34rpx; }
+.text-xl { font-size: 40rpx; }
+
+/* ========== 分割线 ========== */
+.divider {
+  height: 1rpx;
+  background: var(--color-border);
+  margin: 24rpx 0;
+}

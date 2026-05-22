@@ -1,0 +1,57 @@
+# JoyMoment 后端服务配置（通用活动平台）
+server:
+  port: 8080
+  mode: debug # debug / release / test
+
+mysql:
+  host: 127.0.0.1
+  port: 3306
+  user: root
+  password: ""
+  dbname: joymoment
+  max_open_conns: 50
+  max_idle_conns: 10
+  conn_max_lifetime: 3600 # seconds
+
+redis:
+  host: 127.0.0.1
+  port: 6379
+  password: ""
+  db: 0
+  pool_size: 20
+
+jwt:
+  secret: "your-jwt-secret-change-in-production"
+  expire_hours: 168    # access token 7天
+  refresh_hours: 720   # refresh token 30天
+
+wechat:
+  app_id: ""
+  app_secret: ""
+  # 接口调用凭证缓存(秒)
+  token_cache_ttl: 7000
+
+cos:
+  bucket: ""
+  region: ""
+  secret_id: ""
+  secret_key: ""
+  cdn_domain: ""
+
+rate_limit:
+  # 每秒最大请求数
+  rps: 100
+  # 单IP每秒最大请求数
+  ip_rps: 20
+
+cors:
+  # 允许的来源, 生产环境改为具体域名
+  allow_origins:
+    - "*"
+
+# 天气预报配置 (和风天气 https://dev.qweather.com)
+weather:
+  enabled: true  # 是否启用天气功能
+  api_key: "310808a1613c477b83eec8e8e35159a9"     # 和风天气 API Key (免费申请: https://dev.qweather.com)
+  host: "devapi.qweather.com"  # API 域名
+  cache_ttl: 60   # 缓存时间(分钟)

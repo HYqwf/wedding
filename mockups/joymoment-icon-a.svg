@@ -1,0 +1,18 @@
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4537E"/>
+      <stop offset="35%" stop-color="#FF6B6B"/>
+      <stop offset="65%" stop-color="#E056FD"/>
+      <stop offset="100%" stop-color="#185FA5"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+  <text x="512" y="710" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="600" fill="white" letter-spacing="-20">J</text>
+  <circle cx="720" cy="260" r="28" fill="white" opacity="0.85"/>
+  <circle cx="340" cy="820" r="20" fill="white" opacity="0.65"/>
+  <circle cx="830" cy="580" r="18" fill="white" opacity="0.55"/>
+  <circle cx="200" cy="360" r="16" fill="white" opacity="0.45"/>
+  <circle cx="660" cy="780" r="14" fill="white" opacity="0.50"/>
+  <circle cx="880" cy="400" r="10" fill="white" opacity="0.40"/>
+</svg>

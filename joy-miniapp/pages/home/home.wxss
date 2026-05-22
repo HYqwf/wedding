@@ -1,0 +1,207 @@
+.home-page {
+  min-height: 100vh;
+  background: var(--color-bg);
+  padding-bottom: calc(120rpx + env(safe-area-inset-bottom));
+}
+
+/* ========== 自定义导航栏 ========== */
+.nav-bar {
+  position: fixed;
+  top:0; left:0; right:0;
+  z-index: 100;
+  background: linear-gradient(135deg, #D4537E, #E87A9F);
+}
+
+.nav-bar__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:0 32rpx;
+}
+
+.nav-bar__title {
+  color: #FFFFFF;
+  font-size: 36rpx;
+  font-weight: 500;
+  letter-spacing: 2rpx;
+}
+
+/* ========== 活动信息 ========== */
+.activity-hero {
+  padding-top: calc(var(--status-bar-height, 44px) + 88rpx);
+  margin:0 32rpx 32rpx;
+}
+
+.activity-hero__cover {
+  width: 100%;
+  height: 360rpx;
+  border-radius: 24rpx;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+}
+
+.activity-hero__img {
+  width: 100%;
+  height: 100%;
+}
+
+.activity-hero__placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #D4537E, #C9A96E);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-letters {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.hero-letter {
+  font-size: 72rpx;
+  font-weight: 500;
+  color: #FFFFFF;
+  text-shadow: 0 2rpx 12rpx rgba(0,0,0,0.1);
+}
+
+.hero-ampersand {
+  font-size: 48rpx;
+  color: rgba(255,255,255,0.7);
+  font-weight: 300;
+}
+
+.activity-hero__info {
+  text-align: center;
+}
+
+.activity-names {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 500;
+  color: var(--color-text);
+  margin-bottom: 16rpx;
+}
+
+.activity-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.meta-text {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}
+
+/* ========== 统计条 ========== */
+.stats-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin:0 32rpx 32rpx;
+  padding: 28rpx 0;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.stats-item {
+  flex:1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stats-num {
+  font-size: 40rpx;
+  font-weight: 500;
+  color: var(--color-primary);
+  line-height:1.2;
+}
+
+.stats-label {
+  font-size: 22rpx;
+  color: var(--color-text-secondary);
+  margin-top:4rpx;
+}
+
+.stats-divider {
+  width:1rpx;
+  height: 48rpx;
+  background: var(--color-border);
+}
+
+/* ========== 功能模块网格 ========== */
+.module-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+  padding:0 32rpx;
+}
+
+.module-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 20rpx 32rpx;
+  border-radius: 20rpx;
+  transition: transform 0.2s;
+}
+
+.module-card:active {
+  transform: scale(0.96);
+}
+
+.module-icon-wrap {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16rpx;
+}
+
+.module-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.module-desc {
+  font-size: 22rpx;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+/* ========== 签到提示 ========== */
+.checked-in-tip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  margin: 32rpx 32rpx 0;
+  padding: 16rpx 0;
+  background: var(--color-primary-bg);
+  border-radius: 12rpx;
+}
+
+.tip-text {
+  font-size: 24rpx;
+  color: var(--color-primary);
+}
+
+/* ========== 底部安全区 ========== */
+.safe-bottom {
+  height: calc(120rpx + env(safe-area-inset-bottom));
+}

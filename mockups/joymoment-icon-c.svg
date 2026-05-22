@@ -1,0 +1,24 @@
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-grad-c" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#185FA5"/>
+      <stop offset="30%" stop-color="#0F6E56"/>
+      <stop offset="55%" stop-color="#D4537E"/>
+      <stop offset="80%" stop-color="#FF6B6B"/>
+      <stop offset="100%" stop-color="#E056FD"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg-grad-c)"/>
+  <g transform="translate(512,512)">
+    <circle cx="0" cy="0" r="260" fill="none" stroke="white" stroke-width="12" opacity="0.25"/>
+    <circle cx="0" cy="0" r="200" fill="none" stroke="white" stroke-width="16" opacity="0.35"/>
+    <circle cx="0" cy="0" r="130" fill="white" opacity="0.12"/>
+    <rect x="-100" y="-18" width="200" height="36" rx="18" fill="white" opacity="0.88"/>
+    <rect x="-18" y="-100" width="36" height="200" rx="18" fill="white" opacity="0.88"/>
+    <rect x="-18" y="-100" width="36" height="200" rx="18" fill="white" opacity="0.40" transform="rotate(45)"/>
+  </g>
+  <circle cx="300" cy="270" r="18" fill="white" opacity="0.65"/>
+  <circle cx="750" cy="230" r="16" fill="white" opacity="0.55"/>
+  <circle cx="260" cy="720" r="14" fill="white" opacity="0.50"/>
+  <circle cx="800" cy="700" r="18" fill="white" opacity="0.60"/>
+</svg>

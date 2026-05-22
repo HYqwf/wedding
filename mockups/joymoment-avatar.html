@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JoyMoment 小程序头像设计方案</title>
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --rose: #D4537E;
+  --coral: #FF6B6B;
+  --purple: #E056FD;
+  --blue: #185FA5;
+  --green: #0F6E56;
+  --gold: #B8860B;
+  --bg: #f5f3f0;
+  --card: #ffffff;
+  --text: #2d2a28;
+  --text-muted: #8b8680;
+  --border: #e8e4df;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans SC', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 0;
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 56px 24px 40px;
+  background: linear-gradient(175deg, #fdf5f7 0%, #f5f3f0 40%, #f0f4fa 100%);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -120px; right: -120px;
+  width: 360px; height: 360px;
+  background: radial-gradient(circle, rgba(212,83,126,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -80px;
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(24,95,165,0.06) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero-content { position: relative; z-index: 1; }
+.hero-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  background: rgba(212,83,126,0.1);
+  color: var(--rose);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-size: clamp(28px, 5vw, 40px);
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--rose), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+.hero-sub {
+  font-size: 15px;
+  color: var(--text-muted);
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* Section */
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+.section-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.section-header h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+  letter-spacing: -0.3px;
+}
+.section-header p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Avatar Options Grid */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px;
+}
+
+/* Option Card */
+.option-card {
+  background: var(--card);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.option-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+}
+.option-header {
+  padding: 20px 24px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.option-num {
+  width: 32px; height: 32px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+.option-num.a { background: linear-gradient(135deg, var(--rose), var(--coral)); }
+.option-num.b { background: linear-gradient(135deg, var(--purple), var(--blue)); }
+.option-num.c { background: linear-gradient(135deg, var(--coral), var(--gold)); }
+.option-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+.option-tag {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.option-tag.rec { background: #EDF7EE; color: var(--green); }
+.option-tag.exp { background: #FDF5FF; color: var(--purple); }
+
+/* Mockup Contexts */
+.option-body {
+  padding: 0 24px 24px;
+}
+.contexts-row {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.context-item {
+  text-align: center;
+}
+.context-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Icon Frame - App Icon (rounded square) */
+.icon-frame-app {
+  width: 88px; height: 88px;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  background: #fff;
+}
+.icon-frame-app svg {
+  width: 100%; height: 100%;
+  display: block;
+}
+
+/* Icon Frame - Circle (notification) */
+.icon-frame-circle {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+  background: #fff;
+}
+.icon-frame-circle svg {
+  width: 100%; height: 100%;
+  display: block;
+}
+
+/* Icon Frame - Small (tab bar, list) */
+.icon-frame-sm {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  background: #fff;
+}
+.icon-frame-sm svg {
+  width: 100%; height: 100%;
+  display: block;
+}
+
+/* Context: Share Card */
+.share-card-mock {
+  width: 200px;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  text-align: left;
+}
+.share-card-img {
+  width: 100%; height: 100px;
+  background: linear-gradient(135deg, #fdf5f7, #f0f4fa, #fdf5ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.share-card-info {
+  padding: 10px 12px;
+}
+.share-card-title {
+  font-size: 12px; font-weight: 600; color: var(--text);
+  margin-bottom: 2px;
+}
+.share-card-sub {
+  font-size: 10px; color: var(--text-muted);
+}
+
+/* Context: Mini Program Nav */
+.nav-mock {
+  width: 220px;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.nav-mock-header {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-mock-title {
+  font-size: 13px; font-weight: 600; color: var(--text);
+}
+.nav-mock-body {
+  padding: 8px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 8px;
+}
+.nav-item:hover { background: #fafafa; }
+.nav-item-name { font-size: 12px; color: var(--text); }
+
+/* Option Meta */
+.option-meta {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.meta-tag {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #faf8f5;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.meta-tag strong { color: var(--text); }
+
+/* Expandable Detail */
+.detail-toggle {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 12px;
+  border: none;
+  border-top: 1px solid var(--border);
+  background: #fafafa;
+  color: var(--text-muted);
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+.detail-toggle:hover { background: #f5f5f5; }
+.detail-content {
+  display: none;
+  padding: 20px 24px 24px;
+  border-top: 1px solid var(--border);
+  background: #fdfdfd;
+}
+.detail-content.open { display: block; }
+.detail-content h4 {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+.detail-content p {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+.detail-content .specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 20px;
+  margin-top: 12px;
+  font-size: 12px;
+}
+.specs span { color: var(--text-muted); }
+.specs strong { color: var(--text); }
+
+/* Colors Showcase */
+.colors-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.color-dot {
+  width: 20px; height: 20px;
+  border-radius: 5px;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+/* Comparison Section */
+.comparison {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+}
+.comp-title {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.comp-title h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.comp-title p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.comp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+}
+.comp-cell {
+  text-align: center;
+  padding: 24px 16px;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+.comp-cell h4 {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.comp-cell .score {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 8px 0;
+}
+.comp-cell .bar-wrap {
+  height: 6px;
+  background: #f0f0f0;
+  border-radius: 3px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.comp-cell .bar-fill {
+  height: 100%;
+  border-radius: 3px;
+}
+
+/* Recommendation */
+.recommendation {
+  max-width: 800px;
+  margin: 0 auto 64px;
+  padding: 32px;
+  background: linear-gradient(135deg, #fdf5f7, #fff);
+  border: 2px solid var(--rose);
+  border-radius: 20px;
+  text-align: center;
+}
+.rec-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  background: var(--rose);
+  color: #fff;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.rec h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.rec p {
+  font-size: 14px;
+  color: var(--text-muted);
+  max-width: 500px;
+  margin: 0 auto 20px;
+  line-height: 1.7;
+}
+
+/* Download Section */
+.download-section {
+  max-width: 800px;
+  margin: 0 auto 64px;
+  padding: 32px;
+  background: var(--card);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.download-section h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.download-grid {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.download-btn:hover {
+  border-color: var(--rose);
+  color: var(--rose);
+  background: #fdf5f7;
+}
+.download-btn.primary {
+  background: var(--rose);
+  color: #fff;
+  border-color: var(--rose);
+}
+.download-btn.primary:hover {
+  background: #c0406e;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .options-grid { grid-template-columns: 1fr; }
+  .comp-grid { grid-template-columns: 1fr; }
+  .contexts-row { gap: 10px; }
+}
+
+/* SVG inline styles */
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🎨 品牌视觉设计</div>
+    <h1>JoyMoment 小程序头像方案</h1>
+    <p class="hero-sub">为「欢聚时刻」微信小程序设计三套头像方案，适配多种活动场景，兼顾品牌辨识度与小尺寸可读性</p>
+  </div>
+</header>
+
+<!-- Option A: J Monogram -->
+<section class="section">
+  <div class="section-header">
+    <h2>方案对比预览</h2>
+    <p>三套方案，不同设计语言，均适配微信小程序 144×144 圆形头像规范</p>
+  </div>
+  <div class="options-grid">
+
+    <!-- ====== OPTION A ====== -->
+    <div class="option-card" id="option-a">
+      <div class="option-header">
+        <div class="option-num a">A</div>
+        <div class="option-title">J 字母标识</div>
+        <span class="option-tag rec">⭐ 推荐</span>
+      </div>
+      <div class="option-body">
+        <div class="contexts-row">
+          <!-- App Icon context -->
+          <div class="context-item">
+            <div class="icon-frame-app">
+              <svg viewBox="0 0 144 144" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="ga-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#D4537E"/>
+                    <stop offset="35%" stop-color="#FF6B6B"/>
+                    <stop offset="65%" stop-color="#E056FD"/>
+                    <stop offset="100%" stop-color="#185FA5"/>
+                  </linearGradient>
+                </defs>
+                <rect width="144" height="144" rx="0" fill="url(#ga-bg)"/>
+                <text x="72" y="98" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="82" fill="white" letter-spacing="-3">J</text>
+                <circle cx="100" cy="36" r="3.5" fill="white" opacity="0.9"/>
+                <circle cx="48" cy="118" r="2.5" fill="white" opacity="0.7"/>
+                <circle cx="114" cy="80" r="2" fill="white" opacity="0.6"/>
+                <circle cx="28" cy="50" r="2" fill="white" opacity="0.5"/>
+                <circle cx="90" cy="110" r="1.8" fill="white" opacity="0.55"/>
+              </svg>
+            </div>
+            <div class="context-label">App 图标</div>
+          </div>
+          <!-- Circle context -->
+          <div class="context-item">
+            <div class="icon-frame-circle">
+              <svg viewBox="0 0 144 144" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="ga-bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#D4537E"/>
+                    <stop offset="35%" stop-color="#FF6B6B"/>
+                    <stop offset="65%" stop-color="#E056FD"/>
+                    <stop offset="100%" stop-color="#185FA5"/>
+                  </linearGradient>
+                </defs>
+                <rect width="144" height="144" fill="url(#ga-bg2)"/>
+                <text x="72" y="98" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="82" fill="white" letter-spacing="-3">J</text>
+              </svg>
+            </div>
+            <div class="context-label">消息通知</div>
+          </div>
+          <!-- Small context -->
+          <div class="context-item">
+            <div class="icon-frame-sm">
+              <svg viewBox="0 0 144 144" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="ga-bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#D4537E"/>
+                    <stop offset="35%" stop-color="#FF6B6B"/>
+                    <stop offset="65%" stop-color="#E056FD"/>
+                    <stop offset="100%" stop-color="#185FA5"/>
+                  </linearGradient>
+                </defs>
+                <rect width="144" height="144" fill="url(#ga-bg3)"/>
+                <text x="72" y="98" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="82" fill="white" letter-spacing="-3">J</text>
+              </svg>
+            </div>
+            <div class="context-label">列表/标签</div>
+          </div>
+        </div>
+        <!-- Share Card -->
+        <div class="contexts-row" style="margin-top:12px;">
+          <div class="context-item">
+            <div class="share-card-mock">
+              <div class="share-card-img">
+                <svg viewBox="0 0 144 144" width="72" height="72" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="ga-bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#D4537E"/>
+                      <stop offset="35%" stop-color="#FF6B6B"/>
+                      <stop offset="65%" stop-color="#E056FD"/>
+                      <stop offset="100%" stop-color="#185FA5"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="144" height="144" fill="url(#ga-bg4)"/>
+                  <text x="72" y="98" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="82" fill="white" letter-spacing="-3">J</text>
+                </svg>
+              </div>
+              <div class="share-card-info">
+                <div class="share-card-title">JoyMoment 欢聚时刻</div>
+                <div class="share-card-sub">小程序 · 记录人生高光时刻</div>
+              </div>
+            </div>
+            <div class="context-label">分享卡片</div>
+          </div>
+        </div>
+      </div>
+      <div class="option-meta">
+        <span class="meta-tag">风格：<strong>简约品牌标识</strong></span>
+        <span class="meta-tag">辨识度：<strong>★★★★★</strong></span>
+        <span class="meta-tag">小尺寸：<strong>优秀</strong></span>
+      </div>
+      <div class="detail-content" id="detail-a">
+        <h4>设计说明</h4>
+        <p>以品牌首字母「J」为核心图形，搭配四色渐变底色 — 玫瑰粉、珊瑚红、纪念紫、升学蓝，象征四大活动类型。白色圆点装饰增添节庆氛围。J 字使用衬线体 Georgia，在数字界面中独具优雅气质。四色渐变即品牌的视觉签名，即使裁剪为圆形头像也依然保有强烈识别度。</p>
+        <h4 style="margin-top:14px;">配色</h4>
+        <div class="colors-row">
+          <div class="color-dot" style="background:#D4537E"></div>
+          <div class="color-dot" style="background:#FF6B6B"></div>
+          <div class="color-dot" style="background:#E056FD"></div>
+          <div class="color-dot" style="background:#185FA5"></div>
+        </div>
+      </div>
+      <button class="detail-toggle" onclick="toggleDetail('detail-a', this)">展开设计说明 ▾</button>
+    </div>
+
+    <!-- ====== OPTION B ====== -->
+    <div class="option-card" id="option-b">
+      <div class="option-header">
+        <div class="option-num b">B</div>
+        <div class="option-title">中文「欢」字</div>
+        <span class="option-tag exp">探索</span>
+      </div>
+      <div class="option-body">
+        <div class="contexts-row">
+          <div class="context-item">
+            <div class="icon-frame-app">
+              <svg viewBox="0 0 144 144" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="gb-bg" x1="15%" y1="0%" x2="85%" y2="100%">
+                    <stop offset="0%" stop-color="#FF6B6B"/>
+                    <stop offset="50%" stop-color="#D4537E"/>
+                    <stop offset="100%" stop-color="#E056FD"/>
+                  </linearGradient>
+                </defs>
+                <rect width="144" height="144" fill="url(#gb-bg)"/>
+                <text x="72" y="108" text-anchor="middle" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-weight="700" font-size="76" fill="white" letter-spacing="-2">欢</text>
+              </svg>
+            </div>
+            <div class="context-label">App 图标</div>
+          </div>
+          <div class="context-item">
+            <div class="icon-frame-circle">
+              <svg viewBox="0 0 144 144" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="gb-bg2" x1="15%" y1="0%" x2="85%" y2="100%">
+                    <stop offset="0%" stop-color="#FF6B6B"/>
+                    <stop offset="50%" stop-color="#D4537E"/>
+                    <stop offset="100%" stop-color="#E056FD"/>
+                  </linearGradient>
+                </defs>
+                <rect width="144" height="144" fill="url(#gb-bg2)"/>
+                <text x="72" y="108" text-anchor="middle" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-weight="700" font-size="76" fill="white" letter-spacing="-2">欢</text>
+              </svg>
+            </div>
+            <div class="context-label">消息通知</div>
+          </div>
+          <div class="context-item">
+            <div class="icon-frame-sm">
+              <svg viewBox="0 0 144 144" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="gb-bg3" x1="15%" y1="0%" x2="85%" y2="100%">
+                    <stop offset="0%" stop-color="#FF6B6B"/>
+                    <stop offset="50%" stop-color="#D4537E"/>
+                    <stop offset="100%" stop-color="#E056FD"/>
+                  </linearGradient>
+                </defs>
+                <rect width="144" height="144" fill="url(#gb-bg3)"/>
+                <text x="72" y="108" text-anchor="middle" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-weight="700" font-size="76" fill="white" letter-spacing="-2">欢</text>
+              </svg>
+            </div>
+            <div class="context-label">列表/标签</div>
+          </div>
+        </div>
+      </div>
+      <div class="option-meta">
+        <span class="meta-tag">风格：<strong>中式文化表达</strong></span>
+        <span class="meta-tag">辨识度：<strong>★★★★☆</strong></span>
+        <span class="meta-tag">小尺寸：<strong>良好</strong></span>
+      </div>
+      <div class="detail-content" id="detail-b">
+        <h4>设计说明</h4>
+        <p>取品牌中文名「欢聚时刻」的核心字「欢」，寓意欢乐、欢庆、欢聚。三色渐变（珊瑚红→玫瑰粉→纪念紫）传递温暖与庆典氛围。中文字标在中国市场天然具备本地化优势，用户一看到「欢」就能联想到「欢聚时刻」。但需注意：中文字在小尺寸（如 40×40）下笔画密集，辨识度略低于字母方案。</p>
+        <h4 style="margin-top:14px;">配色</h4>
+        <div class="colors-row">
+          <div class="color-dot" style="background:#FF6B6B"></div>
+          <div class="color-dot" style="background:#D4537E"></div>
+          <div class="color-dot" style="background:#E056FD"></div>
+        </div>
+      </div>
+      <button class="detail-toggle" onclick="toggleDetail('detail-b', this)">展开设计说明 ▾</button>
+    </div>
+
+    <!-- ====== OPTION C ====== -->
+    <div class="option-card" id="option-c">
+      <div class="option-header">
+        <div class="option-num c">C</div>
+        <div class="option-title">庆典星芒</div>
+        <span class="option-tag exp">探索</span>
+      </div>
+      <div class="option-body">
+        <div class="contexts-row">
+          <div class="context-item">
+            <div class="icon-frame-app">
+              <svg viewBox="0 0 144 144" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="gc-bg" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#185FA5"/>
+                    <stop offset="30%" stop-color="#0F6E56"/>
+                    <stop offset="55%" stop-color="#D4537E"/>
+                    <stop offset="80%" stop-color="#FF6B6B"/>
+                    <stop offset="100%" stop-color="#E056FD"/>
+                  </linearGradient>
+                </defs>
+                <rect width="144" height="144" fill="url(#gc-bg)"/>
+                <!-- Central burst -->
+                <g transform="translate(72,72)">
+                  <circle cx="0" cy="0" r="36" fill="none" stroke="white" stroke-width="1.5" opacity="0.3"/>
+                  <circle cx="0" cy="0" r="28" fill="none" stroke="white" stroke-width="2" opacity="0.4"/>
+                  <circle cx="0" cy="0" r="18" fill="white" opacity="0.15"/>
+                  <!-- Cross/star shape -->
+                  <rect x="-14" y="-2.5" width="28" height="5" rx="2.5" fill="white" opacity="0.9"/>
+                  <rect x="-2.5" y="-14" width="5" height="28" rx="2.5" fill="white" opacity="0.9"/>
+                  <!-- Rotated cross -->
+                  <rect x="-2.5" y="-14" width="5" height="28" rx="2.5" fill="white" opacity="0.5" transform="rotate(45)"/>
+                </g>
+                <!-- Sparkles -->
+                <circle cx="42" cy="38" r="2.5" fill="white" opacity="0.7"/>
+                <circle cx="105" cy="32" r="2" fill="white" opacity="0.6"/>
+                <circle cx="36" cy="100" r="2" fill="white" opacity="0.5"/>
+                <circle cx="112" cy="98" r="2.5" fill="white" opacity="0.7"/>
+              </svg>
+            </div>
+            <div class="context-label">App 图标</div>
+          </div>
+          <div class="context-item">
+            <div class="icon-frame-circle">
+              <svg viewBox="0 0 144 144" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="gc-bg2" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#185FA5"/>
+                    <stop offset="30%" stop-color="#0F6E56"/>
+                    <stop offset="55%" stop-color="#D4537E"/>
+                    <stop offset="80%" stop-color="#FF6B6B"/>
+                    <stop offset="100%" stop-color="#E056FD"/>
+                  </linearGradient>
+                </defs>
+                <rect width="144" height="144" fill="url(#gc-bg2)"/>
+                <g transform="translate(72,72)">
+                  <circle cx="0" cy="0" r="32" fill="none" stroke="white" stroke-width="1.5" opacity="0.3"/>
+                  <circle cx="0" cy="0" r="22" fill="white" opacity="0.12"/>
+                  <rect x="-16" y="-2.8" width="32" height="5.6" rx="2.8" fill="white" opacity="0.9"/>
+                  <rect x="-2.8" y="-16" width="5.6" height="32" rx="2.8" fill="white" opacity="0.9"/>
+                </g>
+              </svg>
+            </div>
+            <div class="context-label">消息通知</div>
+          </div>
+          <div class="context-item">
+            <div class="icon-frame-sm">
+              <svg viewBox="0 0 144 144" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="gc-bg3" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#185FA5"/>
+                    <stop offset="30%" stop-color="#0F6E56"/>
+                    <stop offset="55%" stop-color="#D4537E"/>
+                    <stop offset="80%" stop-color="#FF6B6B"/>
+                    <stop offset="100%" stop-color="#E056FD"/>
+                  </linearGradient>
+                </defs>
+                <rect width="144" height="144" fill="url(#gc-bg3)"/>
+                <g transform="translate(72,72)">
+                  <circle cx="0" cy="0" r="28" fill="white" opacity="0.12"/>
+                  <rect x="-16" y="-2.8" width="32" height="5.6" rx="2.8" fill="white" opacity="0.9"/>
+                  <rect x="-2.8" y="-16" width="5.6" height="32" rx="2.8" fill="white" opacity="0.9"/>
+                </g>
+              </svg>
+            </div>
+            <div class="context-label">列表/标签</div>
+          </div>
+        </div>
+      </div>
+      <div class="option-meta">
+        <span class="meta-tag">风格：<strong>抽象庆典图形</strong></span>
+        <span class="meta-tag">辨识度：<strong>★★★☆☆</strong></span>
+        <span class="meta-tag">小尺寸：<strong>极佳</strong></span>
+      </div>
+      <div class="detail-content" id="detail-c">
+        <h4>设计说明</h4>
+        <p>采用抽象庆典星芒图案 — 十字光芒 + 同心圆 + 圆点装饰，配合五色全频谱渐变，传递「欢聚时刻绽放光芒」的意象。无文字依赖，跨语言无障碍。缺点是没有品牌文字辅助时，抽象图形的品牌记忆力较弱，需要配合名称一起出现才能建立关联。</p>
+        <h4 style="margin-top:14px;">配色</h4>
+        <div class="colors-row">
+          <div class="color-dot" style="background:#185FA5"></div>
+          <div class="color-dot" style="background:#0F6E56"></div>
+          <div class="color-dot" style="background:#D4537E"></div>
+          <div class="color-dot" style="background:#FF6B6B"></div>
+          <div class="color-dot" style="background:#E056FD"></div>
+        </div>
+      </div>
+      <button class="detail-toggle" onclick="toggleDetail('detail-c', this)">展开设计说明 ▾</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- Multi-dimensional Comparison -->
+<section class="comparison">
+  <div class="comp-title">
+    <h2>多维对比评估</h2>
+    <p>从品牌适配、视觉质量、技术适配三个维度对比</p>
+  </div>
+  <div class="comp-grid">
+    <div class="comp-cell">
+      <h4>🎯 A · J 字母标识</h4>
+      <div class="score" style="color:var(--rose)">9.2</div>
+      <div style="font-size:12px;color:var(--text-muted);">品牌关联强 · 简约有力</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:92%;background:linear-gradient(90deg,var(--rose),var(--coral))"></div></div>
+      <div style="margin-top:10px;font-size:11px;color:var(--text-muted);line-height:1.8;">
+        品牌识别 ★★★★★<br>
+        小尺寸清晰 ★★★★★<br>
+        文化亲和力 ★★★★☆<br>
+        差异化 ★★★★☆
+      </div>
+    </div>
+    <div class="comp-cell">
+      <h4>🔤 B · 中文「欢」字</h4>
+      <div class="score" style="color:var(--purple)">8.0</div>
+      <div style="font-size:12px;color:var(--text-muted);">本土化强 · 笔画较密</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:80%;background:linear-gradient(90deg,var(--purple),var(--rose))"></div></div>
+      <div style="margin-top:10px;font-size:11px;color:var(--text-muted);line-height:1.8;">
+        品牌识别 ★★★★☆<br>
+        小尺寸清晰 ★★★☆☆<br>
+        文化亲和力 ★★★★★<br>
+        差异化 ★★★☆☆
+      </div>
+    </div>
+    <div class="comp-cell">
+      <h4>✨ C · 庆典星芒</h4>
+      <div class="score" style="color:var(--blue)">7.5</div>
+      <div style="font-size:12px;color:var(--text-muted);">极简图形 · 需品牌配套</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:75%;background:linear-gradient(90deg,var(--blue),var(--green))"></div></div>
+      <div style="margin-top:10px;font-size:11px;color:var(--text-muted);line-height:1.8;">
+        品牌识别 ★★★☆☆<br>
+        小尺寸清晰 ★★★★★<br>
+        文化亲和力 ★★★★☆<br>
+        差异化 ★★★★☆
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Recommendation -->
+<div class="recommendation">
+  <div class="rec-badge">💡 设计建议</div>
+  <h3>推荐方案 A：J 字母标识</h3>
+  <p>理由：四色渐变与 JoyMoment 四大活动类型完美对应，J 字母兼具「Joy」英文品牌与视觉简洁性。在任何尺寸下都保持清晰辨识度，符合微信小程序头像的圆角裁剪规范。中文字标「欢」可作为备选或辅助图形使用。</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+    <div style="text-align:center;padding:8px 16px;background:#fdf5f7;border-radius:12px;font-size:12px;">
+      ✅ 品牌基因完整<br><span style="color:var(--text-muted);">四色 = 四类活动</span>
+    </div>
+    <div style="text-align:center;padding:8px 16px;background:#f0f4fa;border-radius:12px;font-size:12px;">
+      ✅ 小尺寸清晰<br><span style="color:var(--text-muted);">40px仍可识别</span>
+    </div>
+    <div style="text-align:center;padding:8px 16px;background:#edf7ee;border-radius:12px;font-size:12px;">
+      ✅ 国际化友好<br><span style="color:var(--text-muted);">英文/数字通用</span>
+    </div>
+  </div>
+</div>
+
+<!-- Download -->
+<div class="download-section">
+  <h3>📦 导出规格说明</h3>
+  <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">以下规格已内嵌于本页面 SVG。所有方案均为矢量格式，可直接缩放导出。</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;text-align:left;">
+    <div style="padding:14px;background:#fafafa;border-radius:12px;">
+      <div style="font-size:12px;font-weight:700;margin-bottom:4px;">📱 App 图标</div>
+      <div style="font-size:11px;color:var(--text-muted);">144×144 px · PNG<br>圆角半径约 30px</div>
+    </div>
+    <div style="padding:14px;background:#fafafa;border-radius:12px;">
+      <div style="font-size:12px;font-weight:700;margin-bottom:4px;">🔔 消息通知</div>
+      <div style="font-size:11px;color:var(--text-muted);">96×96 px · PNG<br>正圆形裁剪</div>
+    </div>
+    <div style="padding:14px;background:#fafafa;border-radius:12px;">
+      <div style="font-size:12px;font-weight:700;margin-bottom:4px;">📋 分享卡片</div>
+      <div style="font-size:11px;color:var(--text-muted);">120×120 px · PNG<br>圆角方形</div>
+    </div>
+    <div style="padding:14px;background:#fafafa;border-radius:12px;">
+      <div style="font-size:12px;font-weight:700;margin-bottom:4px;">🎨 源文件</div>
+      <div style="font-size:11px;color:var(--text-muted);">SVG 矢量<br>可无限缩放</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleDetail(id, btn) {
+  const el = document.getElementById(id);
+  const isOpen = el.classList.contains('open');
+  el.classList.toggle('open');
+  btn.textContent = isOpen ? '展开设计说明 ▾' : '收起设计说明 ▴';
+}
+
+// Download SVG as file (for Option A - recommended)
+function downloadSVG(option) {
+  const svgs = {
+    a: document.querySelector('#option-a .icon-frame-app svg').outerHTML,
+    b: document.querySelector('#option-b .icon-frame-app svg').outerHTML,
+    c: document.querySelector('#option-c .icon-frame-app svg').outerHTML,
+  };
+  const svg = svgs[option];
+  if (!svg) return;
+  const blob = new Blob([svg], {type: 'image/svg+xml'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `joymoment-avatar-option-${option}.svg`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>

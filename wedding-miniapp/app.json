@@ -1,78 +1,45 @@
-{
+﻿{
   "pages": [
-    "pages/auth/auth",
-    "pages/activities/activities",
-    "pages/wedding/wedding",
-    "pages/visitor/visitor",
     "pages/home/home",
+    "pages/activities/activities",
+    "pages/activity/activity",
+    "pages/auth/auth",
     "pages/checkin/checkin",
-    "pages/wishes/wishes",
     "pages/photos/photos",
+    "pages/wishes/wishes",
     "pages/shake-game/shake-game",
+    "pages/visitor/visitor",
     "pages/profile/profile"
   ],
   "subpackages": [
     {
       "root": "subpackages/admin",
+      "name": "admin",
       "pages": [
         "admin/admin",
         "checkin-manage/checkin-manage",
-        "wishes-manage/wishes-manage",
+        "guest-manage/guest-manage",
+        "host-panel/host-panel",
         "photos-manage/photos-manage",
         "shake-manage/shake-manage",
-        "guest-manage/guest-manage",
-        "host-panel/host-panel"
+        "wishes-manage/wishes-manage"
       ]
     }
   ],
   "window": {
-    "navigationBarBackgroundColor": "#D4537E",
-    "navigationBarTitleText": "WeddingJoy",
-    "navigationBarTextStyle": "white",
-    "backgroundColor": "#FFF5F7",
-    "backgroundTextStyle": "dark"
+    "navigationBarTitleText": "JoyMoment",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f5f5"
   },
   "tabBar": {
-    "color": "#B4B2A9",
+    "color": "#999999",
     "selectedColor": "#D4537E",
-    "backgroundColor": "#FFFFFF",
-    "borderStyle": "white",
+    "backgroundColor": "#ffffff",
     "list": [
-      {
-        "pagePath": "pages/activities/activities",
-        "text": "活动",
-        "iconPath": "static/icons/home.png",
-        "selectedIconPath": "static/icons/home-active.png"
-      },
-      {
-        "pagePath": "pages/wishes/wishes",
-        "text": "祝福墙",
-        "iconPath": "static/icons/wish.png",
-        "selectedIconPath": "static/icons/wish-active.png"
-      },
-      {
-        "pagePath": "pages/photos/photos",
-        "text": "照片墙",
-        "iconPath": "static/icons/photo.png",
-        "selectedIconPath": "static/icons/photo-active.png"
-      },
-      {
-        "pagePath": "pages/profile/profile",
-        "text": "我的",
-        "iconPath": "static/icons/profile.png",
-        "selectedIconPath": "static/icons/profile-active.png"
-      }
+      { "pagePath": "pages/home/home", "text": "棣栭〉" },
+      { "pagePath": "pages/activities/activities", "text": "娲诲姩" },
+      { "pagePath": "pages/profile/profile", "text": "鎴戠殑" }
     ]
-  },
-  "permission": {
-    "scope.userLocation": {
-      "desc": "用于来宾签到定位"
-    }
-  },
-  "requiredPrivateInfos": [
-    "chooseImage",
-    "getLocation"
-  ],
-  "sitemapLocation": "sitemap.json",
-  "lazyCodeLoading": "requiredComponents"
+  }
 }
